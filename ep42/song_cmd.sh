@@ -1,0 +1,1 @@
+python3 ../tools/build_song_video.py --song song.wav --scenes scenes/s03.jpg scenes/s04.jpg scenes/s06.jpg scenes/s08.jpg scenes/s10.jpg scenes/s12.jpg scenes/s14.jpg scenes/s16.jpg scenes/s18.jpg scenes/s20.jpg scenes/s22.jpg scenes/s24.jpg --title "Good Soil" --subtitle "The Sower and the Seeds" --memory "God's Word grows in me!" --out "Good Soil - Song - Eliora.mp4"
