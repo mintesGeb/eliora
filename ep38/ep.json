@@ -1,0 +1,87 @@
+{
+ "title": "Do Not Be Afraid",
+ "subtitle": "Jairus' Little Girl",
+ "channel": "Eliora",
+ "narration": "narration_a.wav",
+ "paragraph_weights": [
+  66,
+  40,
+  49,
+  24,
+  26,
+  23,
+  47,
+  30,
+  37,
+  36,
+  37
+ ],
+ "paragraph_scenes": [
+  [
+   "scenes/s01.jpg",
+   "scenes/s02.jpg",
+   "scenes/s03.jpg",
+   "scenes/s04.jpg"
+  ],
+  [
+   "scenes/s05.jpg",
+   "scenes/s06.jpg"
+  ],
+  [
+   "scenes/s07.jpg",
+   "scenes/s08.jpg",
+   "scenes/s09.jpg"
+  ],
+  [
+   "scenes/s10.jpg"
+  ],
+  [
+   "scenes/s11.jpg",
+   "scenes/s12.jpg"
+  ],
+  [
+   "scenes/s13.jpg"
+  ],
+  [
+   "scenes/s14.jpg",
+   "scenes/s15.jpg",
+   "scenes/s16.jpg"
+  ],
+  [
+   "scenes/s17.jpg",
+   "scenes/s18.jpg"
+  ],
+  [
+   "scenes/s19.jpg",
+   "scenes/s20.jpg"
+  ],
+  [
+   "scenes/s21.jpg",
+   "scenes/s22.jpg"
+  ],
+  [
+   "scenes/s23.jpg",
+   "scenes/s24.jpg"
+  ]
+ ],
+ "song": "song.wav",
+ "song_scenes": [
+  "scenes/s03.jpg",
+  "scenes/s04.jpg",
+  "scenes/s06.jpg",
+  "scenes/s08.jpg",
+  "scenes/s10.jpg",
+  "scenes/s12.jpg",
+  "scenes/s14.jpg",
+  "scenes/s16.jpg",
+  "scenes/s18.jpg",
+  "scenes/s20.jpg",
+  "scenes/s22.jpg",
+  "scenes/s24.jpg"
+ ],
+ "song_repeats": 2,
+ "lyrics": "lyrics.txt",
+ "story_text": "narration.txt",
+ "title_art": "title_art.jpg",
+ "out": "Do Not Be Afraid - Jairus' Little Girl - Eliora.mp4"
+}
