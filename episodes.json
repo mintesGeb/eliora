@@ -461,6 +461,25 @@
    "song": "Give with a Happy Heart",
    "memory_line": "I give with a happy heart!",
    "status": "prepped"
+  },
+  {
+   "n": 47,
+   "story": "Jesus Gives His Life",
+   "passage": "Luke 22:39-23:56; John 19:30",
+   "song": "Jesus Loves Me So Much",
+   "memory_line": "Jesus gave His life because He loves me!",
+   "status": "prepped",
+   "season": "easter",
+   "target_publish": "Holy Week (hold Private until then)"
+  },
+  {
+   "n": 48,
+   "story": "The Mustard Seed",
+   "passage": "Matthew 13:31-32; 17:20",
+   "song": "Little Seed, Big Tree",
+   "memory_line": "Little faith grows big with God!",
+   "status": "prepped",
+   "season": "general"
   }
  ],
  "seasonal": [
