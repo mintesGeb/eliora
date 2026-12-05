@@ -1,6 +1,6 @@
 import React, { createContext, useCallback, useContext, useState } from 'react';
 import { Linking, Modal, Pressable, Text, View } from 'react-native';
-import { useTheme } from './theme';
+import { F, useTheme } from './theme';
 
 /**
  * "Ask a grown-up" gate. Every link that leaves the app (buy, YouTube, website)
@@ -42,27 +42,27 @@ export function ParentCheckProvider({ children }: { children: React.ReactNode })
       {children}
       <Modal visible={!!pending} transparent animationType="fade" onRequestClose={() => setPending(null)}>
         <View style={{ flex: 1, backgroundColor: '#000a', justifyContent: 'center', padding: 24 }}>
-          <View style={{ backgroundColor: c.card, borderRadius: 24, padding: 24 }}>
-            <Text style={{ color: c.text, fontSize: 22, fontWeight: '700' }}>Ask a grown-up</Text>
+          <View style={{ backgroundColor: c.card, borderRadius: 32, padding: 26, maxWidth: 480, width: '100%', alignSelf: 'center' }}>
+            <Text style={{ color: c.text, fontSize: 24, fontFamily: F.black }}>Ask a grown-up</Text>
             {pending?.url ? (
               <>
-                <Text style={{ color: c.dim, fontSize: 16, marginVertical: 8 }}>
+                <Text style={{ color: c.dim, fontSize: 16, lineHeight: 23, fontFamily: F.semibold, marginVertical: 8 }}>
                   This opens {pending.what} outside the app. Grown-ups: what is {sum.a} + {sum.b}?
                 </Text>
                 <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 8 }}>
                   {sum.choices.map((n) => (
-                    <Pressable key={n} onPress={() => pick(n)} style={{ flex: 1, margin: 6, minHeight: 64, borderRadius: 16, backgroundColor: c.accent, alignItems: 'center', justifyContent: 'center' }}>
-                      <Text style={{ fontSize: 26, fontWeight: '700', color: c.accentText }}>{n}</Text>
+                    <Pressable key={n} onPress={() => pick(n)} style={{ flex: 1, margin: 6, minHeight: 64, borderRadius: 20, backgroundColor: c.accent, alignItems: 'center', justifyContent: 'center' }}>
+                      <Text style={{ fontSize: 28, fontFamily: F.black, color: c.accentText }}>{n}</Text>
                     </Pressable>
                   ))}
                 </View>
-                {wrong ? <Text style={{ color: c.accent, marginTop: 8 }}>Not quite. Ask a grown-up to help.</Text> : null}
+                {wrong ? <Text style={{ color: c.accent, marginTop: 8, fontFamily: F.bold }}>Not quite. Ask a grown-up to help.</Text> : null}
               </>
             ) : (
-              <Text style={{ color: c.dim, fontSize: 16, marginVertical: 8 }}>{pending?.what} isn't available yet. Check back soon.</Text>
+              <Text style={{ color: c.dim, fontSize: 16, lineHeight: 23, fontFamily: F.semibold, marginVertical: 8 }}>{pending?.what} isn't available yet. Check back soon.</Text>
             )}
             <Pressable onPress={() => setPending(null)} style={{ marginTop: 16, minHeight: 52, alignItems: 'center', justifyContent: 'center' }}>
-              <Text style={{ color: c.dim, fontSize: 18 }}>Close</Text>
+              <Text style={{ color: c.dim, fontSize: 17, fontFamily: F.bold }}>Close</Text>
             </Pressable>
           </View>
         </View>

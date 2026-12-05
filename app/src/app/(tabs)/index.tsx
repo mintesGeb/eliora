@@ -1,65 +1,134 @@
+import { Ionicons } from '@expo/vector-icons';
+import { router } from 'expo-router';
+import { LinearGradient } from 'expo-linear-gradient';
 import React, { useMemo } from 'react';
-import { Pressable, ScrollView, Text } from 'react-native';
-import { activeSeasonalSets, getSong, getStory, isPlayable, stories } from '@/content/registry';
+import { ScrollView, Text, useWindowDimensions, View } from 'react-native';
+import { activeSeasonalSets, getSong, getStory, isPlayable, songsForStory, stories } from '@/content/registry';
 import { useSharedRecord } from '@/state/sharedRecord';
-import { StoryRow } from '@/ui/StoryRow';
-import { H, P, Screen, useTheme } from '@/ui/theme';
+import { HeroCard, HeroPill, Shelf } from '@/ui/cards';
+import { Body, F, Icon, Panel, R, Screen, ScreenTitle, SectionHeader, Small, Tap, useTheme } from '@/ui/theme';
+
+const greeting = () => {
+  const h = new Date().getHours();
+  return h < 5 ? 'Good night' : h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
+};
 
 /**
- * Tonight: only what a family can share right now. Locked stories appear as one quiet line,
- * never as price tags. Pick a story → listen or read → sing → talk and pray.
+ * Tonight: one clear suggestion, then what the family can share right now.
+ * Locked stories appear as one quiet note, never as price tags.
  */
 export default function Tonight() {
   const { c, isNight, toggle } = useTheme();
   const { entries } = useSharedRecord();
+  const { width } = useWindowDimensions();
+  const W = Math.min(width, 720);
   const available = stories.filter((s) => isPlayable(s.release));
 
-  // A gentle suggestion: favour stories with narration audio that the family hasn't shared this week.
   const pick = useMemo(() => {
     const weekAgo = Date.now() - 7 * 86_400_000;
     const recent = new Set(entries.filter((e) => new Date(e.at).getTime() > weekAgo).map((e) => e.itemId));
     const fresh = available.filter((s) => !recent.has(s.id));
-    const pool = fresh.filter((s) => s.narration).length ? fresh.filter((s) => s.narration) : fresh.length ? fresh : available;
+    const withAudio = fresh.filter((s) => s.narration);
+    const pool = withAudio.length ? withAudio : fresh.length ? fresh : available;
     return pool[new Date().getDate() % Math.max(pool.length, 1)];
   }, [available.length, entries.length]);
 
+  const listen = available.filter((s) => s.narration && s.id !== pick?.id);
+  const readAloud = available.filter((s) => !s.narration && s.id !== pick?.id);
+  const song = pick ? songsForStory(pick)[0] : undefined;
+  const sharedStories = new Set(entries.filter((e) => e.kind === 'story').map((e) => e.itemId)).size;
+  const sharedSongs = new Set(entries.filter((e) => e.kind === 'song').map((e) => e.itemId)).size;
+
   return (
-    <Screen>
-      <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 40 }}>
-        <Pressable onPress={toggle} style={{ alignSelf: 'flex-end', minHeight: 44, justifyContent: 'center' }}>
-          <Text style={{ color: c.dim, fontSize: 16 }}>{isNight ? '☀️ Day mode' : '🌙 Night mode'}</Text>
-        </Pressable>
-        <H size={28}>Tonight's story</H>
-        <P dim>Pick a story, then listen or read it together, sing its song, and talk about it.</P>
-        {pick ? <StoryRow story={pick} note="Suggested for tonight" /> : null}
+    <Screen top>
+      <ScrollView contentContainerStyle={{ paddingBottom: 40, maxWidth: 720, width: '100%', alignSelf: 'center' }}>
+        <ScreenTitle
+          title={greeting()}
+          sub="What story will you share tonight?"
+          right={
+            <Tap onPress={toggle} label={isNight ? 'Switch to day mode' : 'Switch to night mode'} style={{ width: 46, height: 46, borderRadius: 23, backgroundColor: c.card, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: c.border }}>
+              <Icon name={isNight ? 'sunny-outline' : 'moon-outline'} size={22} />
+            </Tap>
+          }
+        />
+
+        {pick ? (
+          <View style={{ paddingHorizontal: 20, marginTop: 16 }}>
+            <HeroCard story={pick} label="Tonight's story" width={W - 40}>
+              {pick.narration ? (
+                <HeroPill primary icon="play" label="Listen" onPress={() => router.push(`/listen/${pick.id}`)} />
+              ) : (
+                <HeroPill primary icon="book" label="Read aloud" onPress={() => router.push(`/read/${pick.id}`)} />
+              )}
+              {song && isPlayable(song.release) ? <HeroPill icon="musical-notes" label="Song" onPress={() => router.push(`/song/${song.id}`)} /> : null}
+            </HeroCard>
+          </View>
+        ) : null}
 
         {activeSeasonalSets().map(({ set, stories: list }) => {
           const ready = list.filter((s) => isPlayable(s.release));
           const waiting = list.length - ready.length;
           return (
-            <React.Fragment key={set.id}>
-              <H>{set.title}</H>
-              <P dim>{set.blurb}</P>
-              {ready.map((s) => <StoryRow key={s.id} story={s} />)}
+            <View key={set.id}>
+              <SectionHeader title={set.title} sub={set.blurb} />
+              {ready.length ? <Shelf items={ready} /> : null}
               {waiting > 0 ? (
-                <P dim>{ready.length ? `${waiting} more ${set.title} stories are on the way.` : `These stories are on the way and will appear here when they're ready.`}</P>
+                <View style={{ paddingHorizontal: 20, marginTop: ready.length ? 12 : 0 }}>
+                  <LinearGradient colors={['#B8862E', '#4A2E0B']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ borderRadius: R.lg, padding: 18, flexDirection: 'row', alignItems: 'center' }}>
+                    <View style={{ width: 48, height: 48, borderRadius: 24, backgroundColor: 'rgba(255,248,236,0.18)', alignItems: 'center', justifyContent: 'center', marginRight: 14 }}>
+                      <Ionicons name="star" size={24} color="#FFF8EC" />
+                    </View>
+                    <Text style={{ flex: 1, color: '#FFF8EC', fontFamily: F.bold, fontSize: 15, lineHeight: 21 }}>
+                      {ready.length ? `${waiting} more ${set.title} stories are on the way.` : `${waiting} stories are on the way. They'll appear here as each one is ready.`}
+                    </Text>
+                  </LinearGradient>
+                </View>
               ) : null}
-            </React.Fragment>
+            </View>
           );
         })}
 
-        <H>Choose another</H>
-        {available.filter((s) => s.id !== pick?.id).map((s) => <StoryRow key={s.id} story={s} />)}
+        {listen.length ? (
+          <>
+            <SectionHeader title="Listen tonight" sub="Narration with pictures" action="See all" onAction={() => router.push('/stories')} />
+            <Shelf items={listen} />
+          </>
+        ) : null}
 
-        <H>Stories we've shared</H>
-        {entries.length === 0 ? (
-          <P dim>Your family's story tree grows here as you share stories and songs.</P>
-        ) : (
-          entries.slice(0, 30).map((e) => {
-            const title = e.kind === 'story' ? getStory(e.itemId)?.title : getSong(e.itemId)?.title;
-            return <P key={e.at + e.itemId} dim>🌱 {title} · {e.how} · {new Date(e.at).toLocaleDateString()}</P>;
-          })
-        )}
+        {readAloud.length ? (
+          <>
+            <SectionHeader title="Read aloud together" sub="You tell it, they imagine it" action="See all" onAction={() => router.push('/stories')} />
+            <Shelf items={readAloud} width={140} />
+          </>
+        ) : null}
+
+        <SectionHeader title="Our story tree" />
+        <View style={{ paddingHorizontal: 20 }}>
+          <Panel>
+            <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+              <View style={{ width: 52, height: 52, borderRadius: 26, backgroundColor: c.accentSoft, alignItems: 'center', justifyContent: 'center', marginRight: 14 }}>
+                <Ionicons name="leaf" size={26} color={c.accent} />
+              </View>
+              <View style={{ flex: 1 }}>
+                {entries.length ? (
+                  <Body>{sharedStories} {sharedStories === 1 ? 'story' : 'stories'} and {sharedSongs} {sharedSongs === 1 ? 'song' : 'songs'} shared together</Body>
+                ) : (
+                  <Body>Your family's story tree grows here as you share stories and songs.</Body>
+                )}
+              </View>
+            </View>
+            {entries.slice(0, 6).map((e) => {
+              const title = e.kind === 'story' ? getStory(e.itemId)?.title : getSong(e.itemId)?.title;
+              return (
+                <View key={e.at + e.itemId} style={{ flexDirection: 'row', alignItems: 'center', marginTop: 12 }}>
+                  <Ionicons name={e.kind === 'song' ? 'musical-note' : 'book'} size={16} color={c.faint} style={{ marginRight: 10 }} />
+                  <Small style={{ flex: 1 }}>{title} · {e.how}</Small>
+                  <Small>{new Date(e.at).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}</Small>
+                </View>
+              );
+            })}
+          </Panel>
+        </View>
       </ScrollView>
     </Screen>
   );

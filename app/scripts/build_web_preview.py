@@ -75,6 +75,13 @@ def main():
     s = s.replace("<head>", "<head>\n" + HEAD_SCRIPT, 1)
     html.write_text(s, encoding="utf-8")
 
+    # Fonts: keep only what the app uses (Ionicons + Nunito 400/600/700/800/900). The others are
+    # bundled by their packages but never loaded, and the hosting limit is 64 MB.
+    keep = re.compile(r"(Ionicons|Nunito_(400Regular|600SemiBold|700Bold|800ExtraBold|900Black))\.[0-9a-f]+\.ttf$")
+    for f in OUT.rglob("*.ttf"):
+        if not keep.search(f.name):
+            f.unlink()
+
     files = [p for p in OUT.rglob("*") if p.is_file()]
     size = sum(p.stat().st_size for p in files)
     print(f"dist-web: {len(files)} files, {size / 1e6:.1f} MB")

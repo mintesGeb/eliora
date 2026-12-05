@@ -2,10 +2,12 @@ import { Stack } from 'expo-router';
 import { useAudioPlayer, useAudioPlayerStatus, type AudioSource } from 'expo-audio';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { FlatList, Pressable, Text, useWindowDimensions, View } from 'react-native';
-import { configureAudio, fadeOutAndPause, useSleepTimer } from '@/audio/PicturePlayer';
+import { Ionicons } from '@expo/vector-icons';
+import { configureAudio, fadeOutAndPause, Progress, SleepChip, useSleepTimer } from '@/audio/PicturePlayer';
+import { Cover } from '@/ui/cards';
 import { PictureFrame } from '@/audio/PictureFrame';
-import { isPlayable, picturesFor, songs } from '@/content/registry';
-import { BigButton, P, Screen, useTheme } from '@/ui/theme';
+import { getStory, isPlayable, picturesFor, songs } from '@/content/registry';
+import { Chip, F, P, Screen, Tap, useTheme } from '@/ui/theme';
 
 /**
  * Speaker playlist: audio-only queue of every released song that has audio.
@@ -50,37 +52,43 @@ export default function Playlist() {
     );
   }
 
-  const ctl = (label: string, onPress: () => void) => (
-    <Pressable onPress={onPress} style={{ width: 80, height: 80, borderRadius: 40, backgroundColor: c.accent, alignItems: 'center', justifyContent: 'center', margin: 8 }}>
-      <Text style={{ fontSize: 30, color: c.accentText }}>{label}</Text>
-    </Pressable>
+  const ctl = (icon: 'play-skip-back' | 'play-skip-forward' | 'play' | 'pause', onPress: () => void, big?: boolean) => (
+    <Tap onPress={onPress} label={icon} style={{ width: big ? 88 : 60, height: big ? 88 : 60, borderRadius: 44, backgroundColor: big ? c.accent : c.card, borderWidth: 1, borderColor: c.border, alignItems: 'center', justifyContent: 'center', marginHorizontal: 14 }}>
+      <Ionicons name={icon} size={big ? 38 : 24} color={big ? c.accentText : c.text} style={{ marginLeft: icon === 'play' ? 4 : 0 }} />
+    </Tap>
   );
 
   return (
     <Screen>
-      <Stack.Screen options={{ title: 'Speaker playlist' }} />
+      <Stack.Screen options={{ title: '' }} />
       <FlatList
-        contentContainerStyle={{ padding: 16 }}
+        contentContainerStyle={{ paddingHorizontal: 20, paddingTop: 96, paddingBottom: 48, maxWidth: 640, width: '100%', alignSelf: 'center' }}
         ListHeaderComponent={
           <View style={{ alignItems: 'center' }}>
-            <PictureFrame pictures={picturesFor(current.storyId).slice(0, 1)} index={0} width={width - 32} />
-            <Text style={{ color: c.text, fontSize: 22, fontWeight: '700', marginTop: 10 }}>{current.title}</Text>
-            <View style={{ flexDirection: 'row' }}>
-              {ctl('⏮', () => go((i - 1 + queue.length) % queue.length))}
-              {ctl(status.playing ? '❚❚' : '▶', () => (status.playing ? (wantPlay.current = false, player.pause()) : done ? go(0) : (wantPlay.current = true, player.play())))}
-              {ctl('⏭', () => go((i + 1) % queue.length))}
+            <Text style={{ color: c.accent, fontFamily: F.black, fontSize: 12, letterSpacing: 1.2, marginBottom: 12 }}>SPEAKER PLAYLIST · {i + 1} OF {queue.length}</Text>
+            <PictureFrame pictures={picturesFor(current.storyId).slice(0, 1)} index={0} width={Math.min(width, 640) - 40} story={getStory(current.storyId)} />
+            <Text style={{ color: c.text, fontFamily: F.black, fontSize: 24, marginTop: 14, textAlign: 'center' }}>{current.title}</Text>
+            <Progress current={status.currentTime} duration={status.duration} onSeek={(s) => player.seekTo(s)} />
+            <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 12 }}>
+              {ctl('play-skip-back', () => go((i - 1 + queue.length) % queue.length))}
+              {ctl(status.playing ? 'pause' : 'play', () => (status.playing ? (wantPlay.current = false, player.pause()) : done ? go(0) : (wantPlay.current = true, player.play())), true)}
+              {ctl('play-skip-forward', () => go((i + 1) % queue.length))}
             </View>
-            {done ? <P>That's all the songs for tonight. Goodnight! 🌙</P> : null}
-            <BigButton label={`🔁 Repeat: ${repeat === 'off' ? 'off (stops after the last song)' : repeat === 'all' ? 'all songs' : 'this song'}`} onPress={() => setRepeat(repeat === 'off' ? 'all' : repeat === 'all' ? 'one' : 'off')} />
-            <BigButton label={`🌙 Sleep timer: ${sleep.mins ? `${sleep.mins} min` : 'off'}`} onPress={sleep.cycle} />
+            {done ? <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 16 }}><Ionicons name="moon" size={18} color={c.accent} /><Text style={{ color: c.accent, fontFamily: F.heavy, fontSize: 16, marginLeft: 8 }}>That's all the songs for tonight. Goodnight!</Text></View> : null}
+            <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 18, marginBottom: 18, flexWrap: 'wrap', justifyContent: 'center' }}>
+              <Chip icon="repeat" label={repeat === 'off' ? 'Play once' : repeat === 'all' ? 'Repeat all' : 'Repeat this song'} active={repeat !== 'off'} onPress={() => setRepeat(repeat === 'off' ? 'all' : repeat === 'all' ? 'one' : 'off')} />
+              <SleepChip inline mins={sleep.mins} onPress={sleep.cycle} />
+            </View>
           </View>
         }
         data={queue}
         keyExtractor={(g) => g.id}
         renderItem={({ item, index }) => (
-          <Pressable onPress={() => go(index)} style={{ minHeight: 56, justifyContent: 'center', borderBottomColor: c.border, borderBottomWidth: 1 }}>
-            <Text style={{ color: index === i ? c.accent : c.text, fontSize: 18 }}>{index + 1}. {item.title}</Text>
-          </Pressable>
+          <Tap onPress={() => go(index)} label={item.title} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 8 }}>
+            <Cover story={getStory(item.storyId)} width={52} height={52} radius={14} iconScale={0.45} />
+            <Text numberOfLines={1} style={{ flex: 1, color: index === i ? c.accent : c.text, fontFamily: F.heavy, fontSize: 16, marginLeft: 14 }}>{item.title}</Text>
+            {index === i && status.playing ? <Ionicons name="volume-medium" size={20} color={c.accent} /> : null}
+          </Tap>
         )}
       />
     </Screen>

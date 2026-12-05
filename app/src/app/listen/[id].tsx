@@ -1,11 +1,11 @@
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import React, { useState } from 'react';
-import { ScrollView } from 'react-native';
+import { ScrollView, View } from 'react-native';
 import { PicturePlayer } from '@/audio/PicturePlayer';
 import { getStory, isPlayable, picturesFor, songsForStory } from '@/content/registry';
 import { useSharedRecord } from '@/state/sharedRecord';
 import { ParentGuide } from '@/ui/ParentGuide';
-import { BigButton, P, Screen } from '@/ui/theme';
+import { Button, P, Screen } from '@/ui/theme';
 
 /** Listen: narration with still pictures. When it ends: the song, then the family's talk-and-pray time. */
 export default function Listen() {
@@ -18,18 +18,19 @@ export default function Listen() {
 
   return (
     <Screen>
-      <Stack.Screen options={{ title: 'Listen' }} />
-      <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 40 }}>
+      <Stack.Screen options={{ title: '' }} />
+      <ScrollView contentContainerStyle={{ paddingHorizontal: 20, paddingTop: 96, paddingBottom: 48, maxWidth: 640, width: '100%', alignSelf: 'center' }}>
         <PicturePlayer
           source={story.narration ?? null}
           pictures={picturesFor(story.id)}
+          story={story}
           title={story.title}
           subtitle={story.passage ?? undefined}
           onStart={() => record({ itemId: story.id, kind: 'story', how: 'listened' })}
           onFinish={() => setEnded(true)}
         />
         {song && isPlayable(song.release) ? (
-          <BigButton primary={ended} label={`🎵 Now sing: ${song.title}`} onPress={() => router.push(`/song/${song.id}`)} />
+          <View style={{ marginTop: 22 }}><Button kind={ended ? 'primary' : 'soft'} icon="musical-notes" label={`Now sing: ${song.title}`} onPress={() => router.push(`/song/${song.id}`)} /></View>
         ) : null}
         {ended ? <ParentGuide story={story} /> : null}
       </ScrollView>

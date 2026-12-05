@@ -1,8 +1,9 @@
+import { Ionicons } from '@expo/vector-icons';
 import { setAudioModeAsync, useAudioPlayer, useAudioPlayerStatus, type AudioPlayer, type AudioSource } from 'expo-audio';
 import React, { useEffect, useRef, useState } from 'react';
 import { Pressable, Text, View, useWindowDimensions } from 'react-native';
-import type { AudioRef } from '@/content/types';
-import { useTheme } from '@/ui/theme';
+import type { AudioRef, Story } from '@/content/types';
+import { F, R, Tap, useTheme } from '@/ui/theme';
 import { PictureFrame } from './PictureFrame';
 
 /** Background playback, silent switch ignored, keep playing with the screen off. */
@@ -39,13 +40,55 @@ export function useSleepTimer(onSleep: () => void) {
   return { mins, cycle };
 }
 
+const clock = (s: number) => {
+  if (!isFinite(s) || s < 0) s = 0;
+  const m = Math.floor(s / 60);
+  return `${m}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+};
+
+/** Thin progress track; tap anywhere on it to jump there. */
+export function Progress({ current, duration, onSeek }: { current: number; duration: number; onSeek?: (s: number) => void }) {
+  const { c } = useTheme();
+  const [w, setW] = useState(1);
+  const frac = duration > 0 ? Math.min(1, current / duration) : 0;
+  return (
+    <View style={{ alignSelf: 'stretch', marginTop: 18 }}>
+      <Pressable
+        onLayout={(e) => setW(e.nativeEvent.layout.width)}
+        onPress={(e) => duration > 0 && onSeek?.((e.nativeEvent.locationX / w) * duration)}
+        style={{ height: 24, justifyContent: 'center' }}
+      >
+        <View style={{ height: 6, borderRadius: 3, backgroundColor: c.cardHi }}>
+          <View style={{ width: `${frac * 100}%`, height: 6, borderRadius: 3, backgroundColor: c.accent }} />
+        </View>
+        <View style={{ position: 'absolute', left: Math.max(0, frac * w - 8), width: 16, height: 16, borderRadius: 8, backgroundColor: c.accent }} />
+      </Pressable>
+      <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 2 }}>
+        <Text style={{ color: c.dim, fontFamily: F.bold, fontSize: 12 }}>{clock(current)}</Text>
+        <Text style={{ color: c.dim, fontFamily: F.bold, fontSize: 12 }}>{clock(duration)}</Text>
+      </View>
+    </View>
+  );
+}
+
+export function SleepChip({ mins, onPress, inline }: { mins: number; onPress: () => void; inline?: boolean }) {
+  const { c } = useTheme();
+  return (
+    <Tap onPress={onPress} label="Sleep timer" style={{ flexDirection: 'row', alignItems: 'center', alignSelf: 'center', height: 40, paddingHorizontal: 16, borderRadius: R.pill, backgroundColor: mins ? c.accentSoft : c.card, borderWidth: 1, borderColor: c.border, marginTop: inline ? 0 : 18 }}>
+      <Ionicons name="moon" size={16} color={mins ? c.accent : c.dim} />
+      <Text style={{ color: mins ? c.accent : c.dim, fontFamily: F.bold, fontSize: 14, marginLeft: 8 }}>{mins ? `Sleep in ${mins} min` : 'Sleep timer'}</Text>
+    </Tap>
+  );
+}
+
 /**
  * Audio + still pictures. Pictures change like turning pages, spread evenly across
  * the audio. Never video, never animation (design principle 0b).
  */
-export function PicturePlayer({ source, pictures, title, subtitle, onFinish, onStart, missingAudioNote }: {
+export function PicturePlayer({ source, pictures, story, title, subtitle, onFinish, onStart, missingAudioNote }: {
   source: AudioRef;
   pictures: number[];
+  story?: Story;
   title: string;
   subtitle?: string;
   onFinish?: () => void;
@@ -57,6 +100,7 @@ export function PicturePlayer({ source, pictures, title, subtitle, onFinish, onS
   const status = useAudioPlayerStatus(player);
   const sleep = useSleepTimer(() => fadeOutAndPause(player));
   const { width } = useWindowDimensions();
+  const W = Math.min(width, 560) - 40;
 
   useEffect(() => { configureAudio(); }, []);
   useEffect(() => {
@@ -74,26 +118,43 @@ export function PicturePlayer({ source, pictures, title, subtitle, onFinish, onS
     if (status.playing) player.pause();
     else { onStart?.(); if (status.didJustFinish) player.seekTo(0); player.play(); }
   };
+  const skip = (d: number) => source && player.seekTo(Math.max(0, Math.min(status.duration || 0, status.currentTime + d)));
+
+  const side = (icon: 'play-back' | 'play-forward', d: number, label: string) => (
+    <Tap onPress={() => skip(d)} disabled={!source} label={label} style={{ width: 60, height: 60, borderRadius: 30, alignItems: 'center', justifyContent: 'center', backgroundColor: c.card, borderWidth: 1, borderColor: c.border }}>
+      <Ionicons name={icon} size={22} color={c.text} />
+      <Text style={{ color: c.dim, fontFamily: F.heavy, fontSize: 9, marginTop: -1 }}>15</Text>
+    </Tap>
+  );
 
   return (
-    <View style={{ alignItems: 'center' }}>
-      <PictureFrame pictures={pictures} index={page} width={width - 32} />
-      <Text style={{ color: c.text, fontSize: 22, fontWeight: '700', marginTop: 12, textAlign: 'center' }}>{title}</Text>
-      {subtitle ? <Text style={{ color: c.dim, fontSize: 15 }}>{subtitle}</Text> : null}
-      {!source ? (
-        <Text style={{ color: c.accent, marginTop: 12, textAlign: 'center' }}>{missingAudioNote ?? 'The recording for this one is coming soon.'}</Text>
+    <View style={{ alignItems: 'center', alignSelf: 'center', width: W }}>
+      <PictureFrame pictures={pictures} index={page} width={W} story={story} />
+      {pictures.length > 1 ? (
+        <Text style={{ color: c.faint, fontFamily: F.bold, fontSize: 12, marginTop: 8 }}>Picture {page + 1} of {pictures.length}</Text>
       ) : null}
-      <Pressable
-        accessibilityLabel={status.playing ? 'Pause' : 'Play'}
-        onPress={toggle}
-        disabled={!source}
-        style={{ width: 110, height: 110, borderRadius: 55, backgroundColor: c.accent, alignItems: 'center', justifyContent: 'center', marginTop: 16, opacity: source ? 1 : 0.4 }}
-      >
-        <Text style={{ fontSize: 44, color: c.accentText }}>{status.playing ? '❚❚' : '▶'}</Text>
-      </Pressable>
-      <Pressable onPress={sleep.cycle} style={{ minHeight: 52, justifyContent: 'center', marginTop: 8 }}>
-        <Text style={{ color: c.dim, fontSize: 17 }}>🌙 Sleep timer: {sleep.mins ? `${sleep.mins} min` : 'off'}</Text>
-      </Pressable>
+      <Text style={{ color: c.text, fontFamily: F.black, fontSize: 26, lineHeight: 31, marginTop: 14, textAlign: 'center' }}>{title}</Text>
+      {subtitle ? <Text style={{ color: c.dim, fontFamily: F.semibold, fontSize: 15, marginTop: 2, textAlign: 'center' }}>{subtitle}</Text> : null}
+
+      {source ? (
+        <Progress current={status.currentTime} duration={status.duration} onSeek={(s) => player.seekTo(s)} />
+      ) : (
+        <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 16, backgroundColor: c.accentSoft, borderRadius: R.md, padding: 12 }}>
+          <Ionicons name="time-outline" size={18} color={c.accent} />
+          <Text style={{ color: c.accent, fontFamily: F.bold, fontSize: 14, marginLeft: 8, flexShrink: 1 }}>{missingAudioNote ?? 'The recording for this one is coming soon.'}</Text>
+        </View>
+      )}
+
+      <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', marginTop: 16 }}>
+        {side('play-back', -15, 'Back 15 seconds')}
+        <Tap onPress={toggle} disabled={!source} label={status.playing ? 'Pause' : 'Play'} style={{ marginHorizontal: 26 }}>
+          <View style={{ width: 92, height: 92, borderRadius: 46, backgroundColor: c.accent, alignItems: 'center', justifyContent: 'center', shadowColor: c.accent, shadowOpacity: 0.45, shadowRadius: 18, shadowOffset: { width: 0, height: 6 } }}>
+            <Ionicons name={status.playing ? 'pause' : 'play'} size={42} color={c.accentText} style={{ marginLeft: status.playing ? 0 : 5 }} />
+          </View>
+        </Tap>
+        {side('play-forward', 15, 'Forward 15 seconds')}
+      </View>
+      <SleepChip mins={sleep.mins} onPress={sleep.cycle} />
     </View>
   );
 }

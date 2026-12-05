@@ -1,29 +1,33 @@
 import React, { useEffect, useRef } from 'react';
-import { Animated, Image, Text, View } from 'react-native';
-import { PLACEHOLDER_PICTURE } from '@/content/registry';
-import { useTheme } from '@/ui/theme';
+import { Animated, Image, Platform, View } from 'react-native';
+import type { Story } from '@/content/types';
+import { Cover } from '@/ui/cards';
+import { R, useTheme } from '@/ui/theme';
 
-/** One still picture at a time with a gentle fade between pages. No motion inside a picture. */
-export function PictureFrame({ pictures, index, width }: { pictures: number[]; index: number; width: number }) {
+/**
+ * One still picture at a time with a gentle fade between pages. No motion inside a picture.
+ * Stories without pictures yet show their book's cover art instead.
+ */
+export function PictureFrame({ pictures, index, width, story }: { pictures: number[]; index: number; width: number; story?: Story }) {
   const { c } = useTheme();
-  const height = Math.round((width * 9) / 16);
+  const height = Math.round(width * 0.66);
   const fade = useRef(new Animated.Value(1)).current;
   useEffect(() => {
     fade.setValue(0.3);
-    Animated.timing(fade, { toValue: 1, duration: 500, useNativeDriver: true }).start();
+    Animated.timing(fade, { toValue: 1, duration: 500, useNativeDriver: Platform.OS !== 'web' }).start();
   }, [index]);
 
+  const frame = { width, height, borderRadius: R.xl, shadowColor: c.shadow, shadowOpacity: 0.35, shadowRadius: 24, shadowOffset: { width: 0, height: 10 } };
   if (!pictures.length) {
     return (
-      <View>
-        <Image source={PLACEHOLDER_PICTURE} style={{ width, height, borderRadius: 18 }} resizeMode="cover" />
-        <Text style={{ color: c.dim, marginTop: 6, textAlign: 'center' }}>Pictures for this story are coming soon</Text>
+      <View style={frame}>
+        <Cover story={story} width={width} height={height} radius={R.xl} iconScale={0.32} />
       </View>
     );
   }
   return (
-    <Animated.View style={{ opacity: fade }}>
-      <Image source={pictures[index]} style={{ width, height, borderRadius: 18 }} resizeMode="cover" accessibilityIgnoresInvertColors />
+    <Animated.View style={[frame, { opacity: fade }]}>
+      <Image source={pictures[index]} style={{ width, height, borderRadius: R.xl }} resizeMode="cover" accessibilityIgnoresInvertColors />
     </Animated.View>
   );
 }

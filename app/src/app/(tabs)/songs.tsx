@@ -1,38 +1,49 @@
+import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
-import React from 'react';
-import { FlatList, Image, Text, View } from 'react-native';
-import { PLACEHOLDER_THUMB, picturesFor, releaseLabel, songs, storyForSong } from '@/content/registry';
-import { Badge, BigButton, Card, Screen, useTheme } from '@/ui/theme';
+import { LinearGradient } from 'expo-linear-gradient';
+import React, { useState } from 'react';
+import { ScrollView, Text, useWindowDimensions, View } from 'react-native';
+import { isPlayable, songs } from '@/content/registry';
+import { Grid, SongTile } from '@/ui/cards';
+import { Chip, F, R, Screen, ScreenTitle, Tap } from '@/ui/theme';
 
-/** Songs are first-class: every story's song, playable on its own anytime. */
+/** Songs are first-class: a speaker-playlist hero, then every story's song as a tile. */
 export default function Songs() {
-  const { c } = useTheme();
+  const { width } = useWindowDimensions();
+  const [filter, setFilter] = useState<'ready' | 'all'>('ready');
+  const cols = width > 700 ? 4 : width > 500 ? 3 : 2;
+  const W = Math.min(width, 900);
+  const tileW = Math.floor((W - 40 - (cols - 1) * 14) / cols);
+  const withAudio = songs.filter((g) => isPlayable(g.release) && g.audio);
+  const list = filter === 'ready' ? songs.filter((g) => isPlayable(g.release)) : songs;
+
   return (
-    <Screen>
-      <FlatList
-        contentContainerStyle={{ padding: 16 }}
-        data={songs}
-        keyExtractor={(g) => g.id}
-        ListHeaderComponent={<BigButton primary label="🔊 Speaker playlist" sub="Audio only: queue, repeat, sleep timer" onPress={() => router.push('/playlist')} />}
-        renderItem={({ item }) => {
-          const story = storyForSong(item);
-          const thumb = picturesFor(item.storyId)[0] ?? PLACEHOLDER_THUMB;
-          const label = releaseLabel(item.release);
-          return (
-            <Card onPress={() => router.push(`/song/${item.id}`)}>
-              <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                <Image source={thumb} style={{ width: 64, height: 64, borderRadius: 12, marginRight: 12 }} />
-                <View style={{ flex: 1 }}>
-                  <Text style={{ color: c.text, fontSize: 18, fontWeight: '700' }}>{item.title}</Text>
-                  {item.subtitle ? <Text style={{ color: c.text, fontSize: 15, fontStyle: 'italic' }}>“{item.subtitle}”</Text> : null}
-                  <Text style={{ color: c.dim, fontSize: 14 }}>from {story?.title}</Text>
-                  {label ? <Badge text={label} /> : null}
-                </View>
+    <Screen top>
+      <ScrollView contentContainerStyle={{ paddingBottom: 40, maxWidth: 900, width: '100%', alignSelf: 'center' }}>
+        <ScreenTitle title="Songs" sub="One song for every story" />
+
+        <View style={{ paddingHorizontal: 20, marginTop: 16 }}>
+          <Tap onPress={() => router.push('/playlist')} label="Speaker playlist">
+            <LinearGradient colors={['#F4C25B', '#C9772E']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ borderRadius: R.xl, padding: 22, flexDirection: 'row', alignItems: 'center' }}>
+              <View style={{ flex: 1 }}>
+                <Text style={{ color: '#2A1A00', fontFamily: F.black, fontSize: 12, letterSpacing: 1.2 }}>SPEAKER PLAYLIST</Text>
+                <Text style={{ color: '#2A1A00', fontFamily: F.black, fontSize: 24, lineHeight: 28, marginTop: 4 }}>Sing-along time, no screen needed</Text>
+                <Text style={{ color: 'rgba(42,26,0,0.75)', fontFamily: F.bold, fontSize: 14, marginTop: 6 }}>{withAudio.length} songs · plays once, then goodnight</Text>
               </View>
-            </Card>
-          );
-        }}
-      />
+              <View style={{ width: 64, height: 64, borderRadius: 32, backgroundColor: '#2A1A00', alignItems: 'center', justifyContent: 'center', marginLeft: 12 }}>
+                <Ionicons name="play" size={28} color="#F4C25B" style={{ marginLeft: 3 }} />
+              </View>
+            </LinearGradient>
+          </Tap>
+        </View>
+
+        <View style={{ flexDirection: 'row', paddingHorizontal: 20, paddingVertical: 16 }}>
+          <Chip label="Ready to sing" icon="musical-notes" active={filter === 'ready'} onPress={() => setFilter('ready')} />
+          <Chip label="All songs" active={filter === 'all'} onPress={() => setFilter('all')} />
+        </View>
+
+        <Grid>{(w) => list.map((g) => <SongTile key={g.id} song={g} width={w} />)}</Grid>
+      </ScrollView>
     </Screen>
   );
 }

@@ -1,32 +1,32 @@
-import { router } from 'expo-router';
 import React from 'react';
-import { ScrollView, Text } from 'react-native';
-import { getBook, packs } from '@/content/registry';
+import { Pressable, ScrollView, Text, View } from 'react-native';
 import { PRINT_FORMAT } from '@/content/books';
+import { getBook, packs } from '@/content/registry';
 import { useParentCheck } from '@/ui/ParentCheck';
-import { BigButton, Card, H, P, Screen, useTheme } from '@/ui/theme';
+import { BookCover } from '@/ui/cards';
+import { F, Screen, ScreenTitle, SectionHeader, useTheme } from '@/ui/theme';
 
+/** Twelve picture books in four packs, as a shelf of covers per pack. */
 export default function Books() {
   const { c } = useTheme();
   const { openOutside } = useParentCheck();
   return (
-    <Screen>
-      <ScrollView contentContainerStyle={{ padding: 16 }}>
-        <P dim>12 Eliora picture books in 4 packs. {PRINT_FORMAT.note}</P>
+    <Screen top>
+      <ScrollView contentContainerStyle={{ paddingBottom: 40, maxWidth: 900, width: '100%', alignSelf: 'center' }}>
+        <ScreenTitle title="Books" sub={`12 picture books · ${PRINT_FORMAT.trim}`} />
         {packs.map((p) => (
-          <React.Fragment key={p.id}>
-            <H>{p.title}</H>
-            {p.bookIds.map((id) => {
-              const b = getBook(id)!;
-              return (
-                <Card key={id} onPress={() => router.push(`/book/${id}`)}>
-                  <Text style={{ color: c.text, fontSize: 18, fontWeight: '700' }}>📚 {b.title}</Text>
-                  <Text style={{ color: c.dim }}>{b.storyIds.length ? `${b.storyIds.length} stories` : '4 stories · list coming soon'}</Text>
-                </Card>
-              );
-            })}
-            <BigButton label={p.print.label ?? 'Buy the pack'} sub={p.print.price != null ? `$${p.print.price.toFixed(2)}` : null} onPress={() => openOutside(p.print.url, `the ${p.title} pack`)} />
-          </React.Fragment>
+          <View key={p.id}>
+            <SectionHeader title={p.title} sub="3 books · 12 stories" />
+            <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: 20, gap: 14 }}>
+              {p.bookIds.map((id) => {
+                const b = getBook(id)!;
+                return <BookCover key={id} book={b} width={148} />;
+              })}
+            </ScrollView>
+            <Pressable onPress={() => openOutside(p.print.url, `the ${p.title} pack`)} style={{ paddingHorizontal: 20, paddingVertical: 12 }}>
+              <Text style={{ color: c.dim, fontFamily: F.bold, fontSize: 14, textDecorationLine: 'underline' }}>Get the 3-book pack</Text>
+            </Pressable>
+          </View>
         ))}
       </ScrollView>
     </Screen>

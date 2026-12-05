@@ -1,15 +1,18 @@
+import { Ionicons } from '@expo/vector-icons';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
+import { LinearGradient } from 'expo-linear-gradient';
 import React from 'react';
 import { Pressable, ScrollView, Text, useWindowDimensions, View } from 'react-native';
-import { PictureFrame } from '@/audio/PictureFrame';
-import { getBook, getStory, isPlayable, picturesFor, releaseLabel, songsForStory } from '@/content/registry';
+import { getBook, getStory, isPlayable, releaseLabel, songsForStory } from '@/content/registry';
 import { useParentCheck } from '@/ui/ParentCheck';
 import { ParentGuide } from '@/ui/ParentGuide';
-import { Badge, BigButton, H, P, Screen, useTheme } from '@/ui/theme';
+import { storyArt } from '@/ui/art';
+import { Cover } from '@/ui/cards';
+import { ActionCircle, Badge, Body, Display, F, P, Panel, R, Screen, Small, Tap, useTheme } from '@/ui/theme';
 
 /**
- * Story page. Leads with the way to share it tonight: Listen when there's narration audio,
- * otherwise Read it yourself. Then the song, the parent guide, and a small, quiet book link.
+ * Story page: big cover, then one row of ways to share it tonight (Listen leads when there's
+ * narration audio, otherwise Read), the parent guide, and a small, quiet link to the book.
  * Unreleased stories stay fully locked (MG, 2026-12-05).
  */
 export default function StoryPage() {
@@ -20,64 +23,77 @@ export default function StoryPage() {
   const { c } = useTheme();
   if (!story) return <Screen><P>Story not found.</P></Screen>;
 
+  const W = Math.min(width, 720);
   const song = songsForStory(story)[0];
   const book = story.bookId ? getBook(story.bookId) : null;
   const playable = isPlayable(story.release);
   const hasAudio = !!story.narration;
-  const label = releaseLabel(story.release);
-
-  const listen = <BigButton key="listen" primary label="🎧 Listen" sub="Narration with pictures" onPress={() => router.push(`/listen/${story.id}`)} />;
-  const read = (
-    <BigButton
-      key="read"
-      primary={!hasAudio}
-      label="📖 Read it yourself"
-      sub={hasAudio ? 'Large, dim-friendly script' : 'Read it aloud tonight · narration audio coming soon'}
-      disabled={!story.script}
-      onPress={() => router.push(`/read/${story.id}`)}
-    />
-  );
+  const art = storyArt(story);
 
   return (
     <Screen>
-      <Stack.Screen options={{ title: story.title }} />
-      <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 40 }}>
-        <PictureFrame pictures={picturesFor(story.id)} index={0} width={width - 32} />
-        <H size={26}>{story.title}</H>
-        {story.passage ? <P dim>{story.passage}</P> : null}
+      <Stack.Screen options={{ title: '' }} />
+      <ScrollView contentContainerStyle={{ paddingBottom: 48, maxWidth: 720, width: '100%', alignSelf: 'center' }}>
+        <Cover story={story} width={W} height={Math.round(W * 0.82)} radius={0} iconScale={0.3}>
+          <LinearGradient colors={['rgba(14,18,48,0.35)', 'rgba(14,18,48,0)', c.bg]} locations={[0, 0.35, 1]} style={{ flex: 1 }} />
+        </Cover>
 
-        {!playable ? (
-          <>
-            {label ? <Badge text={label} /> : null}
-            <View style={{ marginTop: 16 }}>
-              <P dim>This story is on its way. It will open here when it's ready.</P>
-            </View>
-          </>
-        ) : (
-          <>
-            {hasAudio ? [listen, read] : [read]}
-            {song ? (
-              <BigButton
-                label={`🎵 Song: ${song.title}`}
-                sub={song.audio ? 'Audio only, with the pictures' : 'Sing along with the words'}
-                onPress={() => router.push(`/song/${song.id}`)}
-              />
-            ) : null}
-            {story.youtubeUrl ? <BigButton label="📺 Watch on TV" sub="Opens YouTube (@Eliora-kids)" onPress={() => openOutside(story.youtubeUrl, 'YouTube')} /> : null}
+        <View style={{ paddingHorizontal: 20, marginTop: -56 }}>
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+            {story.passage ? <Badge icon="book-outline" text={story.passage} /> : null}
+            {!playable ? <Badge icon="lock-closed" text={releaseLabel(story.release) ?? 'Coming soon'} /> : null}
+          </View>
+          <Display style={{ marginTop: 10 }}>{story.title}</Display>
 
-            <ParentGuide story={story} />
+          {!playable ? (
+            <Panel style={{ marginTop: 18, flexDirection: 'row', alignItems: 'center' }}>
+              <Ionicons name="time-outline" size={26} color={c.accent} />
+              <Body style={{ marginLeft: 12, flex: 1 }}>This story is on its way. It will open here when it's ready.</Body>
+            </Panel>
+          ) : (
+            <>
+              <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 22 }}>
+                {hasAudio ? <ActionCircle primary icon="headset" label="Listen" onPress={() => router.push(`/listen/${story.id}`)} /> : null}
+                <ActionCircle primary={!hasAudio} icon="book" label={hasAudio ? 'Read it' : 'Read aloud'} disabled={!story.script} onPress={() => router.push(`/read/${story.id}`)} />
+                {song ? <ActionCircle icon="musical-notes" label="Song" onPress={() => router.push(`/song/${song.id}`)} /> : null}
+                {story.youtubeUrl ? <ActionCircle icon="tv-outline" label="On TV" onPress={() => openOutside(story.youtubeUrl, 'YouTube')} /> : null}
+                {!hasAudio ? <View style={{ width: 78 }} /> : null}
+              </View>
+              {!hasAudio ? <Small style={{ marginTop: 12 }}>Narration audio is coming soon. Tonight, you can read it aloud and let them imagine it.</Small> : null}
 
-            <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', marginTop: 24 }}>
-              <Text style={{ color: c.dim, fontSize: 14 }}>Get the book: </Text>
-              <Pressable onPress={() => (book ? router.push(`/book/${book.id}`) : openOutside(null, 'the print book'))} style={{ paddingVertical: 10, paddingRight: 12 }}>
-                <Text style={{ color: c.dim, fontSize: 14, textDecorationLine: 'underline' }}>{book ? `“${book.title}”` : 'print book'}</Text>
-              </Pressable>
-              <Pressable onPress={() => openOutside(story.pdf?.url ?? null, 'the story PDF')} style={{ paddingVertical: 10 }}>
-                <Text style={{ color: c.dim, fontSize: 14, textDecorationLine: 'underline' }}>this story as a PDF</Text>
-              </Pressable>
-            </View>
-          </>
-        )}
+              {song ? (
+                <Tap onPress={() => router.push(`/song/${song.id}`)} label={song.title} style={{ marginTop: 22 }}>
+                  <LinearGradient colors={art.colors} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ borderRadius: R.lg, padding: 16, flexDirection: 'row', alignItems: 'center' }}>
+                    <View style={{ width: 48, height: 48, borderRadius: 24, backgroundColor: 'rgba(255,248,236,0.18)', alignItems: 'center', justifyContent: 'center', marginRight: 14 }}>
+                      <Ionicons name="musical-notes" size={22} color="#FFF8EC" />
+                    </View>
+                    <View style={{ flex: 1 }}>
+                      <Text style={{ color: 'rgba(255,248,236,0.75)', fontFamily: F.heavy, fontSize: 11, letterSpacing: 1 }}>THIS STORY'S SONG</Text>
+                      <Text numberOfLines={1} style={{ color: '#FFF8EC', fontFamily: F.black, fontSize: 18 }}>{song.title}</Text>
+                    </View>
+                    <Ionicons name="chevron-forward" size={20} color="#FFF8EC" />
+                  </LinearGradient>
+                </Tap>
+              ) : null}
+
+              <ParentGuide story={story} />
+
+              {book ? (
+                <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 28 }}>
+                  <Ionicons name="library-outline" size={16} color={c.faint} />
+                  <Text style={{ color: c.faint, fontFamily: F.semibold, fontSize: 14, marginLeft: 8 }}>From the book </Text>
+                  <Pressable onPress={() => router.push(`/book/${book.id}`)} hitSlop={8}>
+                    <Text style={{ color: c.dim, fontFamily: F.bold, fontSize: 14, textDecorationLine: 'underline' }}>{book.title}</Text>
+                  </Pressable>
+                  <Text style={{ color: c.faint, fontSize: 14 }}>  ·  </Text>
+                  <Pressable onPress={() => openOutside(story.pdf?.url ?? null, 'the story PDF')} hitSlop={8}>
+                    <Text style={{ color: c.dim, fontFamily: F.bold, fontSize: 14, textDecorationLine: 'underline' }}>PDF</Text>
+                  </Pressable>
+                </View>
+              ) : null}
+            </>
+          )}
+        </View>
       </ScrollView>
     </Screen>
   );

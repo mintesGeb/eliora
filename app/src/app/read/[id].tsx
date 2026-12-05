@@ -1,3 +1,5 @@
+import { Ionicons } from '@expo/vector-icons';
+import { F } from '@/ui/theme';
 import { Stack, useLocalSearchParams } from 'expo-router';
 import React, { useEffect, useState } from 'react';
 import { Pressable, ScrollView, Text, useWindowDimensions, View } from 'react-native';
@@ -27,12 +29,12 @@ export default function ReadIt() {
 
   return (
     <View style={{ flex: 1, backgroundColor: '#0b0d18' }}>
-      <Stack.Screen options={{ title: story.title, headerStyle: { backgroundColor: '#0b0d18' }, headerTintColor: text }} />
-      <View style={{ padding: 12 }}>
-        <PictureFrame pictures={pics} index={picIndex} width={width - 24} />
+      <Stack.Screen options={{ title: '', headerTintColor: text }} />
+      <View style={{ paddingHorizontal: 20, paddingTop: 92, alignItems: 'center' }}>
+        <PictureFrame pictures={pics} index={picIndex} width={Math.min(width, 640) - 40} story={story} />
       </View>
       <ScrollView
-        contentContainerStyle={{ padding: 20, paddingBottom: 80 }}
+        contentContainerStyle={{ padding: 24, paddingBottom: 110, maxWidth: 680, width: '100%', alignSelf: 'center' }}
         scrollEventThrottle={200}
         onScroll={(e) => {
           const { contentOffset, contentSize } = e.nativeEvent;
@@ -40,14 +42,16 @@ export default function ReadIt() {
           setPara(Math.max(0, Math.min(story.script!.length - 1, Math.floor(frac * story.script!.length))));
         }}
       >
+        <Text style={{ color: '#F4C25B', fontFamily: F.black, fontSize: 12, letterSpacing: 1.2 }}>READ ALOUD</Text>
+        <Text style={{ color: text, fontFamily: F.black, fontSize: 28, lineHeight: 33, marginTop: 4, marginBottom: 18 }}>{story.title}</Text>
         {story.script.map((p, i) => (
-          <Text key={i} style={{ color: text, fontSize: size, lineHeight: size * 1.5, marginBottom: size }}>{p}</Text>
+          <Text key={i} style={{ color: text, fontFamily: F.semibold, fontSize: size, lineHeight: size * 1.55, marginBottom: size }}>{p}</Text>
         ))}
       </ScrollView>
       <View style={{ position: 'absolute', right: 16, bottom: 24, flexDirection: 'row' }}>
-        {[['A−', -2], ['A+', 2]].map(([l, d]) => (
-          <Pressable key={l} onPress={() => setSize((s) => Math.max(16, Math.min(40, s + (d as number))))} style={{ width: 56, height: 56, borderRadius: 28, backgroundColor: '#1f2540', alignItems: 'center', justifyContent: 'center', marginLeft: 8 }}>
-            <Text style={{ color: text, fontSize: 20 }}>{l}</Text>
+        {([['remove', -2], ['add', 2]] as const).map(([l, d]) => (
+          <Pressable key={l} accessibilityLabel={d > 0 ? 'Bigger text' : 'Smaller text'} onPress={() => setSize((s) => Math.max(16, Math.min(40, s + d)))} style={{ width: 56, height: 56, borderRadius: 28, backgroundColor: '#1B2152', borderWidth: 1, borderColor: 'rgba(255,255,255,0.08)', alignItems: 'center', justifyContent: 'center', marginLeft: 10, flexDirection: 'row' }}>
+            <Text style={{ color: text, fontFamily: F.black, fontSize: 15 }}>A</Text><Ionicons name={l} size={16} color={text} />
           </Pressable>
         ))}
       </View>
