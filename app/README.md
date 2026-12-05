@@ -18,7 +18,7 @@ Everything is data in `src/content/`:
 - `generated/stories.json`, `songs.json`, `pictures.ts`: produced by `npm run import-content`
   from `../episodes.json`, `../episodes/<slug>/{narration,lyrics}.txt` and `../ep<nn>/` pictures. Re-run when episodes are added.
 - `overrides.ts`: narration and song audio, PDF links, per-item release overrides.
-- `books.ts`: 12 books in 4 packs, print format and buy slots. **Story lists are TODO.**
+- `books.ts`: 12 books in 4 packs with their 4 stories each, print format and buy slots.
 - `merch.ts`: shop collections and items (placeholder).
 - `types.ts`: Story, Song, Book, Pack, MerchItem, generic Collection, Release (available / comingSoon + price + date).
 
