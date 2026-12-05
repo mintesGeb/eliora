@@ -3,6 +3,7 @@ import React, { useState } from 'react';
 import { ScrollView, View } from 'react-native';
 import { PicturePlayer } from '@/audio/PicturePlayer';
 import { getStory, isPlayable, picturesFor, songsForStory } from '@/content/registry';
+import { sampleLimit } from '@/content/types';
 import { useSharedRecord } from '@/state/sharedRecord';
 import { ParentGuide } from '@/ui/ParentGuide';
 import { Button, P, Screen } from '@/ui/theme';
@@ -24,6 +25,7 @@ export default function Listen() {
           source={story.narration ?? null}
           pictures={picturesFor(story.id)}
           story={story}
+          sampleSeconds={sampleLimit(story.release)}
           title={story.title}
           subtitle={story.passage ?? undefined}
           onStart={() => record({ itemId: story.id, kind: 'story', how: 'listened' })}

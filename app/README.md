@@ -29,6 +29,16 @@ Everything is data in `src/content/`:
 Release rule used by the importer: `published` episodes are **available**; all others are
 **Coming soon · $1.99** until published.
 
+## Files from one place (Cloudflare-ready)
+Every picture, audio file and book page is referred to by an **asset key**: its path under `app/assets/`
+(e.g. `books/book-he-is-alive/cover.jpg`). `src/content/assets.ts` resolves keys:
+- `ASSET_BASE_URL = null` in `src/config.ts` → bundled copies (today).
+- `ASSET_BASE_URL = 'https://<your R2 public domain>'` → loaded from Cloudflare R2; then run
+  `python3 scripts/build_asset_map.py --remote` so the app no longer bundles them (small download).
+After adding or changing files in `assets/`, run `python3 scripts/build_asset_map.py`.
+`.github/workflows/eliora-app-assets.yml` uploads `assets/{audio,pictures,books}` to R2 on push once the
+R2 secrets are set in GitHub (R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_BUCKET).
+
 ## Rules baked in
 - Still pictures plus audio only. No video, no animation; gentle fade between pictures.
 - No backend, accounts, payments, ads, analytics or tracking. Prices and links are display data.

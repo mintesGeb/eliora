@@ -52,12 +52,10 @@ export default function StoryPage() {
             </Panel>
           ) : (
             <>
-              <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 22 }}>
+              <View style={{ flexDirection: 'row', justifyContent: 'space-around', marginTop: 22 }}>
                 {hasAudio ? <ActionCircle primary icon="headset" label="Listen" onPress={() => router.push(`/listen/${story.id}`)} /> : null}
                 <ActionCircle primary={!hasAudio} icon="book" label={hasAudio ? 'Read it' : 'Read aloud'} disabled={!story.script} onPress={() => router.push(`/read/${story.id}`)} />
-                {song ? <ActionCircle icon="musical-notes" label="Song" onPress={() => router.push(`/song/${song.id}`)} /> : null}
-                {story.youtubeUrl ? <ActionCircle icon="tv-outline" label="On TV" onPress={() => openOutside(story.youtubeUrl, 'YouTube')} /> : null}
-                {!hasAudio ? <View style={{ width: 78 }} /> : null}
+                <ActionCircle icon="tv-outline" label="Big screen" onPress={() => router.push(`/tv/${story.id}`)} />
               </View>
               {!hasAudio ? <Small style={{ marginTop: 12 }}>Narration audio is coming soon. Tonight, you can read it aloud and let them imagine it.</Small> : null}
 

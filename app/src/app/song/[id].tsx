@@ -3,6 +3,7 @@ import React from 'react';
 import { ScrollView, Text, View } from 'react-native';
 import { PicturePlayer } from '@/audio/PicturePlayer';
 import { getSong, isPlayable, picturesFor, storyForSong } from '@/content/registry';
+import { sampleLimit } from '@/content/types';
 import { useSharedRecord } from '@/state/sharedRecord';
 import { useParentCheck } from '@/ui/ParentCheck';
 import { Button, F, Heading, P, Panel, Screen, useTheme } from '@/ui/theme';
@@ -25,6 +26,7 @@ export default function SongScreen() {
           source={song.audio ?? null}
           pictures={picturesFor(song.storyId)}
           story={story}
+          sampleSeconds={sampleLimit(song.release)}
           title={song.title}
           subtitle={[song.subtitle && `“${song.subtitle}”`, story && `Song for ${story.title}`].filter(Boolean).join(' · ') || undefined}
           missingAudioNote="The recording is coming soon. Sing it together from the words below."
@@ -37,7 +39,7 @@ export default function SongScreen() {
           </Panel>
         ) : null}
         {story ? <View style={{ marginTop: 16 }}><Button icon="book" label={`The story: ${story.title}`} onPress={() => router.push(`/story/${story.id}`)} /></View> : null}
-        {song.youtubeUrl ? <View style={{ marginTop: 10 }}><Button kind="ghost" icon="tv-outline" label="Watch the song on TV" onPress={() => openOutside(song.youtubeUrl, 'YouTube')} /></View> : null}
+        {story ? <View style={{ marginTop: 10 }}><Button kind="ghost" icon="tv-outline" label="Show it on the big screen" onPress={() => router.push(`/tv/${story.id}?song=1`)} /></View> : null}
       </ScrollView>
     </Screen>
   );

@@ -3,8 +3,10 @@ import { setAudioModeAsync, useAudioPlayer, useAudioPlayerStatus, type AudioPlay
 import React, { useEffect, useRef, useState } from 'react';
 import { Pressable, Text, View, useWindowDimensions } from 'react-native';
 import type { AudioRef, Story } from '@/content/types';
+import type { Img } from '@/content/assets';
 import { F, R, Tap, useTheme } from '@/ui/theme';
 import { PictureFrame } from './PictureFrame';
+import { LightsOut } from './LightsOut';
 
 /** Background playback, silent switch ignored, keep playing with the screen off. */
 export async function configureAudio() {
@@ -85,15 +87,17 @@ export function SleepChip({ mins, onPress, inline }: { mins: number; onPress: ()
  * Audio + still pictures. Pictures change like turning pages, spread evenly across
  * the audio. Never video, never animation (design principle 0b).
  */
-export function PicturePlayer({ source, pictures, story, title, subtitle, onFinish, onStart, missingAudioNote }: {
+export function PicturePlayer({ source, pictures, story, title, subtitle, onFinish, onStart, missingAudioNote, sampleSeconds }: {
   source: AudioRef;
-  pictures: number[];
+  pictures: Img[];
   story?: Story;
   title: string;
   subtitle?: string;
   onFinish?: () => void;
   onStart?: () => void;
   missingAudioNote?: string;
+  /** Sample switch: stop after this many seconds (null = play it all). */
+  sampleSeconds?: number | null;
 }) {
   const { c } = useTheme();
   const player = useAudioPlayer((source ?? null) as AudioSource);
@@ -108,6 +112,11 @@ export function PicturePlayer({ source, pictures, story, title, subtitle, onFini
     try { player.setActiveForLockScreen(true, { title, artist: 'Eliora', albumTitle: subtitle }); } catch {}
   }, [player, source, title]);
   useEffect(() => { if (status.didJustFinish) onFinish?.(); }, [status.didJustFinish]);
+  const [sampled, setSampled] = useState(false);
+  const [dark, setDark] = useState(false);
+  useEffect(() => {
+    if (sampleSeconds && status.playing && status.currentTime >= sampleSeconds) { fadeOutAndPause(player, 2500); setSampled(true); }
+  }, [status.currentTime]);
 
   const page = pictures.length && status.duration > 0
     ? Math.min(pictures.length - 1, Math.floor((status.currentTime / status.duration) * pictures.length))
@@ -116,7 +125,7 @@ export function PicturePlayer({ source, pictures, story, title, subtitle, onFini
   const toggle = () => {
     if (!source) return;
     if (status.playing) player.pause();
-    else { onStart?.(); if (status.didJustFinish) player.seekTo(0); player.play(); }
+    else { onStart?.(); if (status.didJustFinish || (sampleSeconds && status.currentTime >= sampleSeconds)) player.seekTo(0); setSampled(false); player.play(); }
   };
   const skip = (d: number) => source && player.seekTo(Math.max(0, Math.min(status.duration || 0, status.currentTime + d)));
 
@@ -154,7 +163,19 @@ export function PicturePlayer({ source, pictures, story, title, subtitle, onFini
         </Tap>
         {side('play-forward', 15, 'Forward 15 seconds')}
       </View>
-      <SleepChip mins={sleep.mins} onPress={sleep.cycle} />
+      {sampled ? (
+        <Text style={{ color: c.accent, fontFamily: F.bold, fontSize: 14, marginTop: 14, textAlign: 'center' }}>That was a sample. The full story comes with the book or the story PDF.</Text>
+      ) : null}
+      <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', marginTop: 18, gap: 10 }}>
+        <SleepChip inline mins={sleep.mins} onPress={sleep.cycle} />
+        {source ? (
+          <Tap onPress={() => setDark(true)} label="Lights out" style={{ flexDirection: 'row', alignItems: 'center', height: 40, paddingHorizontal: 16, borderRadius: R.pill, backgroundColor: c.card, borderWidth: 1, borderColor: c.border }}>
+            <Ionicons name="moon-outline" size={16} color={c.dim} />
+            <Text style={{ color: c.dim, fontFamily: F.bold, fontSize: 14, marginLeft: 8 }}>Lights out</Text>
+          </Tap>
+        ) : null}
+      </View>
+      <LightsOut visible={dark} playing={status.playing} title={title} onToggle={toggle} onClose={() => setDark(false)} />
     </View>
   );
 }

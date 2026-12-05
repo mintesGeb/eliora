@@ -7,13 +7,20 @@ export type Price = number; // USD, display only in v0 (no payments)
 
 /** Release status shared by every item. Coming-soon items show but can't be played. */
 export type Release =
-  | { state: 'available' }
+  | { state: 'available'; sampleSeconds?: number }
   | { state: 'comingSoon'; price?: Price; releaseDate?: string };
+
+/**
+ * Sample switch (off by default): set `sampleSeconds` on an available item's release to let it play
+ * only that long, followed by a gentle "get the full story" note. For later, when some content is sold.
+ * Example in overrides.ts:  release: { state: 'available', sampleSeconds: 90 }
+ */
+export const sampleLimit = (r: Release): number | null => (r.state === 'available' && r.sampleSeconds ? r.sampleSeconds : null);
 
 /** A link out of the app. Always opened behind the parent check. */
 export type BuyLink = { url: string | null; price: Price | null; label?: string };
 
-/** Audio source: a bundled require() id, or a remote/local uri. null = not added yet. */
+/** Resolved audio source: a bundled file or a URL (see content/assets.ts). null = not added yet. */
 export type AudioRef = number | { uri: string } | null;
 
 /** Parent guide from ../episodes/<slug>/guide.txt. */
@@ -84,7 +91,7 @@ export type MerchItem = {
   id: string;
   name: string;
   characters: Character[];
-  image: number | null;
+  image: number | { uri: string } | null;
   variants: string[];
   price: Price | null;
   buy: BuyLink;

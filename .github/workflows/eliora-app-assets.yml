@@ -1,0 +1,41 @@
+# Uploads the Storybook app's pictures, audio and book pages to Cloudflare R2.
+# Each file's path under app/assets/ is its key in the bucket (see app/src/content/assets.ts).
+#
+# Does nothing until these repository secrets exist (Settings → Secrets and variables → Actions):
+#   R2_ACCOUNT_ID         Cloudflare account ID
+#   R2_ACCESS_KEY_ID      R2 API token access key ID (Object Read & Write on the bucket)
+#   R2_SECRET_ACCESS_KEY  R2 API token secret
+#   R2_BUCKET             bucket name, e.g. eliora-media
+name: Eliora app assets → R2
+
+on:
+  push:
+    branches: [eliora-storybook-app]
+    paths: ['app/assets/audio/**', 'app/assets/pictures/**', 'app/assets/books/**']
+  workflow_dispatch:
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    env:
+      R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      AWS_DEFAULT_REGION: auto
+      R2_BUCKET: ${{ secrets.R2_BUCKET }}
+    steps:
+      - name: Skip until R2 is set up
+        if: env.R2_ACCOUNT_ID == '' || env.R2_BUCKET == ''
+        run: echo "R2 secrets not set yet; nothing uploaded."
+      - uses: actions/checkout@v4
+        if: env.R2_ACCOUNT_ID != '' && env.R2_BUCKET != ''
+      - name: Upload new and changed files
+        if: env.R2_ACCOUNT_ID != '' && env.R2_BUCKET != ''
+        run: |
+          for dir in audio pictures books; do
+            [ -d "app/assets/$dir" ] || continue
+            aws s3 sync "app/assets/$dir" "s3://$R2_BUCKET/$dir" \
+              --endpoint-url "https://$R2_ACCOUNT_ID.r2.cloudflarestorage.com" \
+              --cache-control "public, max-age=31536000, immutable" \
+              --size-only --no-progress
+          done

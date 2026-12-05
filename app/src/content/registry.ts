@@ -5,6 +5,7 @@ import { bookPages, type BookStoryPages } from './generated/bookPages';
 import { books, packs } from './books';
 import { merchCollections, merchItems } from './merch';
 import { overrides } from './overrides';
+import { asset, assetList, type Img } from './assets';
 import { isInWindow, seasonalSets, type SeasonalSet } from './seasons';
 import type { Book, Release, Song, Story } from './types';
 
@@ -15,7 +16,7 @@ export const stories: Story[] = (storiesJson as Story[]).map((s) => {
   const bookId = books.find((b) => b.storyIds.includes(s.id))?.id ?? null;
   return {
     ...s,
-    narration: o.narration ?? null,
+    narration: asset(o.narration),
     release: o.release ?? s.release,
     bookId,
     pdf: o.pdf ?? { url: null, price: DEFAULT_PDF_PRICE, label: 'Buy this story (PDF)' },
@@ -25,7 +26,7 @@ export const stories: Story[] = (storiesJson as Story[]).map((s) => {
 export const songs: Song[] = (songsJson as Song[]).map((g) => {
   const story = stories.find((s) => s.id === g.storyId);
   const o = story ? overrides[story.slug] ?? {} : {};
-  return { ...g, title: o.songTitle ?? g.title, subtitle: o.songSubtitle ?? null, audio: o.song ?? null, release: o.release ?? g.release };
+  return { ...g, title: o.songTitle ?? g.title, subtitle: o.songSubtitle ?? null, audio: asset(o.song), release: o.release ?? g.release };
 });
 
 export { books, packs, merchItems, merchCollections };
@@ -56,31 +57,35 @@ export function bookPagesFor(story: Story): BookStoryPages | null {
  * Still pictures for a story, in order. Episode scene sets (24 pictures, eps 38-42) come first;
  * otherwise the picture spreads from the printed book. Empty = show the book-colour cover art.
  */
-export const picturesFor = (storyId: string): number[] => {
+export const picturesFor = (storyId: string): Img[] => {
   const s = getStory(storyId);
   if (!s) return [];
-  if (s.pictureSetId && pictureSets[s.pictureSetId]?.length) return pictureSets[s.pictureSetId];
-  return bookPagesFor(s)?.spreads ?? [];
+  if (s.pictureSetId && pictureSets[s.pictureSetId]?.length) return assetList(pictureSets[s.pictureSetId]);
+  return assetList(bookPagesFor(s)?.spreads);
 };
 
 /** Portrait cover for cards: the story's title page from the printed book. */
-export const storyCoverImage = (story: Story): number | undefined => bookPagesFor(story)?.titlePage ?? picturesFor(story.id)[0];
+export const storyCoverImage = (story: Story): Img | undefined => asset(bookPagesFor(story)?.titlePage) ?? picturesFor(story.id)[0];
 
 /** Front cover of a printed book. */
-export const bookCoverImage = (bookId: string): number | null => bookPages[bookId]?.cover ?? null;
+export const bookCoverImage = (bookId: string): Img | null => asset(bookPages[bookId]?.cover);
 
 /** Every page of a book in reading order, for the in-app book reader. */
-export type ReaderPage = { image: number; kind: 'cover' | 'contents' | 'title' | 'spread' | 'pray'; storyIndex?: number };
+export type ReaderPage = { image: Img; kind: 'cover' | 'contents' | 'title' | 'spread' | 'pray'; storyIndex?: number };
 export function readerPages(bookId: string): ReaderPage[] {
   const b = bookPages[bookId];
   if (!b) return [];
   const out: ReaderPage[] = [];
-  if (b.cover) out.push({ image: b.cover, kind: 'cover' });
-  out.push({ image: b.contents, kind: 'contents' });
+  const add = (key: string | null | undefined, kind: ReaderPage['kind'], storyIndex?: number) => {
+    const image = asset(key);
+    if (image) out.push({ image, kind, storyIndex });
+  };
+  add(b.cover, 'cover');
+  add(b.contents, 'contents');
   b.stories.forEach((st, i) => {
-    out.push({ image: st.titlePage, kind: 'title', storyIndex: i });
-    st.spreads.forEach((img) => out.push({ image: img, kind: 'spread', storyIndex: i }));
-    if (st.pray) out.push({ image: st.pray, kind: 'pray', storyIndex: i });
+    add(st.titlePage, 'title', i);
+    st.spreads.forEach((k) => add(k, 'spread', i));
+    add(st.pray, 'pray', i);
   });
   return out;
 }

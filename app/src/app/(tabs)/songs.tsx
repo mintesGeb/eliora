@@ -23,12 +23,12 @@ export default function Songs() {
         <ScreenTitle title="Songs" sub="One song for every story" />
 
         <View style={{ paddingHorizontal: 20, marginTop: 16 }}>
-          <Tap onPress={() => router.push('/playlist')} label="Speaker playlist">
+          <Tap onPress={() => router.push('/playlist')} label="Long listen">
             <LinearGradient colors={['#F4C25B', '#C9772E']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ borderRadius: R.xl, padding: 22, flexDirection: 'row', alignItems: 'center' }}>
               <View style={{ flex: 1 }}>
-                <Text style={{ color: '#2A1A00', fontFamily: F.black, fontSize: 12, letterSpacing: 1.2 }}>SPEAKER PLAYLIST</Text>
-                <Text style={{ color: '#2A1A00', fontFamily: F.black, fontSize: 24, lineHeight: 28, marginTop: 4 }}>Sing-along time, no screen needed</Text>
-                <Text style={{ color: 'rgba(42,26,0,0.75)', fontFamily: F.bold, fontSize: 14, marginTop: 6 }}>{withAudio.length} songs · plays once, then goodnight</Text>
+                <Text style={{ color: '#2A1A00', fontFamily: F.black, fontSize: 12, letterSpacing: 1.2 }}>LONG LISTEN</Text>
+                <Text style={{ color: '#2A1A00', fontFamily: F.black, fontSize: 24, lineHeight: 28, marginTop: 4 }}>Songs and stories for the speaker, no screen needed</Text>
+                <Text style={{ color: 'rgba(42,26,0,0.75)', fontFamily: F.bold, fontSize: 14, marginTop: 6 }}>{withAudio.length} songs · play it all, or set a stop time</Text>
               </View>
               <View style={{ width: 64, height: 64, borderRadius: 32, backgroundColor: '#2A1A00', alignItems: 'center', justifyContent: 'center', marginLeft: 12 }}>
                 <Ionicons name="play" size={28} color="#F4C25B" style={{ marginLeft: 3 }} />

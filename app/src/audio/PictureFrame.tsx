@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { Animated, Image, Platform, View } from 'react-native';
 import type { Story } from '@/content/types';
+import type { Img } from '@/content/assets';
 import { Cover } from '@/ui/cards';
 import { R, useTheme } from '@/ui/theme';
 
@@ -8,7 +9,7 @@ import { R, useTheme } from '@/ui/theme';
  * One still picture at a time with a gentle fade between pages. No motion inside a picture.
  * Stories without pictures yet show their book's cover art instead.
  */
-export function PictureFrame({ pictures, index, width, story }: { pictures: number[]; index: number; width: number; story?: Story }) {
+export function PictureFrame({ pictures, index, width, story }: { pictures: Img[]; index: number; width: number; story?: Story }) {
   const { c } = useTheme();
   const height = Math.round(width * 0.66);
   const fade = useRef(new Animated.Value(1)).current;
