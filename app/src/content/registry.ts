@@ -23,7 +23,7 @@ export const stories: Story[] = (storiesJson as Story[]).map((s) => {
 export const songs: Song[] = (songsJson as Song[]).map((g) => {
   const story = stories.find((s) => s.id === g.storyId);
   const o = story ? overrides[story.slug] ?? {} : {};
-  return { ...g, audio: o.song ?? null, release: o.release ?? g.release };
+  return { ...g, title: o.songTitle ?? g.title, subtitle: o.songSubtitle ?? null, audio: o.song ?? null, release: o.release ?? g.release };
 });
 
 export { books, packs, merchItems, merchCollections };
@@ -34,7 +34,13 @@ export const getBook = (id: string) => books.find((b) => b.id === id);
 export const getPack = (id: string) => packs.find((p) => p.id === id);
 export const songsForStory = (s: Story) => s.songIds.map(getSong).filter(Boolean) as Song[];
 export const storyForSong = (g: Song) => getStory(g.storyId);
+/** Book screens show the book's printed title; story screens show the episode title. */
+export const bookStoryTitle = (b: Book, s: Story) => b.storyTitles?.[s.id] ?? s.title;
 export const storiesForBook = (b: Book) => b.storyIds.map(getStory).filter(Boolean) as Story[];
+
+/** Branded stand-ins for stories with no still pictures yet (Eliora logo art). */
+export const PLACEHOLDER_PICTURE: number = require('../../assets/brand/placeholder.jpg');
+export const PLACEHOLDER_THUMB: number = require('../../assets/brand/thumb.jpg');
 
 /** Still pictures for a story (or the song's story). Empty = show the placeholder card. */
 export const picturesFor = (storyId: string): number[] => {

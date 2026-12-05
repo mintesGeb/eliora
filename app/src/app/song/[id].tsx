@@ -24,7 +24,7 @@ export default function SongScreen() {
           source={song.audio ?? null}
           pictures={picturesFor(song.storyId)}
           title={song.title}
-          subtitle={story ? `Song for ${story.title}` : undefined}
+          subtitle={[song.subtitle && `“${song.subtitle}”`, story && `Song for ${story.title}`].filter(Boolean).join(' · ') || undefined}
           onStart={() => record({ itemId: song.id, kind: 'song', how: 'sang' })}
         />
         {story ? <BigButton label={`📖 Back to the story: ${story.title}`} onPress={() => router.push(`/story/${story.id}`)} /> : null}

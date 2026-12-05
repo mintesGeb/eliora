@@ -1,5 +1,6 @@
 import React from 'react';
 import { ScrollView, Text, View } from 'react-native';
+import { charactersPhrase } from '@/content/characters';
 import { merchCollections, merchItems, releaseLabel } from '@/content/registry';
 import { useParentCheck } from '@/ui/ParentCheck';
 import { Badge, BigButton, Card, H, P, Screen, useTheme } from '@/ui/theme';
@@ -11,7 +12,7 @@ export default function Shop() {
   return (
     <Screen>
       <ScrollView contentContainerStyle={{ padding: 16 }}>
-        <P dim>Shirts, pajamas and more with Nio, Ella, Grandpa Sol and Pip.</P>
+        <P dim>Shirts, pajamas and more with {charactersPhrase()}.</P>
         {merchCollections.map((col) => (
           <View key={col.id}>
             <H>{col.title}</H>

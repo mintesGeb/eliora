@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { Animated, Image, Text, View } from 'react-native';
+import { PLACEHOLDER_PICTURE } from '@/content/registry';
 import { useTheme } from '@/ui/theme';
 
 /** One still picture at a time with a gentle fade between pages. No motion inside a picture. */
@@ -14,9 +15,9 @@ export function PictureFrame({ pictures, index, width }: { pictures: number[]; i
 
   if (!pictures.length) {
     return (
-      <View style={{ width, height, borderRadius: 18, backgroundColor: c.card, borderColor: c.border, borderWidth: 1, alignItems: 'center', justifyContent: 'center' }}>
-        <Text style={{ fontSize: 48 }}>🌙</Text>
-        <Text style={{ color: c.dim, marginTop: 6 }}>Pictures coming soon</Text>
+      <View>
+        <Image source={PLACEHOLDER_PICTURE} style={{ width, height, borderRadius: 18 }} resizeMode="cover" />
+        <Text style={{ color: c.dim, marginTop: 6, textAlign: 'center' }}>Pictures for this story are coming soon</Text>
       </View>
     );
   }

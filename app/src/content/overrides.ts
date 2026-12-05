@@ -13,11 +13,22 @@ import type { AudioRef, BuyLink, Release } from './types';
 export type StoryOverride = {
   narration?: AudioRef;
   song?: AudioRef;
+  songTitle?: string;
+  songSubtitle?: string;
   pdf?: BuyLink;
   release?: Release;
 };
 
 export const overrides: Record<string, StoryOverride> = {
+  // Song titles missing from episodes.json. 15-18 from PLAN-eps15-18.md; 19-21 have no official title yet.
+  '15-queen-esther': { songTitle: 'Brave Queen Esther' },
+  '16-the-lost-sheep': { songTitle: 'One Little Lamb' },
+  '17-the-prodigal-son': { songTitle: 'Welcome Home' },
+  '18-jesus-blesses-the-children': { songTitle: 'Let the Children Come' },
+  '19-pauls-shipwreck': { songTitle: 'Song title TBD', songSubtitle: 'God keeps me safe in the storm' },
+  '20-blind-bartimaeus': { songTitle: 'Song title TBD', songSubtitle: 'Jesus hears me when I call' },
+  '21-ten-thankful-friends': { songTitle: 'Song title TBD', songSubtitle: 'Thank You, Jesus, thank You, thank You' },
+
   '38-jairus-daughter': {
     narration: require('../../assets/audio/38-jairus-daughter/narration.m4a'),
     song: require('../../assets/audio/38-jairus-daughter/song.m4a'),

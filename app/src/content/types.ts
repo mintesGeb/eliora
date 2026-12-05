@@ -41,6 +41,8 @@ export type Story = {
 export type Song = {
   id: string;
   title: string;
+  /** Working subtitle, e.g. the chorus line while the official title is TBD. */
+  subtitle?: string | null;
   storyId: string;
   lyrics: string[] | null;
   youtubeUrl: string | null;
@@ -54,6 +56,8 @@ export type Book = {
   packId: string;
   /** Story ids in book order. TODO slots stay empty until real book data exists. */
   storyIds: string[];
+  /** Story titles as printed in this book, keyed by story id. */
+  storyTitles?: Record<string, string>;
   storySlots: number;
   print: BuyLink;
   pdf?: BuyLink;
@@ -61,7 +65,8 @@ export type Book = {
 
 export type Pack = { id: string; title: string; bookIds: string[]; print: BuyLink };
 
-export type Character = 'Nio' | 'Ella' | 'Grandpa Sol' | 'Pip';
+export type { Character } from './characters';
+import type { Character } from './characters';
 
 export type MerchItem = {
   id: string;

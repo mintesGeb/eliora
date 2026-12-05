@@ -2,7 +2,7 @@ import { router, Stack, useLocalSearchParams } from 'expo-router';
 import React from 'react';
 import { ScrollView } from 'react-native';
 import { PRINT_FORMAT } from '@/content/books';
-import { getBook, getPack, songsForStory, storiesForBook } from '@/content/registry';
+import { bookStoryTitle, getBook, getPack, songsForStory, storiesForBook } from '@/content/registry';
 import { useParentCheck } from '@/ui/ParentCheck';
 import { StoryRow } from '@/ui/StoryRow';
 import { BigButton, Card, H, P, Screen } from '@/ui/theme';
@@ -24,7 +24,7 @@ export default function BookDetail() {
         <H size={26}>{book.title}</H>
         <P dim>{pack ? `${pack.title} pack · ` : ''}{PRINT_FORMAT.trim}</P>
         <H>Stories and songs in this book</H>
-        {list.map((s) => <StoryRow key={s.id} story={s} note={`Song: ${songsForStory(s)[0]?.title ?? '—'}`} />)}
+        {list.map((s) => <StoryRow key={s.id} story={s} title={bookStoryTitle(book, s)} note={`Song: ${songsForStory(s)[0]?.title ?? '—'}`} />)}
         {Array.from({ length: empty }).map((_, k) => (
           <Card key={k}><P dim>Story {list.length + k + 1}: coming soon</P></Card>
         ))}

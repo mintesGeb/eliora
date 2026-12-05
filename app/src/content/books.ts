@@ -1,9 +1,11 @@
 import type { Book, Pack } from './types';
 
 /**
- * 12 picture books in 4 packs of 3, with each book's 4 stories (slugs = folders in ../episodes),
- * as given by MG on 2026-12-05.
- * TODO(links): add print/PDF URLs and prices.
+ * 12 picture books in 4 packs of 3, with each book's 4 stories, as given by MG on 2026-12-05.
+ * Each story is [episode slug (folder in ../episodes), title as printed in the book].
+ * Book screens show the book title; story screens show the episode title.
+ * OPEN: MG to decide which title wins everywhere.
+ * TODO(links): add print/PDF URLs and prices (books not published yet).
  */
 
 /** Print format for "Get the book" copy (KDP decision). */
@@ -14,26 +16,27 @@ export const PRINT_FORMAT = {
 
 const emptyLink = { url: null, price: null };
 
-const packDefs: { id: string; title: string; books: { title: string; stories: string[] }[] }[] = [
+type S = [slug: string, bookTitle: string];
+const packDefs: { id: string; title: string; books: { title: string; stories: S[] }[] }[] = [
   { id: 'gods-people', title: "God's People (Old Testament)", books: [
-    { title: 'In the Beginning', stories: ['05-creation', '02-noahs-ark', '11-joseph-and-his-coat', '06-baby-moses'] },
-    { title: 'God Leads His People', stories: ['29-moses-and-the-burning-bush', '24-miriams-thank-you-dance', '28-joshua-and-jericho', '13-gideon'] },
-    { title: 'Brave Hearts', stories: ['01-david-and-goliath', '14-elijah-and-the-ravens', '03-daniel', '15-queen-esther'] },
+    { title: 'In the Beginning', stories: [['05-creation', 'Creation'], ['02-noahs-ark', "Noah's Ark"], ['11-joseph-and-his-coat', 'Joseph and His Coat'], ['06-baby-moses', 'Baby Moses']] },
+    { title: 'God Leads His People', stories: [['29-moses-and-the-burning-bush', 'Moses and the Burning Bush'], ['24-miriams-thank-you-dance', "Miriam's Thank-You Dance"], ['28-joshua-and-jericho', 'Joshua and the Walls of Jericho'], ['13-gideon', 'Gideon']] },
+    { title: 'Brave Hearts', stories: [['01-david-and-goliath', 'David and Goliath'], ['14-elijah-and-the-ravens', 'Elijah and the Ravens'], ['03-daniel', "Daniel in the Lions' Den"], ['15-queen-esther', 'Queen Esther']] },
   ] },
   { id: 'jesus-comes', title: 'Jesus Comes', books: [
-    { title: 'The First Christmas', stories: ['25-an-angel-visits-mary', '23-birth-of-jesus', '27-shepherds-and-angels', '26-wise-men-follow-the-star'] },
-    { title: 'Jesus Grows Up', stories: ['31-zechariah-elizabeth-and-john', '32-josephs-dream', '40-boy-jesus-temple', '39-jesus-is-baptized'] },
-    { title: 'Jesus and His Friends', stories: ['36-jesus-calls-the-fishermen', '37-water-into-wine', '07-jesus-calms-the-storm', '22-jesus-walks-on-water'] },
+    { title: 'The First Christmas', stories: [['25-an-angel-visits-mary', 'An Angel Visits Mary'], ['23-birth-of-jesus', 'The Birth of Jesus'], ['27-shepherds-and-angels', 'The Shepherds and the Angels'], ['26-wise-men-follow-the-star', 'The Wise Men Follow the Star']] },
+    { title: 'Jesus Grows Up', stories: [['31-zechariah-elizabeth-and-john', 'Zechariah and Baby John'], ['32-josephs-dream', "Joseph's Dream"], ['40-boy-jesus-temple', 'Boy Jesus in the Temple'], ['39-jesus-is-baptized', 'Jesus Is Baptized']] },
+    { title: 'Jesus and His Friends', stories: [['36-jesus-calls-the-fishermen', 'Jesus Calls the Fishermen'], ['37-water-into-wine', 'Water into Wine'], ['07-jesus-calms-the-storm', 'Jesus Calms the Storm'], ['22-jesus-walks-on-water', 'Jesus Walks on Water']] },
   ] },
   { id: 'jesus-loves-and-helps', title: 'Jesus Loves and Helps', books: [
-    { title: "God's Great Love", stories: ['09-good-samaritan', '16-the-lost-sheep', '17-the-prodigal-son', '18-jesus-blesses-the-children'] },
-    { title: 'Jesus Helps and Heals', stories: ['08-feeding-the-5000', '34-four-friends-and-the-roof', '38-jairus-daughter', '20-blind-bartimaeus'] },
-    { title: 'Hearts That Love Jesus', stories: ['10-zacchaeus', '21-ten-thankful-friends', '45-woman-touched-cloak', '46-widows-two-coins'] },
+    { title: "God's Great Love", stories: [['09-good-samaritan', 'The Good Samaritan'], ['16-the-lost-sheep', 'The Lost Sheep'], ['17-the-prodigal-son', 'The Prodigal Son'], ['18-jesus-blesses-the-children', 'Jesus Blesses the Children']] },
+    { title: 'Jesus Helps and Heals', stories: [['08-feeding-the-5000', 'Five Loaves and Two Fish'], ['34-four-friends-and-the-roof', 'Four Friends and the Roof'], ['38-jairus-daughter', "Jairus' Little Girl"], ['20-blind-bartimaeus', 'Blind Bartimaeus']] },
+    { title: 'Hearts That Love Jesus', stories: [['10-zacchaeus', 'Zacchaeus'], ['21-ten-thankful-friends', 'Ten Thankful Friends'], ['45-woman-touched-cloak', 'Just One Touch'], ['46-widows-two-coins', "The Widow's Two Coins"]] },
   ] },
   { id: 'god-keeps-his-promise', title: 'God Keeps His Promise', books: [
-    { title: 'Jesus Teaches Us', stories: ['42-sower-and-seeds', '43-wise-and-foolish-builders', '44-lost-coin', '48-the-mustard-seed'] },
-    { title: 'He Is Alive!', stories: ['33-palm-sunday', '41-jesus-washes-feet', '47-jesus-gives-his-life', '35-he-is-alive'] },
-    { title: 'God Never Gives Up', stories: ['12-ruth-and-naomi', '04-jonah', '19-pauls-shipwreck', '30-gods-best-gift'] },
+    { title: 'Jesus Teaches Us', stories: [['42-sower-and-seeds', 'The Sower and the Seeds'], ['43-wise-and-foolish-builders', 'The Wise and Foolish Builders'], ['44-lost-coin', 'The Lost Coin'], ['48-the-mustard-seed', 'The Mustard Seed']] },
+    { title: 'He Is Alive!', stories: [['33-palm-sunday', 'Jesus Rides Into Jerusalem'], ['41-jesus-washes-feet', "Jesus Washes His Friends' Feet"], ['47-jesus-gives-his-life', 'Jesus Gives His Life'], ['35-he-is-alive', 'He Is Alive!']] },
+    { title: 'God Never Gives Up', stories: [['12-ruth-and-naomi', 'Ruth and Naomi'], ['04-jonah', 'Jonah and the Big Fish'], ['19-pauls-shipwreck', "Paul's Shipwreck"], ['30-gods-best-gift', "God's Best Gift"]] },
   ] },
 ];
 
@@ -44,7 +47,8 @@ export const books: Book[] = packDefs.flatMap((p) =>
     id: `book-${slug(title)}`,
     title,
     packId: p.id,
-    storyIds: stories.map((s) => `story-${s}`),
+    storyIds: stories.map(([s]) => `story-${s}`),
+    storyTitles: Object.fromEntries(stories.map(([s, t]) => [`story-${s}`, t])),
     storySlots: 4,
     print: { ...emptyLink, label: 'Buy print book' },
     pdf: { ...emptyLink, label: 'Buy book PDF' },
