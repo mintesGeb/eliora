@@ -1,4 +1,4 @@
-import { setAudioModeAsync, useAudioPlayer, useAudioPlayerStatus, type AudioSource } from 'expo-audio';
+import { setAudioModeAsync, useAudioPlayer, useAudioPlayerStatus, type AudioPlayer, type AudioSource } from 'expo-audio';
 import React, { useEffect, useRef, useState } from 'react';
 import { Pressable, Text, View, useWindowDimensions } from 'react-native';
 import type { AudioRef } from '@/content/types';
@@ -11,6 +11,21 @@ export async function configureAudio() {
 }
 
 const SLEEP_STEPS = [0, 10, 20, 30, 45]; // minutes
+
+/** Gentle end: lower the volume over a few seconds, then pause (and restore volume for next time). */
+export function fadeOutAndPause(player: AudioPlayer, ms = 8000) {
+  const steps = 16;
+  const start = player.volume ?? 1;
+  let i = 0;
+  const t = setInterval(() => {
+    i += 1;
+    try { player.volume = Math.max(0, start * (1 - i / steps)); } catch {}
+    if (i >= steps) {
+      clearInterval(t);
+      try { player.pause(); player.volume = start; } catch {}
+    }
+  }, ms / steps);
+}
 
 export function useSleepTimer(onSleep: () => void) {
   const [mins, setMins] = useState(0);
@@ -28,18 +43,19 @@ export function useSleepTimer(onSleep: () => void) {
  * Audio + still pictures. Pictures change like turning pages, spread evenly across
  * the audio. Never video, never animation (design principle 0b).
  */
-export function PicturePlayer({ source, pictures, title, subtitle, onFinish, onStart }: {
+export function PicturePlayer({ source, pictures, title, subtitle, onFinish, onStart, missingAudioNote }: {
   source: AudioRef;
   pictures: number[];
   title: string;
   subtitle?: string;
   onFinish?: () => void;
   onStart?: () => void;
+  missingAudioNote?: string;
 }) {
   const { c } = useTheme();
   const player = useAudioPlayer((source ?? null) as AudioSource);
   const status = useAudioPlayerStatus(player);
-  const sleep = useSleepTimer(() => player.pause());
+  const sleep = useSleepTimer(() => fadeOutAndPause(player));
   const { width } = useWindowDimensions();
 
   useEffect(() => { configureAudio(); }, []);
@@ -65,7 +81,7 @@ export function PicturePlayer({ source, pictures, title, subtitle, onFinish, onS
       <Text style={{ color: c.text, fontSize: 22, fontWeight: '700', marginTop: 12, textAlign: 'center' }}>{title}</Text>
       {subtitle ? <Text style={{ color: c.dim, fontSize: 15 }}>{subtitle}</Text> : null}
       {!source ? (
-        <Text style={{ color: c.accent, marginTop: 12, textAlign: 'center' }}>Audio not added yet (placeholder). See src/content/overrides.ts.</Text>
+        <Text style={{ color: c.accent, marginTop: 12, textAlign: 'center' }}>{missingAudioNote ?? 'The recording for this one is coming soon.'}</Text>
       ) : null}
       <Pressable
         accessibilityLabel={status.playing ? 'Pause' : 'Play'}

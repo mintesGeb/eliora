@@ -2,7 +2,7 @@ import { Stack, useLocalSearchParams } from 'expo-router';
 import React, { useEffect, useState } from 'react';
 import { Pressable, ScrollView, Text, useWindowDimensions, View } from 'react-native';
 import { PictureFrame } from '@/audio/PictureFrame';
-import { getStory, picturesFor } from '@/content/registry';
+import { getStory, isPlayable, picturesFor } from '@/content/registry';
 import { useSharedRecord } from '@/state/sharedRecord';
 import { P, Screen } from '@/ui/theme';
 
@@ -17,8 +17,9 @@ export default function ReadIt() {
   const { width } = useWindowDimensions();
   const [size, setSize] = useState(24);
   const [para, setPara] = useState(0);
-  useEffect(() => { if (story) record({ itemId: story.id, kind: 'story', how: 'read' }); }, [story?.id]);
-  if (!story?.script) return <Screen><P>Script not added yet.</P></Screen>;
+  const open = !!story?.script && !!story && isPlayable(story.release);
+  useEffect(() => { if (story && open) record({ itemId: story.id, kind: 'story', how: 'read' }); }, [story?.id]);
+  if (!story?.script || !open) return <Screen style={{ padding: 16 }}><P>This story is on its way.</P></Screen>;
 
   const pics = picturesFor(story.id);
   const picIndex = pics.length ? Math.min(pics.length - 1, Math.floor((para / story.script.length) * pics.length)) : 0;

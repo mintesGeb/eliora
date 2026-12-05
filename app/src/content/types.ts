@@ -16,6 +16,17 @@ export type BuyLink = { url: string | null; price: Price | null; label?: string 
 /** Audio source: a bundled require() id, or a remote/local uri. null = not added yet. */
 export type AudioRef = number | { uri: string } | null;
 
+/** Parent guide from ../episodes/<slug>/guide.txt. */
+export type Guide = {
+  summary?: string;
+  memoryLine?: string;
+  questionsYoung?: string;
+  questionsOlder?: string;
+  prayer?: string;
+  activity?: string;
+  parentNote?: string;
+};
+
 export type Story = {
   id: string;
   n: number;
@@ -29,6 +40,7 @@ export type Story = {
   pictureSetId: string | null;
   /** One song per story today; an array so more can be added later. */
   songIds: string[];
+  guide?: Guide | null;
   youtubeUrl: string | null;
   season?: string | null;
   release: Release;

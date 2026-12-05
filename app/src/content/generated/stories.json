@@ -24,6 +24,7 @@
   "songIds": [
    "song-01-david-and-goliath"
   ],
+  "guide": null,
   "youtubeUrl": null,
   "season": null,
   "release": {
@@ -55,6 +56,7 @@
   "songIds": [
    "song-02-noahs-ark"
   ],
+  "guide": null,
   "youtubeUrl": "https://youtu.be/cyaZ50gEOcI",
   "season": null,
   "release": {
@@ -86,6 +88,7 @@
   "songIds": [
    "song-03-daniel"
   ],
+  "guide": null,
   "youtubeUrl": "https://youtu.be/odF6I-7ST0I",
   "season": null,
   "release": {
@@ -117,6 +120,7 @@
   "songIds": [
    "song-04-jonah"
   ],
+  "guide": null,
   "youtubeUrl": "https://youtu.be/rnpuaAnSfDE",
   "season": null,
   "release": {
@@ -148,6 +152,7 @@
   "songIds": [
    "song-05-creation"
   ],
+  "guide": null,
   "youtubeUrl": "https://youtu.be/0ly9c1YGwDw",
   "season": null,
   "release": {
@@ -179,6 +184,7 @@
   "songIds": [
    "song-06-baby-moses"
   ],
+  "guide": null,
   "youtubeUrl": "https://youtu.be/59D6ZXvWkus",
   "season": null,
   "release": {
@@ -210,6 +216,7 @@
   "songIds": [
    "song-07-jesus-calms-the-storm"
   ],
+  "guide": null,
   "youtubeUrl": "https://youtu.be/nhncIBHOrxg",
   "season": null,
   "release": {
@@ -241,6 +248,7 @@
   "songIds": [
    "song-08-feeding-the-5000"
   ],
+  "guide": null,
   "youtubeUrl": "https://youtu.be/JgejfeVEVAk",
   "season": null,
   "release": {
@@ -272,6 +280,14 @@
   "songIds": [
    "song-09-good-samaritan"
   ],
+  "guide": {
+   "summary": "Jesus tells about a Samaritan who stops to help a hurt stranger, showing that our neighbor is anyone who needs help (Luke 10:25-37).",
+   "memoryLine": "Be kind to everyone like Jesus!",
+   "questionsYoung": "Who helped the man on the road?",
+   "questionsOlder": "Why do you think the Samaritan stopped when the others walked by? Who could you help this week?",
+   "prayer": "Dear Jesus, thank You for loving everyone. Help me be kind to my neighbors. Amen.",
+   "activity": "Make a \"kindness kit\" together: a bandage, a snack and a drawing, and give it to a neighbor or friend."
+  },
   "youtubeUrl": "https://youtu.be/6ckx8TPFbjY",
   "season": null,
   "release": {
@@ -303,6 +319,14 @@
   "songIds": [
    "song-10-zacchaeus"
   ],
+  "guide": {
+   "summary": "Short Zacchaeus climbs a tree to see Jesus, and Jesus calls him down, visits his home, and changes his heart so he gives to the poor and pays back what he took (Luke 19:1-10).",
+   "memoryLine": "Jesus sees me and loves me!",
+   "questionsYoung": "Where did Zacchaeus climb to see Jesus?",
+   "questionsOlder": "How did Zacchaeus change after Jesus came to his house? What can you do to make things right when you do wrong?",
+   "prayer": "Dear Jesus, thank You for seeing me and loving me. Help me share and make things right. Amen.",
+   "activity": "Make a \"Zacchaeus tree\": trace your hand and arm on paper as a tree, draw a little Zacchaeus in the branches, and write \"Jesus sees me!\" underneath."
+  },
   "youtubeUrl": "https://youtu.be/m57eHg3RSdU",
   "season": null,
   "release": {
@@ -334,6 +358,14 @@
   "songIds": [
    "song-11-joseph-and-his-coat"
   ],
+  "guide": {
+   "summary": "Joseph's jealous brothers take his beautiful coat and sell him to traders going to Egypt, but God is with Joseph and has a plan for him (Genesis 37; 39:2).",
+   "memoryLine": "God is with me always!",
+   "questionsYoung": "What special present did Joseph's father give him?",
+   "questionsOlder": "Why were Joseph's brothers jealous? What can you do when you feel jealous of someone?",
+   "prayer": "Dear God, thank You for being with me every day. Help me be happy for others and kind when I feel jealous. Amen.",
+   "activity": "Color a paper \"Joseph's coat\" with many colors, and for each color name one thing you are thankful for or one friend you can be happy for."
+  },
   "youtubeUrl": "https://youtu.be/XxPcCABNsHQ",
   "season": null,
   "release": {
@@ -366,6 +398,14 @@
   "songIds": [
    "song-12-ruth-and-naomi"
   ],
+  "guide": {
+   "summary": "Ruth stays loyal to her grieving mother-in-law Naomi, goes with her to Bethlehem, works in Boaz's field, and God blesses them with a new family (Ruth 1-4).",
+   "memoryLine": "God never leaves me!",
+   "questionsYoung": "Who stayed close to Naomi?",
+   "questionsOlder": "How did Ruth show she was a loyal friend? How can you stay close to someone who is sad?",
+   "prayer": "Dear God, thank You for never leaving me. Help me be a kind and loyal friend. Amen.",
+   "activity": "Make a \"Where you go\" friendship card: trace two hands side by side, write a kind message inside, and give it to a friend or family member."
+  },
   "youtubeUrl": "https://youtu.be/Dqpk9eXUvoM",
   "season": null,
   "release": {
@@ -397,6 +437,14 @@
   "songIds": [
    "song-13-gideon"
   ],
+  "guide": {
+   "summary": "God calls Gideon, the least in a weak family, and wins a great battle with just 300 men, trumpets, jars and torches, showing that God's power, not our size, wins (Judges 6-7).",
+   "memoryLine": "When I am small, God is strong!",
+   "questionsYoung": "What did Gideon's men blow? (Trumpets! Toot, toot!)",
+   "questionsOlder": "Why did God send most of the soldiers home? When do you feel small, and how can God help you be brave?",
+   "prayer": "Dear God, when I feel small or scared, thank You that You are with me and You are strong. Amen.",
+   "activity": "Roll up paper into \"trumpets\" and put a flashlight in a paper cup \"jar\". Turn off the lights, march around the room, then shout \"Toot, toot! When I am small, God is strong!\" and switch on your lights."
+  },
   "youtubeUrl": "https://youtu.be/oBZid07rJQY",
   "season": null,
   "release": {
@@ -428,6 +476,14 @@
   "songIds": [
    "song-14-elijah-and-the-ravens"
   ],
+  "guide": {
+   "summary": "God tells Elijah to hide by the brook Cherith, where ravens bring him bread and meat every morning and evening, showing that God takes care of His children (1 Kings 17:1-6).",
+   "memoryLine": "God takes care of me!",
+   "questionsYoung": "What did the ravens bring Elijah? (Bread! Caw, caw!)",
+   "questionsOlder": "Why do you think God used ravens? When do you worry about having what you need, and how can you remember that God takes care of you?",
+   "prayer": "Dear God, thank You for taking care of me every day, with food, with family and with love. Amen.",
+   "activity": "Flap your arms like ravens and \"deliver\" bread (a roll or a paper bread) to each family member while saying \"God takes care of me!\" Then thank God for your next meal together."
+  },
   "youtubeUrl": "https://youtu.be/XH7gRYvDphY",
   "season": null,
   "release": {
@@ -458,6 +514,14 @@
   "songIds": [
    "song-15-queen-esther"
   ],
+  "guide": {
+   "summary": "Esther, a Jewish girl who became queen of Persia, bravely goes to the king to save her people from Haman's plan, trusting that God put her there for such a time as this (Esther 2-8).",
+   "memoryLine": "God is with me, I can be brave!",
+   "questionsYoung": "What did Esther wear on her head? (A crown! Big and shiny!)",
+   "questionsOlder": "Esther was scared but did the right thing anyway. When is it hard for you to be brave, and how can remembering that God is with you help?",
+   "prayer": "Dear God, thank You for being with me when I am scared. Help me to be brave and do the right thing. Amen.",
+   "activity": "Put on a paper crown, march down the hallway like Esther, and say \"God is with me!\" at the end. Take turns, and cheer for each other."
+  },
   "youtubeUrl": "https://youtu.be/9C3qd5NDGMg",
   "season": null,
   "release": {
@@ -489,6 +553,14 @@
   "songIds": [
    "song-16-the-lost-sheep"
   ],
+  "guide": {
+   "summary": "Jesus tells of a shepherd who leaves ninety-nine sheep to find one lost sheep and celebrates when he finds it, showing how much God loves and searches for each person (Luke 15:3-7).",
+   "memoryLine": "God finds me!",
+   "questionsYoung": "What did the shepherd do when he found his sheep? (He gave it a big hug! Baa!)",
+   "questionsOlder": "Why did the shepherd go after just one sheep? How does it feel to know that God never stops looking for you?",
+   "prayer": "Dear God, thank You for loving me so much that You never leave me alone. Thank You for finding me. Amen.",
+   "activity": "Hide a stuffed lamb in the house. One person is the shepherd and searches, calling \"I'm coming!\" When found, give a big hug and cheer \"God finds me!\""
+  },
   "youtubeUrl": "https://youtu.be/k00xTi33s1w",
   "season": null,
   "release": {
@@ -518,6 +590,14 @@
   "songIds": [
    "song-17-the-prodigal-son"
   ],
+  "guide": {
+   "summary": "Jesus tells of a son who leaves home, wastes everything, and returns sorry. His father runs to welcome him with a feast, showing how God forgives and welcomes us home (Luke 15:11-32).",
+   "memoryLine": "God's love welcomes me home!",
+   "questionsYoung": "What did the father do when he saw his son? (He ran and gave a big hug!)",
+   "questionsOlder": "Why did the son feel afraid to go home? How do you think the father felt? What can we do when we make a mistake?",
+   "prayer": "Dear God, thank You for forgiving me when I say sorry. Thank You for always welcoming me with open arms. Amen.",
+   "activity": "Take turns walking toward each other slowly while saying \"I'm sorry.\" The other person runs up and gives a big hug and says \"Welcome home!\""
+  },
   "youtubeUrl": "https://youtu.be/DGxJ6T91ugI",
   "season": null,
   "release": {
@@ -547,6 +627,14 @@
   "songIds": [
    "song-18-jesus-blesses-the-children"
   ],
+  "guide": {
+   "summary": "Parents bring their children to Jesus. The disciples try to send them away, but Jesus welcomes and blesses them, saying the kingdom of God belongs to those who are like children (Mark 10:13-16).",
+   "memoryLine": "Jesus has a lap for me!",
+   "questionsYoung": "What did Jesus give the little children? (Big hugs!)",
+   "questionsOlder": "Why do you think the disciples sent the children away? How do you think the children felt when Jesus called them? What does it mean to trust like a child?",
+   "prayer": "Dear Jesus, thank You for loving children. Thank You that I am never too small for You. I love You! Amen.",
+   "activity": "Take turns sitting on a grown-up's lap, and let them whisper a blessing: \"God loves you, and I do too!\" Then give a big family group hug."
+  },
   "youtubeUrl": "https://youtu.be/fwz2yvDhAns",
   "season": null,
   "release": {
@@ -577,6 +665,14 @@
   "songIds": [
    "song-19-pauls-shipwreck"
   ],
+  "guide": {
+   "summary": "Paul is on a ship caught in a huge storm. An angel tells him not to be afraid, and God keeps everyone on the ship safe, just as He promised (Acts 27).",
+   "memoryLine": "God is with me in every storm!",
+   "questionsYoung": "Who was with Paul in the storm? (God!)",
+   "questionsOlder": "Why were the sailors scared, and why was Paul calm? What can we say when we feel afraid? Has God ever helped you feel brave?",
+   "prayer": "Dear God, thank You for being with me when I'm scared. Thank You for keeping me safe. I trust You. Amen.",
+   "activity": "Build a cushion boat together. Rock side to side like a storm, then say, \"God is with me!\" and sit still and calm."
+  },
   "youtubeUrl": "https://youtu.be/BVjar7Kvrrw",
   "season": null,
   "release": {
@@ -607,6 +703,14 @@
   "songIds": [
    "song-20-blind-bartimaeus"
   ],
+  "guide": {
+   "summary": "A blind man named Bartimaeus calls out to Jesus even when the crowd tells him to be quiet. Jesus stops, calls him over, and heals his eyes (Mark 10:46-52).",
+   "memoryLine": "Jesus hears me when I call!",
+   "questionsYoung": "What did Bartimaeus shout? (Jesus, help me!)",
+   "questionsOlder": "Why do you think Bartimaeus kept shouting when people said be quiet? What did he see first? What would you like to tell Jesus today?",
+   "prayer": "Dear Jesus, thank You for always hearing me. Thank You for loving me when I call. Amen.",
+   "activity": "Close your eyes and listen quietly for one minute. Open your eyes and tell what you heard. Then say, \"Jesus hears me!\""
+  },
   "youtubeUrl": "https://youtu.be/7OQZwuE3BZY",
   "season": null,
   "release": {
@@ -636,6 +740,14 @@
   "songIds": [
    "song-21-ten-thankful-friends"
   ],
+  "guide": {
+   "summary": "Jesus heals ten men with a skin sickness, but only one comes back to thank Him (Luke 17:11-19).",
+   "memoryLine": "Thank You, Jesus, for every good thing!",
+   "questionsYoung": "What did the one man say to Jesus? (Thank You!)",
+   "questionsOlder": "Why do you think the other nine forgot? What are three good things God gave you today? How can we say thank you to Jesus?",
+   "prayer": "Dear Jesus, thank You for my family, my food, and my friends. Thank You for loving me. Amen.",
+   "activity": "Name ten things you are thankful for, counting on your fingers. Then say together, \"Thank You, Jesus!\""
+  },
   "youtubeUrl": "https://youtu.be/QXDuGfbwiWI",
   "season": null,
   "release": {
@@ -668,6 +780,14 @@
   "songIds": [
    "song-22-jesus-walks-on-water"
   ],
+  "guide": {
+   "summary": "Jesus walks on the stormy lake, calls Peter to come to Him, and catches Peter's hand when he begins to sink (Matthew 14:22-33).",
+   "memoryLine": "I keep my eyes on Jesus!",
+   "questionsYoung": "What did Jesus walk on? (The water!)",
+   "questionsOlder": "Why did Peter start to sink? What can you do when you feel scared?",
+   "prayer": "Dear Jesus, when I am scared, help me look to You and hold Your hand. Amen.",
+   "activity": "Play \"Eyes on Jesus\": one person walks a line on the floor (a rope or tape \"wave\") while looking only at a picture of Jesus held at the end. Take turns, then hold hands and say the memory line together."
+  },
   "youtubeUrl": null,
   "season": null,
   "release": {
@@ -697,6 +817,14 @@
   "songIds": [
    "song-23-birth-of-jesus"
   ],
+  "guide": {
+   "summary": "Jesus is born in Bethlehem, and angels tell the shepherds the good news (Luke 2:1-20).",
+   "memoryLine": "Jesus is born, God sent His love!",
+   "questionsYoung": "Where was baby Jesus's bed? (A manger)",
+   "questionsOlder": "Why did the angels tell the shepherds first? How did the shepherds feel when they saw Jesus? What is the best gift God gave us?",
+   "prayer": "Dear God, thank You for sending Jesus to us. Thank You for loving us so much. Happy birthday, Jesus! Amen.",
+   "activity": "Make a paper star together and put it on a window. Then sing \"Glory to God!\" three times."
+  },
   "youtubeUrl": "https://youtu.be/KY10oQmkRmU",
   "season": "christmas",
   "release": {
@@ -725,6 +853,14 @@
   "songIds": [
    "song-24-miriams-thank-you-dance"
   ],
+  "guide": {
+   "summary": "God opens the sea so His people can cross safely, and Miriam leads everyone in a thank-you dance (Exodus 14-15). Memory verse: \"Shout for joy to the Lord, all the earth\" (Psalm 100:1).",
+   "memoryLine": "Thank You, God, I shout for joy!",
+   "questionsYoung": "What did Miriam play? (A tambourine!)",
+   "questionsOlder": "How did God take care of His people at the sea? How did they say thank you? How can we say thank you to God today?",
+   "prayer": "Dear God, thank You for taking care of us. Thank You for our food and our family. We shout for joy! Amen.",
+   "activity": "Make a tambourine from a paper plate and dried beans, then dance and say three things you are thankful for."
+  },
   "youtubeUrl": "https://youtu.be/T2lzVk8fwYU",
   "season": "thanksgiving",
   "release": {
@@ -754,6 +890,14 @@
   "songIds": [
    "song-25-an-angel-visits-mary"
   ],
+  "guide": {
+   "summary": "The angel Gabriel tells Mary she will have a baby named Jesus, and Mary says yes to God (Luke 1:26-45). Memory verse: \"Nothing is impossible with God\" (Luke 1:37).",
+   "memoryLine": "Nothing is too hard for God!",
+   "questionsYoung": "Who came to visit Mary? (An angel!)",
+   "questionsOlder": "Why did the angel say do not be afraid? What did Mary say to God? When has God asked you to trust Him?",
+   "prayer": "Dear God, thank You for sending Jesus. Help us trust You like Mary did. We say yes to You! Amen.",
+   "activity": "Light a candle together (with a grown-up) or place a paper star in the window and say together, \"Nothing is impossible with God!\""
+  },
   "youtubeUrl": "https://youtu.be/bmUmVQSW7H8",
   "season": "advent",
   "release": {
@@ -782,6 +926,14 @@
   "songIds": [
    "song-26-wise-men-follow-the-star"
   ],
+  "guide": {
+   "summary": "Wise men follow a star to find young Jesus and give Him gifts (Matthew 2:1-12).",
+   "memoryLine": "Jesus is the best gift of all!",
+   "questionsYoung": "What did the wise men follow? (A star!)",
+   "questionsOlder": "How did the wise men travel? What gifts did they bring? What gift can we give Jesus?",
+   "prayer": "Dear Jesus, we love You. Thank You for being the best gift of all. Amen.",
+   "activity": "Make a paper star, hide it in the house, and follow clues to find it. Then say, \"Jesus is the best gift!\""
+  },
   "youtubeUrl": "https://youtu.be/5pDDPNpGvN8",
   "season": "christmas",
   "release": {
@@ -811,6 +963,14 @@
   "songIds": [
    "song-27-shepherds-and-angels"
   ],
+  "guide": {
+   "summary": "Angels tell shepherds that Jesus the Savior is born, and the shepherds hurry to see Him and tell everyone (Luke 2:8-20).",
+   "memoryLine": "Good news is for sharing!",
+   "questionsYoung": "Who sang in the sky? (The angels!)",
+   "questionsOlder": "What did the angel tell the shepherds? Where did they find baby Jesus? What good news can we share this Christmas?",
+   "prayer": "Dear God, thank You for sending Jesus. Help us share the good news with everyone. Amen.",
+   "activity": "Make a paper star, and tell one person the good news that Jesus was born."
+  },
   "youtubeUrl": "https://youtu.be/s5tSHUorVSs",
   "season": "christmas",
   "release": {
@@ -840,6 +1000,14 @@
   "songIds": [
    "song-28-joshua-and-jericho"
   ],
+  "guide": {
+   "summary": "Joshua and God's people march around Jericho as God says, and the walls fall down (Joshua 6).",
+   "memoryLine": "Trust God and do what He says!",
+   "questionsYoung": "What did the people blow? (Trumpets!)",
+   "questionsOlder": "What did God tell Joshua to do? Why was it hard to wait? When do we need to trust God?",
+   "prayer": "Dear God, help us trust You and do what You say, even when it is hard to wait. Amen.",
+   "activity": "Build a block wall, march around it seven times with a paper trumpet, then shout and let it tumble."
+  },
   "youtubeUrl": "https://youtu.be/0QzvYrROnWo",
   "season": null,
   "release": {
@@ -868,6 +1036,14 @@
   "songIds": [
    "song-29-moses-and-the-burning-bush"
   ],
+  "guide": {
+   "summary": "God speaks to Moses from a burning bush and promises to be with him as he leads God's people (Exodus 3-4).",
+   "memoryLine": "God is always with me!",
+   "questionsYoung": "What was burning but did not burn up? (A bush!)",
+   "questionsOlder": "What did God say to Moses? Why was Moses worried? What did God promise? When do we need to remember God is with us?",
+   "prayer": "Dear God, thank You for being with me everywhere I go. Amen.",
+   "activity": "Draw a bush with orange and yellow flames, and write \"God is with me\" around it."
+  },
   "youtubeUrl": "https://youtu.be/R3ibDqVQU6Q",
   "season": null,
   "release": {
@@ -895,6 +1071,14 @@
   "songIds": [
    "song-30-gods-best-gift"
   ],
+  "guide": {
+   "summary": "Christmas is about Jesus, the best gift God gave the world (John 3:16, Luke 2). Memory verse: \"God so loved the world that He gave His only Son\" (John 3:16).",
+   "memoryLine": "Jesus is God's best gift!",
+   "questionsYoung": "Who is God's best gift? (Jesus!)",
+   "questionsOlder": "Why did God give us Jesus? What can we say to God for His gift? How can we share God's love with someone this week?",
+   "prayer": "Dear God, thank You for sending Jesus, Your best gift. Help us share Your love. Amen.",
+   "activity": "Draw a present with Jesus inside, and write \"Thank You, God, for Jesus.\" Share one act of kindness today."
+  },
   "youtubeUrl": "https://youtu.be/DT4mxsVJiyg",
   "season": "christmas",
   "release": {
@@ -923,6 +1107,14 @@
   "songIds": [
    "song-31-zechariah-elizabeth-and-john"
   ],
+  "guide": {
+   "summary": "An angel tells Zechariah that he and Elizabeth will have a son named John, who will get people ready for Jesus (Luke 1:5-25, 57-66).",
+   "memoryLine": "God keeps His promises in His perfect time!",
+   "questionsYoung": "What was the baby's name? (John!)",
+   "questionsOlder": "Why were Zechariah and Elizabeth sad? What did the angel promise? What did John grow up to do?",
+   "prayer": "Dear God, help us trust You while we wait. Thank You for keeping Your promises. Amen.",
+   "activity": "Light a candle (with a grown-up) and talk about something you are waiting for. Pray and thank God that He is never late."
+  },
   "youtubeUrl": "https://youtu.be/gfbzV0SkP2o",
   "season": "advent",
   "release": {
@@ -952,6 +1144,14 @@
   "songIds": [
    "song-32-josephs-dream"
   ],
+  "guide": {
+   "summary": "An angel tells Joseph in a dream not to be afraid, and Joseph obeys God and takes care of Mary and baby Jesus (Matthew 1:18-25).",
+   "memoryLine": "Jesus is Immanuel, God with us!",
+   "questionsYoung": "What was Joseph's job? (A carpenter!)",
+   "questionsOlder": "What did the angel say to Joseph? What does Immanuel mean? How did Joseph show he trusted God?",
+   "prayer": "Dear God, thank You for being with us. Help us listen to You and obey with a happy heart. Amen.",
+   "activity": "Make something from craft sticks like Joseph the carpenter, and say \"God is with us\" each time you add a piece."
+  },
   "youtubeUrl": "https://youtu.be/DDJJqh0F9q0",
   "season": "advent",
   "release": {
@@ -982,6 +1182,14 @@
   "songIds": [
    "song-33-palm-sunday"
   ],
+  "guide": {
+   "summary": "Jesus rides into Jerusalem on a donkey while the crowd cheers and waves palm branches (Matthew 21:1-11, Luke 19:28-40).",
+   "memoryLine": "Hosanna! Jesus is our gentle King!",
+   "questionsYoung": "What did the people wave? (Palm branches!)",
+   "questionsOlder": "Why did Jesus ride a donkey? What does Hosanna mean? How can we praise Jesus today?",
+   "prayer": "Dear God, thank You for Jesus our gentle King. We praise You with our whole hearts. Amen.",
+   "activity": "Cut leaves from green paper, wave them and march around the room singing Hosanna."
+  },
   "youtubeUrl": null,
   "season": "palm-sunday",
   "release": {
@@ -1012,6 +1220,14 @@
   "songIds": [
    "song-34-four-friends-and-the-roof"
   ],
+  "guide": {
+   "summary": "Four friends carry a man who cannot walk to Jesus, lower him through the roof, and Jesus heals him (Mark 2:1-12, Luke 5:17-26).",
+   "memoryLine": "Bring them to Jesus, He is kind and near!",
+   "questionsYoung": "How did the friends get the man to Jesus? (Through the roof!)",
+   "questionsOlder": "Why did the friends not give up? Who can you bring to Jesus in prayer? How did the man feel when he walked?",
+   "prayer": "Dear God, thank You for good friends. Help us bring our friends and our troubles to Jesus. Amen.",
+   "activity": "Make a prayer list of friends and family to \"bring to Jesus\", and pray for each name together."
+  },
   "youtubeUrl": null,
   "season": null,
   "release": {
@@ -1040,6 +1256,14 @@
   "songIds": [
    "song-35-he-is-alive"
   ],
+  "guide": {
+   "summary": "Jesus rose from the dead on the third day, and Mary Magdalene and the disciples saw Him alive (Matthew 28, Luke 24, John 20:1-18).",
+   "memoryLine": "Jesus is alive!",
+   "questionsYoung": "Was the tomb empty or full? (Empty!)",
+   "questionsOlder": "Who was the first person to see Jesus alive? How did she feel? Why is Easter such a happy day?",
+   "prayer": "Dear God, thank You that Jesus is alive. Thank You for loving us so much. We love You, Jesus. Amen.",
+   "activity": "Draw an empty tomb with a rolled-away stone and a bright sunrise, and write \"He is alive!\" on it."
+  },
   "youtubeUrl": null,
   "season": "easter",
   "release": {
@@ -1070,6 +1294,14 @@
   "songIds": [
    "song-36-jesus-calls-the-fishermen"
   ],
+  "guide": {
+   "summary": "Jesus fills the fishermen's empty nets with fish and calls Peter, Andrew, James and John to follow Him (Luke 5:1-11, Matthew 4:18-22).",
+   "memoryLine": "Jesus says, Follow Me!",
+   "questionsYoung": "What filled the nets? (Fish!)",
+   "questionsOlder": "Why did Simon listen to Jesus even though he was tired? What did the fishermen do next? How can we follow Jesus this week?",
+   "prayer": "Dear God, thank You for calling us to follow Jesus. Help us listen and say yes. Amen.",
+   "activity": "Cut paper fish, write a way to follow Jesus on each one (be kind, share, pray), and put them in a box \"net\"."
+  },
   "youtubeUrl": null,
   "season": null,
   "release": {
@@ -1099,6 +1331,14 @@
   "songIds": [
    "song-37-water-into-wine"
   ],
+  "guide": {
+   "summary": "At a wedding in Cana, Jesus turns water into wine, His first miracle (John 2:1-11).",
+   "memoryLine": "Do whatever Jesus says!",
+   "questionsYoung": "What did the servants fill the jars with? (Water!)",
+   "questionsOlder": "What did Mary tell the servants? Why did the servants know the miracle was real? How can we do what Jesus says today?",
+   "prayer": "Dear God, thank You for Jesus. Help us trust Him and do what He says. Amen.",
+   "activity": "Fill clear cups with water, add a drop of red juice, and remember how Jesus changed the water at the wedding."
+  },
   "youtubeUrl": null,
   "season": null,
   "release": {
@@ -1130,6 +1370,14 @@
   "songIds": [
    "song-38-jairus-daughter"
   ],
+  "guide": {
+   "summary": "Jesus heals the daughter of Jairus and tells him, \"Do not be afraid, only believe\" (Mark 5:21-24, 35-43).",
+   "memoryLine": "Do not be afraid, only believe!",
+   "questionsYoung": "What did Jesus say to the little girl? (Get up!)",
+   "questionsOlder": "Why was Jairus afraid? What did Jesus tell him? What can we do when we feel scared?",
+   "prayer": "Dear God, thank You that Jesus is always with us. When we are scared, help us believe. Amen.",
+   "activity": "Draw a picture of something that scares you, then draw Jesus holding your hand beside it."
+  },
   "youtubeUrl": null,
   "season": "ordinary",
   "release": {
@@ -1158,6 +1406,14 @@
   "songIds": [
    "song-39-jesus-is-baptized"
   ],
+  "guide": {
+   "summary": "Jesus is baptized by John in the Jordan River, the Spirit comes down like a dove, and God the Father says He loves His Son (Matthew 3:13-17).",
+   "memoryLine": "God loves Jesus, and God loves us!",
+   "questionsYoung": "What came down from the sky? (A dove!)",
+   "questionsOlder": "What did John say to the people? What did God say about Jesus? How do we know God loves us?",
+   "prayer": "Dear God, thank You for loving Jesus and for loving us. Help us trust in Him. Amen.",
+   "activity": "Cut a dove shape from white paper and write \"God loves me\" on it. Hang it where you can see it."
+  },
   "youtubeUrl": null,
   "season": "ordinary",
   "release": {
@@ -1186,6 +1442,14 @@
   "songIds": [
    "song-40-boy-jesus-temple"
   ],
+  "guide": {
+   "summary": "Twelve-year-old Jesus is found in the temple listening to the teachers and asking wise questions (Luke 2:41-52).",
+   "memoryLine": "Jesus loves God's house!",
+   "questionsYoung": "Where did Mary and Joseph find Jesus? (In the temple!)",
+   "questionsOlder": "Why were Mary and Joseph worried? What was Jesus doing in the temple? How can we love God's house?",
+   "prayer": "Dear God, thank You for Your house and Your Word. Help us listen and learn about You. Amen.",
+   "activity": "Play hide-and-seek with a stuffed toy, then draw the building where we learn about God."
+  },
   "youtubeUrl": null,
   "season": "general",
   "release": {
@@ -1213,6 +1477,14 @@
   "songIds": [
    "song-41-jesus-washes-feet"
   ],
+  "guide": {
+   "summary": "Jesus washes His friends' feet to show how to serve and love one another (John 13:1-17,34).",
+   "memoryLine": "Love one another!",
+   "questionsYoung": "What did Jesus wash? (His friends' feet!)",
+   "questionsOlder": "Why was Peter surprised? Why did Jesus serve His friends? How can we serve someone today?",
+   "prayer": "Dear God, thank You for Jesus, who served with love. Help us love and help others. Amen.",
+   "activity": "Do one kind helping job for someone at home, like setting the table, and say \"I love you\" as you do it."
+  },
   "youtubeUrl": null,
   "season": "general",
   "release": {
@@ -1239,6 +1511,14 @@
   "songIds": [
    "song-42-sower-and-seeds"
   ],
+  "guide": {
+   "summary": "Jesus tells the story of a farmer scattering seeds on different soils, and God's Word grows best in a listening heart (Luke 8:4-15).",
+   "memoryLine": "God's Word grows in me!",
+   "questionsYoung": "What did the farmer plant? (Seeds!)",
+   "questionsOlder": "Which seeds did not grow? Which seeds grew into a big harvest? How can our hearts be like good soil?",
+   "prayer": "Dear God, thank You for Your Word. Help our hearts be good soil so it can grow in us. Amen.",
+   "activity": "Plant a seed in a small cup of soil, water it each day, and talk about how God's Word grows in us."
+  },
   "youtubeUrl": null,
   "season": "general",
   "release": {
@@ -1266,6 +1546,14 @@
   "songIds": [
    "song-43-wise-and-foolish-builders"
   ],
+  "guide": {
+   "summary": "Jesus teaches that listening to His words and doing them is like building a house on the rock (Matthew 7:24-27).",
+   "memoryLine": "I build my life on Jesus!",
+   "questionsYoung": "Where did the wise man build his house? (On the rock!)",
+   "questionsOlder": "What happened to the house on the sand? Why did the house on the rock stand? How can we listen to Jesus and do what He says?",
+   "prayer": "Dear God, thank You for Jesus, our strong rock. Help us listen to Him and do what He says. Amen.",
+   "activity": "Build one small tower on a tray of sand and one on a flat board, then gently shake the table and see which one stands."
+  },
   "youtubeUrl": null,
   "season": null,
   "release": {
@@ -1291,6 +1579,14 @@
   "songIds": [
    "song-44-lost-coin"
   ],
+  "guide": {
+   "summary": "Jesus tells about a woman who lost one coin and searched until she found it, and how heaven rejoices over everyone God finds (Luke 15:8-10).",
+   "memoryLine": "God finds me and loves me!",
+   "questionsYoung": "What did the woman lose? (A coin!)",
+   "questionsOlder": "How did the woman look for her coin? How did she feel when she found it? How does God feel about each one of us?",
+   "prayer": "Dear God, thank You for loving me and finding me. Help me know I am precious to You. Amen.",
+   "activity": "Hide a coin in the room, search together with a flashlight, and cheer loudly when you find it."
+  },
   "youtubeUrl": null,
   "season": null,
   "release": {
@@ -1317,6 +1613,14 @@
   "songIds": [
    "song-45-woman-touched-cloak"
   ],
+  "guide": {
+   "summary": "A woman who had been sick for twelve years touches the edge of Jesus' cloak and is healed, and Jesus says her faith made her well (Mark 5:25-34).",
+   "memoryLine": "Jesus loves to help me!",
+   "questionsYoung": "What did the woman touch? (Jesus' cloak!)",
+   "questionsOlder": "Why did the woman want to touch Jesus' cloak? What did Jesus say to her? When can we ask Jesus for help?",
+   "prayer": "Dear God, thank You that Jesus hears me and helps me. I trust You. Amen.",
+   "activity": "Hold hands in a circle and take turns saying one thing you want to ask Jesus to help with, then pray together."
+  },
   "youtubeUrl": null,
   "season": null,
   "release": {
@@ -1342,6 +1646,14 @@
   "songIds": [
    "song-46-widows-two-coins"
   ],
+  "guide": {
+   "summary": "Jesus watches people give gifts at the temple and says a poor widow who gave two small coins gave the most, because she gave from her heart (Mark 12:41-44).",
+   "memoryLine": "I give with a happy heart!",
+   "questionsYoung": "How many coins did the widow give? (Two!)",
+   "questionsOlder": "Why did Jesus say the widow gave the most? What can we give to God and to others? How does giving make us feel?",
+   "prayer": "Dear God, thank You for everything You give us. Help us give with happy, loving hearts. Amen.",
+   "activity": "Put a few coins in a jar for someone in need, and think of one kind thing you can give away, like a hug, a drawing or a toy."
+  },
   "youtubeUrl": null,
   "season": null,
   "release": {
@@ -1368,6 +1680,15 @@
   "songIds": [
    "song-47-jesus-gives-his-life"
   ],
+  "guide": {
+   "summary": "Jesus prays in the garden, trusts His Father, and gives His life out of love to take away our sins; His friends wait, remembering His promise (Luke 22:39-23:56; John 19:30). The story isn't over - He Is Alive is coming!",
+   "memoryLine": "Jesus gave His life because He loves me!",
+   "questionsYoung": "Who loves us so much? (Jesus!)",
+   "questionsOlder": "What did Jesus pray in the garden? Why did Jesus give His life? What did He promise His friends? How can we say thank You to Jesus?",
+   "prayer": "Dear Jesus, thank You for loving me so much that You gave Your life. Help me to love You back. Amen.",
+   "activity": "Cut out a paper heart, write \"Jesus loves me!\" on it, and put it where you will see it each day.",
+   "parentNote": "this is a gentle telling for young children. There is no violence shown; the crosses are seen only from far away. The story ends with hope and leads into the Easter story, He Is Alive."
+  },
   "youtubeUrl": null,
   "season": "easter",
   "release": {
@@ -1396,6 +1717,14 @@
   "songIds": [
    "song-48-the-mustard-seed"
   ],
+  "guide": {
+   "summary": "Jesus shows that God's kingdom starts as small as a tiny mustard seed and grows into a big tree, and even a little faith grows big when we trust God (Matthew 13:31-32; 17:20).",
+   "memoryLine": "Little faith grows big with God!",
+   "questionsYoung": "What did Jesus hold up? (A tiny seed!)",
+   "questionsOlder": "How small was the mustard seed? What did it become? What do the birds do in the big tree? How can we trust God when our faith feels small?",
+   "prayer": "Dear God, thank You that You can do big things with small beginnings. Help my faith grow big as I trust You. Amen.",
+   "activity": "Plant a seed in a small cup of soil and watch it grow, and do the song's hand motions: crouch down small, then stretch up tall like a tree."
+  },
   "youtubeUrl": null,
   "season": "general",
   "release": {

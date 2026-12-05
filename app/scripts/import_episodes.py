@@ -6,6 +6,9 @@ Reads (read-only):   ../episodes.json, ../episodes/<nn-slug>/{narration,lyrics}.
 Writes:              src/content/generated/stories.json, songs.json, pictures.ts
                      assets/pictures/<slug>/*.jpg (downscaled copies)
 
+Pictures: none are generated here. When story pictures are needed, Krea renders are preferred
+over ChatGPT renders (MG, 2026-12-05).
+
 Run from the app folder:  python3 scripts/import_episodes.py
 Re-run any time new episodes land. Never edits the video/book pipelines.
 """
@@ -34,6 +37,26 @@ def paragraphs(path):
     if not path.exists():
         return None
     return [p.strip() for p in path.read_text(encoding="utf-8").split("\n\n") if p.strip()]
+
+
+GUIDE_LABELS = {
+    "Summary": "summary", "Memory line": "memoryLine", "Question for ages 2-3": "questionsYoung",
+    "Question for ages 4-8": "questionsOlder", "Prayer": "prayer", "Activity (5 minutes)": "activity",
+    "Note for parents": "parentNote",
+}
+
+
+def parse_guide(path):
+    """Parent guide (episodes/<slug>/guide.txt): labelled parts, sometimes several on one line."""
+    if not path.exists():
+        return None
+    text = " ".join(path.read_text(encoding="utf-8").split())
+    pattern = "(" + "|".join(re.escape(k) for k in GUIDE_LABELS) + "):"
+    parts = re.split(pattern, text)
+    out = {}
+    for label, body in zip(parts[1::2], parts[2::2]):
+        out[GUIDE_LABELS[label]] = body.strip()
+    return out or None
 
 
 def copy_pictures(slug, n):
@@ -90,6 +113,7 @@ def main():
             "script": paragraphs(folder / "narration.txt") if folder else None,
             "pictureSetId": slug if pictures else None,
             "songIds": [gid],
+            "guide": parse_guide(folder / "guide.txt") if folder else None,
             "youtubeUrl": yt(e.get("youtube") or e.get("story_id")),
             "season": e.get("season"),
             "release": release,
