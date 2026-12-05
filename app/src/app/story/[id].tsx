@@ -8,7 +8,7 @@ import { useParentCheck } from '@/ui/ParentCheck';
 import { ParentGuide } from '@/ui/ParentGuide';
 import { storyArt } from '@/ui/art';
 import { Cover } from '@/ui/cards';
-import { ActionCircle, Badge, Body, Display, F, P, Panel, R, Screen, Small, Tap, useTheme } from '@/ui/theme';
+import { ActionCircle, Badge, Body, Button, Display, F, P, Panel, R, Screen, Small, Tap, useTheme } from '@/ui/theme';
 
 /**
  * Story page: big cover, then one row of ways to share it tonight (Listen leads when there's
@@ -34,7 +34,7 @@ export default function StoryPage() {
     <Screen>
       <Stack.Screen options={{ title: '' }} />
       <ScrollView contentContainerStyle={{ paddingBottom: 48, maxWidth: 720, width: '100%', alignSelf: 'center' }}>
-        <Cover story={story} width={W} height={Math.round(W * 0.82)} radius={0} iconScale={0.3}>
+        <Cover story={story} wide width={W} height={Math.round(W * 0.66)} radius={0} iconScale={0.3}>
           <LinearGradient colors={['rgba(14,18,48,0.35)', 'rgba(14,18,48,0)', c.bg]} locations={[0, 0.35, 1]} style={{ flex: 1 }} />
         </Cover>
 
@@ -77,6 +77,12 @@ export default function StoryPage() {
               ) : null}
 
               <ParentGuide story={story} />
+
+              {book ? (
+                <View style={{ marginTop: 22 }}>
+                  <Button icon="book-outline" label="Read it in the book" sub={`Pages from “${book.title}”`} onPress={() => router.push(`/reader/${book.id}?story=${book.storyIds.indexOf(story.id)}`)} />
+                </View>
+              ) : null}
 
               {book ? (
                 <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 28 }}>

@@ -1,6 +1,7 @@
 import storiesJson from './generated/stories.json';
 import songsJson from './generated/songs.json';
 import { pictureSets } from './generated/pictures';
+import { bookPages, type BookStoryPages } from './generated/bookPages';
 import { books, packs } from './books';
 import { merchCollections, merchItems } from './merch';
 import { overrides } from './overrides';
@@ -43,11 +44,46 @@ export const storiesForBook = (b: Book) => b.storyIds.map(getStory).filter(Boole
 export const PLACEHOLDER_PICTURE: number = require('../../assets/brand/placeholder.jpg');
 export const PLACEHOLDER_THUMB: number = require('../../assets/brand/thumb.jpg');
 
-/** Still pictures for a story (or the song's story). Empty = show the placeholder card. */
+/** The story's pages in its printed book (title page, picture spreads, prayer page), if it has a book. */
+export function bookPagesFor(story: Story): BookStoryPages | null {
+  if (!story.bookId) return null;
+  const pages = bookPages[story.bookId];
+  const idx = getBook(story.bookId)?.storyIds.indexOf(story.id) ?? -1;
+  return pages && idx >= 0 ? pages.stories[idx] ?? null : null;
+}
+
+/**
+ * Still pictures for a story, in order. Episode scene sets (24 pictures, eps 38-42) come first;
+ * otherwise the picture spreads from the printed book. Empty = show the book-colour cover art.
+ */
 export const picturesFor = (storyId: string): number[] => {
   const s = getStory(storyId);
-  return (s?.pictureSetId && pictureSets[s.pictureSetId]) || [];
+  if (!s) return [];
+  if (s.pictureSetId && pictureSets[s.pictureSetId]?.length) return pictureSets[s.pictureSetId];
+  return bookPagesFor(s)?.spreads ?? [];
 };
+
+/** Portrait cover for cards: the story's title page from the printed book. */
+export const storyCoverImage = (story: Story): number | undefined => bookPagesFor(story)?.titlePage ?? picturesFor(story.id)[0];
+
+/** Front cover of a printed book. */
+export const bookCoverImage = (bookId: string): number | null => bookPages[bookId]?.cover ?? null;
+
+/** Every page of a book in reading order, for the in-app book reader. */
+export type ReaderPage = { image: number; kind: 'cover' | 'contents' | 'title' | 'spread' | 'pray'; storyIndex?: number };
+export function readerPages(bookId: string): ReaderPage[] {
+  const b = bookPages[bookId];
+  if (!b) return [];
+  const out: ReaderPage[] = [];
+  if (b.cover) out.push({ image: b.cover, kind: 'cover' });
+  out.push({ image: b.contents, kind: 'contents' });
+  b.stories.forEach((st, i) => {
+    out.push({ image: st.titlePage, kind: 'title', storyIndex: i });
+    st.spreads.forEach((img) => out.push({ image: img, kind: 'spread', storyIndex: i }));
+    if (st.pray) out.push({ image: st.pray, kind: 'pray', storyIndex: i });
+  });
+  return out;
+}
 
 export const isPlayable = (r: Release) => r.state === 'available';
 

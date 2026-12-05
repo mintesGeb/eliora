@@ -3,7 +3,7 @@ import { router } from 'expo-router';
 import { LinearGradient } from 'expo-linear-gradient';
 import React, { useState } from 'react';
 import { Image, ScrollView, Text, View, type StyleProp, type ViewStyle } from 'react-native';
-import { isPlayable, picturesFor, releaseLabel, storyForSong } from '@/content/registry';
+import { bookCoverImage, isPlayable, picturesFor, releaseLabel, storyCoverImage, storyForSong } from '@/content/registry';
 import type { Book, Song, Story } from '@/content/types';
 import { bookArt, storyArt, type Art } from './art';
 import { F, R, Tap, useTheme, type IconName } from './theme';
@@ -11,10 +11,11 @@ import { F, R, Tap, useTheme, type IconName } from './theme';
 const WHITE = '#FFF8EC';
 
 /** Art box: the story's first picture if it has one, otherwise its book's colour and icon. Never moving. */
-export function Cover({ story, art, width, height, radius = R.lg, iconScale = 0.4, children, style }: {
-  story?: Story; art?: Art; width: number | `${number}%`; height: number; radius?: number; iconScale?: number; children?: React.ReactNode; style?: StyleProp<ViewStyle>;
+export function Cover({ story, art, width, height, radius = R.lg, iconScale = 0.4, children, style, wide }: {
+  story?: Story; art?: Art; wide?: boolean; width: number | `${number}%`; height: number; radius?: number; iconScale?: number; children?: React.ReactNode; style?: StyleProp<ViewStyle>;
 }) {
-  const pic = story ? picturesFor(story.id)[0] : undefined;
+  // Wide boxes use the first picture spread; cards and thumbnails use the book's title page.
+  const pic = story ? (wide ? picturesFor(story.id)[0] ?? storyCoverImage(story) : storyCoverImage(story)) : undefined;
   const a = art ?? (story ? storyArt(story) : bookArt(null));
   const iconSize = Math.round(Math.min(typeof width === 'number' ? width : height, height) * iconScale);
   return (
@@ -111,18 +112,23 @@ export function SongTile({ song, width }: { song: Song; width: number }) {
 /** Picture-book cover: book colour, icon, title, a spine on the left. */
 export function BookCover({ book, width = 140, onPress }: { book: Book; width?: number; onPress?: () => void }) {
   const a = bookArt(book.id);
+  const real = bookCoverImage(book.id);
   const h = Math.round(width * 1.3);
   return (
     <Tap onPress={onPress ?? (() => router.push(`/book/${book.id}`))} label={book.title} style={{ width }}>
-      <View style={{ width, height: h, borderRadius: 14, overflow: 'hidden' }}>
-        <LinearGradient colors={a.colors} start={{ x: 0.2, y: 0 }} end={{ x: 0.8, y: 1 }} style={{ flex: 1, padding: 14, paddingLeft: 22, justifyContent: 'space-between' }}>
-          <View style={{ position: 'absolute', left: 0, top: 0, bottom: 0, width: 10, backgroundColor: 'rgba(0,0,0,0.25)' }} />
-          <Ionicons name={a.icon} size={Math.round(width * 0.3)} color="rgba(255,248,236,0.9)" />
-          <View>
-            <Text style={{ color: 'rgba(255,248,236,0.75)', fontFamily: F.heavy, fontSize: 10, letterSpacing: 1 }}>ELIORA</Text>
-            <Text numberOfLines={3} style={{ color: WHITE, fontFamily: F.black, fontSize: width > 150 ? 20 : 16, lineHeight: width > 150 ? 24 : 19 }}>{book.title}</Text>
-          </View>
-        </LinearGradient>
+      <View style={{ width, height: h, borderRadius: 10, overflow: 'hidden', shadowColor: '#000', shadowOpacity: 0.35, shadowRadius: 12, shadowOffset: { width: 0, height: 6 } }}>
+        {real ? (
+          <>
+            <Image source={real} style={{ width: '100%', height: '100%' }} resizeMode="cover" accessibilityLabel={`${book.title} cover`} />
+            <View style={{ position: 'absolute', left: 0, top: 0, bottom: 0, width: 6, backgroundColor: 'rgba(0,0,0,0.18)' }} />
+          </>
+        ) : (
+          <LinearGradient colors={a.colors} start={{ x: 0.2, y: 0 }} end={{ x: 0.8, y: 1 }} style={{ flex: 1, padding: 14, paddingLeft: 22, justifyContent: 'space-between' }}>
+            <View style={{ position: 'absolute', left: 0, top: 0, bottom: 0, width: 10, backgroundColor: 'rgba(0,0,0,0.25)' }} />
+            <Ionicons name={a.icon} size={Math.round(width * 0.3)} color="rgba(255,248,236,0.9)" />
+            <Text numberOfLines={3} style={{ color: WHITE, fontFamily: F.black, fontSize: width > 150 ? 20 : 16 }}>{book.title}</Text>
+          </LinearGradient>
+        )}
       </View>
     </Tap>
   );
@@ -133,7 +139,7 @@ export function HeroCard({ story, label, width, children }: { story: Story; labe
   const h = Math.round(width * 0.78);
   return (
     <Tap onPress={() => router.push(`/story/${story.id}`)} label={story.title}>
-      <Cover story={story} width={width} height={h} radius={R.xl} iconScale={0.28}>
+      <Cover story={story} wide width={width} height={h} radius={R.xl} iconScale={0.28}>
         <LinearGradient colors={['rgba(8,10,30,0)', 'rgba(8,10,30,0.25)', 'rgba(8,10,30,0.92)']} locations={[0, 0.4, 1]} style={{ flex: 1, justifyContent: 'flex-end', padding: 20 }}>
           <Text style={{ color: '#F4C25B', fontFamily: F.black, fontSize: 12, letterSpacing: 1.2 }}>{label.toUpperCase()}</Text>
           <Text numberOfLines={2} style={{ color: WHITE, fontFamily: F.black, fontSize: 30, lineHeight: 34, marginTop: 4 }}>{story.title}</Text>
