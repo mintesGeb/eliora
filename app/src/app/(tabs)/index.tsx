@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react';
 import { Pressable, ScrollView, Text } from 'react-native';
-import { getSong, getStory, isPlayable, stories } from '@/content/registry';
+import { activeSeasonalSets, getSong, getStory, isPlayable, stories } from '@/content/registry';
 import { useSharedRecord } from '@/state/sharedRecord';
 import { StoryRow } from '@/ui/StoryRow';
 import { H, P, Screen, useTheme } from '@/ui/theme';
@@ -22,6 +22,14 @@ export default function Tonight() {
         <H size={28}>Tonight's story</H>
         <P dim>Pick a story, then listen, read it yourself, or sing its song together.</P>
         {pick ? <StoryRow story={pick} note="Suggested for tonight" /> : null}
+
+        {activeSeasonalSets().map(({ set, stories: list }) => (
+          <React.Fragment key={set.id}>
+            <H>{set.title}</H>
+            <P dim>{set.blurb}</P>
+            {list.map((s) => <StoryRow key={s.id} story={s} />)}
+          </React.Fragment>
+        ))}
 
         <H>Choose another</H>
         {available.map((s) => <StoryRow key={s.id} story={s} />)}

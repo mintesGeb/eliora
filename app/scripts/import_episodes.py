@@ -77,6 +77,10 @@ def main():
         sid, gid = f"story-{slug}", f"song-{slug}"
         available = e.get("status") == "published"
         release = {"state": "available"} if available else {"state": "comingSoon", "price": COMING_SOON_PRICE}
+        target = e.get("target_publish")
+        if not available and isinstance(target, str) and target.strip():
+            # e.g. "Dec 10", or "Holy Week (hold Private until then)" -> "Holy Week"
+            release["releaseDate"] = target.split(" (")[0].strip()
         pictures = copy_pictures(slug, n)
         if pictures:
             pics[slug] = pictures

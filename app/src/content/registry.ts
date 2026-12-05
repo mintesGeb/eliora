@@ -4,6 +4,7 @@ import { pictureSets } from './generated/pictures';
 import { books, packs } from './books';
 import { merchCollections, merchItems } from './merch';
 import { overrides } from './overrides';
+import { isInWindow, seasonalSets, type SeasonalSet } from './seasons';
 import type { Book, Release, Song, Story } from './types';
 
 const DEFAULT_PDF_PRICE = null; // TODO: single-story PDF price
@@ -50,7 +51,37 @@ export const picturesFor = (storyId: string): number[] => {
 
 export const isPlayable = (r: Release) => r.state === 'available';
 
-export const releaseLabel = (r: Release) =>
-  r.state === 'available'
-    ? null
-    : `Coming soon${r.price != null ? ` · $${r.price.toFixed(2)}` : ''}${r.releaseDate ? ` · ${r.releaseDate}` : ''}`;
+const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+
+/** A date like "Dec 10" that has recently passed (the episode slipped). Non-dates ("Holy Week") never count as past. */
+function isPastDate(label: string, today = new Date()) {
+  const m = /^([A-Za-z]{3})[a-z]*\.?\s+(\d{1,2})/.exec(label.trim());
+  if (!m) return false;
+  const month = MONTHS.indexOf(m[1].toLowerCase());
+  if (month < 0) return false;
+  // Labels have no year: a date in the last ~4 months (this year or last) counts as missed; anything else is upcoming.
+  return [0, -1].some((dy) => {
+    const d = new Date(today.getFullYear() + dy, month, Number(m[2]), 23, 59);
+    const daysAgo = (today.getTime() - d.getTime()) / 86_400_000;
+    return daysAgo > 0 && daysAgo < 120;
+  });
+}
+
+export const releaseLabel = (r: Release) => {
+  if (r.state === 'available') return null;
+  const date = r.releaseDate && !isPastDate(r.releaseDate) ? ` · ${r.releaseDate}` : '';
+  return `Coming soon${r.price != null ? ` · $${r.price.toFixed(2)}` : ''}${date}`;
+};
+
+/** Seasonal sets whose window includes today, with their stories in order. */
+export function activeSeasonalSets(today = new Date()): { set: SeasonalSet; stories: Story[] }[] {
+  return seasonalSets
+    .filter((set) => isInWindow(set, today))
+    .map((set) => {
+      const tagged = stories.filter((s) => s.season && set.seasons.includes(s.season));
+      const ordered = (set.order ?? []).map((slug) => tagged.find((s) => s.slug === slug)).filter(Boolean) as Story[];
+      const rest = tagged.filter((s) => !ordered.includes(s)).sort((a, b) => a.n - b.n);
+      return { set, stories: [...ordered, ...rest] };
+    })
+    .filter((x) => x.stories.length > 0);
+}
