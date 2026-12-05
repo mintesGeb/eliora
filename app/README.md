@@ -20,7 +20,7 @@ Everything is data in `src/content/`:
 - `overrides.ts`: narration and song audio, PDF links, per-item release overrides.
 - `books.ts`: 12 books in 4 packs with their 4 stories each, print format and buy slots.
 - `merch.ts`: shop collections and items (placeholder).
-- `characters.ts`: the only place character names live. Kid names are OPEN; change `KID_NAMES` to swap them.
+- `characters.ts`: the only place character names live. Main characters: Zara, Eli, Grandpa Sol, Pip. Nio and Ella are side characters only.
 - `types.ts`: Story, Song, Book, Pack, MerchItem, generic Collection, Release (available / comingSoon + price + date).
 
 Release rule used by the importer: `published` episodes are **available**; all others are

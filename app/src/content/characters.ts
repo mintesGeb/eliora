@@ -1,14 +1,19 @@
 /**
  * The one place character names live. Use these constants everywhere; never type the names elsewhere.
- * OPEN: MG to confirm the final kid names. The repo's stories use Zara and Eli;
- * the brief and YouTube chat use Nio and Ella. To swap, change KID_NAMES only.
+ * Decided by MG (2026-12-05): the main characters are Zara and Eli, with Grandpa Sol and Pip,
+ * as in the stories since the beginning. Nio and Ella are occasional side characters only:
+ * never main characters, never in the merch lineup.
  */
-export const KID_NAMES = ['Nio', 'Ella'] as const;
+export const KID_NAMES = ['Zara', 'Eli'] as const;
 export const GRANDPA = 'Grandpa Sol' as const;
 export const LAMB = 'Pip' as const;
 
+/** Main characters: the merch lineup and any "meet the family" copy. */
 export const CHARACTERS = [...KID_NAMES, GRANDPA, LAMB] as const;
 export type Character = (typeof CHARACTERS)[number];
 
-/** "Nio, Ella, Grandpa Sol and Pip" */
+/** Occasional side characters. Not used for merch or main-character copy. */
+export const SIDE_CHARACTERS = ['Nio', 'Ella'] as const;
+
+/** "Zara, Eli, Grandpa Sol and Pip" */
 export const charactersPhrase = () => `${CHARACTERS.slice(0, -1).join(', ')} and ${CHARACTERS[CHARACTERS.length - 1]}`;
