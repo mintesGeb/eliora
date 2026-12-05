@@ -11,6 +11,7 @@ npm install
 npx expo install --fix     # align native module versions with the installed Expo SDK
 npx expo start             # scan the QR code with Expo Go, or press i / a
 ```
+To preview in a browser on your computer: `npx expo start --web` (pictures, scripts and audio work; lock-screen controls don't).
 Background audio and lock-screen controls need a dev build (`npx expo run:ios` / `run:android`), not Expo Go.
 
 ## Content
