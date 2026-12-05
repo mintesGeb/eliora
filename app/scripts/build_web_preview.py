@@ -1,0 +1,84 @@
+#!/usr/bin/env python3
+"""Build a tap-through browser preview of the app as a folder of static files.
+
+    cd app && python3 scripts/build_web_preview.py      ->  dist-web/
+
+The preview is hosted from a folder whose address isn't the site root, and Expo Router
+picks the screen from the address. So this script:
+  1. runs `expo export --platform web` (one bundle),
+  2. points every file reference at the folder the page is actually served from,
+  3. resets the address to "/" before the app starts, so it opens on Tonight,
+  4. converts audio to MP3 (plays in every browser; .m4a can't be reviewed for sharing).
+Native app builds are unaffected.
+"""
+import re, shutil, subprocess, sys
+from pathlib import Path
+
+APP = Path(__file__).resolve().parent.parent
+OUT = APP / "dist-web"
+BASE = "window.__ELIORA_BASE__"
+
+HEAD_SCRIPT = """<script>
+  // Folder this preview is served from, so pictures, audio and code load from beside the page.
+  window.__ELIORA_BASE__ = location.href.replace(/[?#].*$/, '').replace(/[^/]*$/, '');
+</script>"""
+
+# Replaces Expo's <script src> tag: load the bundle from the real folder, THEN reset the
+# address to "/" so the router opens on the Tonight screen.
+LOADER = """<script>
+  (function () {
+    var s = document.createElement('script');
+    s.src = window.__ELIORA_BASE__ + '%s';
+    try { history.replaceState(null, '', '/'); } catch (e) {}
+    document.body.appendChild(s);
+  })();
+</script>"""
+
+
+def main():
+    if OUT.exists():
+        shutil.rmtree(OUT)
+    subprocess.run(["npx", "expo", "export", "--platform", "web", "--output-dir", str(OUT)],
+                   cwd=APP, check=True, env={**__import__("os").environ, "CI": "1"})
+
+    # Audio: m4a -> mp3, same name otherwise.
+    renamed = {}
+    for f in OUT.rglob("*.m4a"):
+        mp3 = f.with_suffix(".mp3")
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(f), "-c:a", "libmp3lame", "-b:a", "128k", str(mp3)], check=True)
+        f.unlink()
+        renamed[f.name] = mp3.name
+
+    # Hosting reserves names starting with "_": move _expo/ to expo/.
+    (OUT / "_expo").rename(OUT / "expo")
+    (OUT / "metadata.json").unlink(missing_ok=True)
+
+    # JS: "/assets/..." and "/_expo/..." string literals -> base folder + relative path.
+    for js in OUT.rglob("*.js"):
+        s = js.read_text(encoding="utf-8")
+        for old, new in renamed.items():
+            s = s.replace(old, new)
+        s, n = re.subn(r'(?<=[=:(,\[])"/(assets|_expo)/', lambda m: f'{BASE}+"{m[1].lstrip("_")}/', s)
+        left = len(re.findall(r'"/assets/', s))
+        if left:
+            sys.exit(f"{js.name}: {left} asset paths in an unexpected form; preview would miss files")
+        js.write_text(s, encoding="utf-8")
+        print(f"{js.relative_to(OUT)}: {n} paths rewritten")
+
+    # HTML: load scripts relative to the page, and run the address fix first.
+    html = OUT / "index.html"
+    s = html.read_text(encoding="utf-8")
+    tags = re.findall(r'<script src="/_expo/([^"]+)" defer></script>', s)
+    if len(tags) != 1:
+        sys.exit(f"expected one bundle script tag, found {len(tags)}")
+    s = s.replace(f'<script src="/_expo/{tags[0]}" defer></script>', LOADER % ("expo/" + tags[0]))
+    s = s.replace("<head>", "<head>\n" + HEAD_SCRIPT, 1)
+    html.write_text(s, encoding="utf-8")
+
+    files = [p for p in OUT.rglob("*") if p.is_file()]
+    size = sum(p.stat().st_size for p in files)
+    print(f"dist-web: {len(files)} files, {size / 1e6:.1f} MB")
+
+
+if __name__ == "__main__":
+    main()

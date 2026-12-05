@@ -10,16 +10,32 @@
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.eliora.storybook",
-      "infoPlist": { "UIBackgroundModes": ["audio"] }
+      "infoPlist": {
+        "UIBackgroundModes": [
+          "audio"
+        ]
+      }
     },
     "android": {
       "package": "com.eliora.storybook",
       "permissions": []
     },
     "plugins": [
-      "expo-router",
-      ["expo-audio", { "enableBackgroundPlayback": true }]
+      [
+        "expo-router",
+        {
+          "asyncRoutes": false
+        }
+      ],
+      [
+        "expo-audio",
+        {
+          "enableBackgroundPlayback": true
+        }
+      ]
     ],
-    "experiments": { "typedRoutes": false }
+    "experiments": {
+      "typedRoutes": false
+    }
   }
 }
