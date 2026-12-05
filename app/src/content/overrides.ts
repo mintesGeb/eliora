@@ -19,4 +19,10 @@ export type StoryOverride = {
 
 export const overrides: Record<string, StoryOverride> = {
   // TODO(audio): wire real narration + song files per story.
+  '48-the-mustard-seed': {
+    narration: require('../../assets/audio/48-the-mustard-seed/narration.m4a'),
+    song: require('../../assets/audio/48-the-mustard-seed/song.m4a'),
+    // Not published on YouTube yet, but marked available so the audio can be tested in the app.
+    release: { state: 'available' },
+  },
 };
