@@ -75,6 +75,28 @@ def main():
     s = s.replace("<head>", "<head>\n" + HEAD_SCRIPT, 1)
     html.write_text(s, encoding="utf-8")
 
+    # Book page images: give them short numbered names (bk/<n>.jpg) so the ~360 files are easy to
+    # publish in batches; rewrite the bundle's references to match.
+    book_dir = OUT / "assets" / "assets" / "books"
+    if book_dir.exists():
+        files = sorted(book_dir.rglob("*.jpg"))
+        (OUT / "bk").mkdir(exist_ok=True)
+        mapping = {}
+        for n, f in enumerate(files):
+            new = f"bk/{n}.jpg"
+            mapping[str(f.relative_to(OUT))] = new
+            f.rename(OUT / new)
+        shutil.rmtree(book_dir)
+        for js in OUT.rglob("*.js"):
+            t = js.read_text(encoding="utf-8")
+            for old, new in mapping.items():
+                t = t.replace(f'"{old}"', f'"{new}"')
+            js.write_text(t, encoding="utf-8")
+        left = sum(js.read_text(encoding="utf-8").count("assets/assets/books/") for js in OUT.rglob("*.js"))
+        if left:
+            sys.exit(f"{left} book image references were not rewritten")
+        print(f"book images: {len(files)} renamed to bk/0..{len(files) - 1}")
+
     # Fonts: keep only what the app uses (Ionicons + Nunito 400/600/700/800/900). The others are
     # bundled by their packages but never loaded, and the hosting limit is 64 MB.
     keep = re.compile(r"(Ionicons|Nunito_(400Regular|600SemiBold|700Bold|800ExtraBold|900Black))\.[0-9a-f]+\.ttf$")
@@ -82,7 +104,16 @@ def main():
         if not keep.search(f.name):
             f.unlink()
 
+    # Images this app never shows (router error/debug screens, header search icons, old placeholder
+    # art). The hosted preview holds at most 512 files, so leave them out. Keep the header back icon.
+    for f in list((OUT / "assets").rglob("*")):
+        rel = str(f.relative_to(OUT))
+        if f.is_file() and (rel.startswith("assets/node_modules/expo-router/") and "back-icon" not in rel or rel.startswith("assets/assets/brand/")):
+            f.unlink()
+
     files = [p for p in OUT.rglob("*") if p.is_file()]
+    if len(files) > 512:
+        print(f"WARNING: {len(files)} files; the hosted preview holds at most 512")
     size = sum(p.stat().st_size for p in files)
     print(f"dist-web: {len(files)} files, {size / 1e6:.1f} MB")
 
