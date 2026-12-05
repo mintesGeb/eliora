@@ -1,0 +1,87 @@
+/**
+ * Eliora content model. Everything in the app is data: adding a new release,
+ * merch type or seasonal set means adding data to src/content, never new screens.
+ */
+
+export type Price = number; // USD, display only in v0 (no payments)
+
+/** Release status shared by every item. Coming-soon items show but can't be played. */
+export type Release =
+  | { state: 'available' }
+  | { state: 'comingSoon'; price?: Price; releaseDate?: string };
+
+/** A link out of the app. Always opened behind the parent check. */
+export type BuyLink = { url: string | null; price: Price | null; label?: string };
+
+/** Audio source: a bundled require() id, or a remote/local uri. null = not added yet. */
+export type AudioRef = number | { uri: string } | null;
+
+export type Story = {
+  id: string;
+  n: number;
+  slug: string;
+  title: string;
+  passage?: string | null;
+  memoryLine?: string | null;
+  /** Read-it-yourself script, one entry per paragraph. */
+  script: string[] | null;
+  /** Key into the picture registry. Still pictures only, never video. */
+  pictureSetId: string | null;
+  /** One song per story today; an array so more can be added later. */
+  songIds: string[];
+  youtubeUrl: string | null;
+  season?: string | null;
+  release: Release;
+  /** Filled from overrides.ts */
+  narration?: AudioRef;
+  bookId?: string | null;
+  pdf?: BuyLink;
+};
+
+export type Song = {
+  id: string;
+  title: string;
+  storyId: string;
+  lyrics: string[] | null;
+  youtubeUrl: string | null;
+  release: Release;
+  audio?: AudioRef;
+};
+
+export type Book = {
+  id: string;
+  title: string;
+  packId: string;
+  /** Story ids in book order. TODO slots stay empty until real book data exists. */
+  storyIds: string[];
+  storySlots: number;
+  print: BuyLink;
+  pdf?: BuyLink;
+};
+
+export type Pack = { id: string; title: string; bookIds: string[]; print: BuyLink };
+
+export type Character = 'Nio' | 'Ella' | 'Grandpa Sol' | 'Pip';
+
+export type MerchItem = {
+  id: string;
+  name: string;
+  characters: Character[];
+  image: number | null;
+  variants: string[];
+  price: Price | null;
+  buy: BuyLink;
+  release: Release;
+};
+
+/**
+ * Generic collection: shop sections, seasonal story sets, parent PDFs, etc.
+ * `kind` tells the screen which item list to read from.
+ */
+export type Collection = {
+  id: string;
+  title: string;
+  kind: 'merch' | 'stories' | 'songs' | 'books' | 'downloads';
+  itemIds: string[];
+  blurb?: string;
+};
