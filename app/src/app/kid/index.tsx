@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router, Stack } from 'expo-router';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 import { getBook, isPlayable, songs, stories } from '@/content/registry';
 import type { Story } from '@/content/types';
@@ -30,6 +30,8 @@ export default function KidHome() {
   const insets = useSafeAreaInsets();
   const { settings } = useKidMode();
   const [exiting, setExiting] = useState(false);
+  const [hint, setHint] = useState(false);
+  useEffect(() => { if (!hint) return; const t = setTimeout(() => setHint(false), 2500); return () => clearTimeout(t); }, [hint]);
 
   const lib = useLibrary();
   // The family's favorites come first, so a child finds them right away.
@@ -50,10 +52,15 @@ export default function KidHome() {
             <Text style={{ color: c.text, fontFamily: F.black, fontSize: 36, lineHeight: 42 }}>Story time</Text>
           </View>
           <Pressable accessibilityRole="button" accessibilityLabel="Grown-ups: press and hold to leave Kid mode" delayLongPress={900}
-            onLongPress={() => setExiting(true)} onPress={() => {}}
+            onLongPress={() => { setHint(false); setExiting(true); }} onPress={() => setHint(true)}
             style={{ width: 52, height: 52, borderRadius: 26, backgroundColor: c.card, borderWidth: 1, borderColor: c.border, alignItems: 'center', justifyContent: 'center' }}>
             <Ionicons name="lock-closed" size={22} color={c.faint} />
           </Pressable>
+          {hint ? (
+            <View pointerEvents="none" style={{ position: 'absolute', right: 20, top: 60, backgroundColor: c.card, borderWidth: 1, borderColor: c.border, borderRadius: R.md, paddingVertical: 8, paddingHorizontal: 12 }}>
+              <Text style={{ color: c.text, fontFamily: F.bold, fontSize: 14 }}>Grown-ups: press and hold</Text>
+            </View>
+          ) : null}
         </View>
 
         {songTiles.length ? (

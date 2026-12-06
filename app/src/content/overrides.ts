@@ -17,6 +17,8 @@ export type StoryOverride = {
   songSubtitle?: string;
   pdf?: BuyLink;
   release?: Release;
+  /** Release state for the song alone (a song can come out before its story). */
+  songRelease?: Release;
 };
 
 export const overrides: Record<string, StoryOverride> = {
@@ -29,6 +31,23 @@ export const overrides: Record<string, StoryOverride> = {
   '19-pauls-shipwreck': { songTitle: 'Safe in the Storm' },
   '20-blind-bartimaeus': { songTitle: 'Jesus Hears Me' },
   '21-ten-thankful-friends': { songTitle: 'Thank You, Jesus' },
+
+  // Songs 23-37: audio taken from the song videos on the media branch (vids/epNN_song.mp4).
+  '23-birth-of-jesus': { song: 'audio/23-birth-of-jesus/song.m4a' },
+  '24-miriams-thank-you-dance': { song: 'audio/24-miriams-thank-you-dance/song.m4a' },
+  '25-an-angel-visits-mary': { song: 'audio/25-an-angel-visits-mary/song.m4a' },
+  '26-wise-men-follow-the-star': { song: 'audio/26-wise-men-follow-the-star/song.m4a' },
+  '27-shepherds-and-angels': { song: 'audio/27-shepherds-and-angels/song.m4a' },
+  '28-joshua-and-jericho': { song: 'audio/28-joshua-and-jericho/song.m4a' },
+  '29-moses-and-the-burning-bush': { song: 'audio/29-moses-and-the-burning-bush/song.m4a' },
+  '30-gods-best-gift': { song: 'audio/30-gods-best-gift/song.m4a' },
+  '31-zechariah-elizabeth-and-john': { song: 'audio/31-zechariah-elizabeth-and-john/song.m4a' },
+  '32-josephs-dream': { song: 'audio/32-josephs-dream/song.m4a' },
+  '33-palm-sunday': { song: 'audio/33-palm-sunday/song.m4a' },
+  '34-four-friends-and-the-roof': { song: 'audio/34-four-friends-and-the-roof/song.m4a' },
+  '35-he-is-alive': { song: 'audio/35-he-is-alive/song.m4a' },
+  '36-jesus-calls-the-fishermen': { song: 'audio/36-jesus-calls-the-fishermen/song.m4a' },
+  '37-water-into-wine': { song: 'audio/37-water-into-wine/song.m4a' },
 
   '38-jairus-daughter': {
     narration: 'audio/38-jairus-daughter/narration.m4a',

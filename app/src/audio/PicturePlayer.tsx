@@ -164,9 +164,6 @@ export function PicturePlayer({ source, pictures, story, title, subtitle, onFini
   return (
     <View style={{ alignItems: 'center', alignSelf: 'center', width: W }}>
       <PictureFrame pictures={pictures} index={page} width={W} story={story} />
-      {pictures.length > 1 ? (
-        <Text style={{ color: c.faint, fontFamily: F.bold, fontSize: 12, marginTop: 8 }}>Picture {page + 1} of {pictures.length}</Text>
-      ) : null}
       <Text style={{ color: c.text, fontFamily: F.black, fontSize: 26, lineHeight: 31, marginTop: 14, textAlign: 'center' }}>{title}</Text>
       {subtitle ? <Text style={{ color: c.dim, fontFamily: F.semibold, fontSize: 15, marginTop: 2, textAlign: 'center' }}>{subtitle}</Text> : null}
 

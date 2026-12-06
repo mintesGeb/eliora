@@ -27,7 +27,7 @@ export const stories: Story[] = (storiesJson as Story[]).map((s) => {
 export const songs: Song[] = (songsJson as Song[]).map((g) => {
   const story = stories.find((s) => s.id === g.storyId);
   const o = story ? overrides[story.slug] ?? {} : {};
-  return { ...g, title: o.songTitle ?? g.title, subtitle: o.songSubtitle ?? null, audio: asset(o.song), release: o.release ?? g.release };
+  return { ...g, title: o.songTitle ?? g.title, subtitle: o.songSubtitle ?? null, audio: asset(o.song), release: o.songRelease ?? o.release ?? g.release };
 });
 
 export { books, packs, merchItems, merchCollections };
