@@ -16,6 +16,8 @@ export type KidSettings = {
   picked: string[]; // story ids
   /** Let kids turn the pages of the printed books. */
   bookPages: boolean;
+  /** Listen mode: stories and songs play without pictures (a calm, still screen). */
+  listenOnly: boolean;
   /** Story time ends after this many minutes in kid mode (0 = no limit), with a goodnight screen. */
   stopAfterMins: number;
 };
@@ -39,7 +41,7 @@ type Api = State & {
   continueStoryTime: () => void;
 };
 
-const DEFAULTS: KidSettings = { shelf: 'all', picked: [], bookPages: true, stopAfterMins: 0 };
+const DEFAULTS: KidSettings = { shelf: 'all', picked: [], bookPages: true, listenOnly: false, stopAfterMins: 0 };
 const KEY = 'eliora.kidmode.v1';
 
 // Not a secret store, just enough that the passcode isn't sitting in plain text on the device.

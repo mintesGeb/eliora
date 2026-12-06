@@ -5,6 +5,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { FlatList, ScrollView, Text, useWindowDimensions, View } from 'react-native';
 import { LightsOut } from '@/audio/LightsOut';
 import { PictureFrame } from '@/audio/PictureFrame';
+import { useListenMode } from '@/state/listenMode';
 import { configureAudio, fadeOutAndPause, Progress } from '@/audio/PicturePlayer';
 import { getStory, isPlayable, songs, storyHeroImage, stories, songsForStory } from '@/content/registry';
 import { sampleLimit, type AudioRef } from '@/content/types';
@@ -49,6 +50,7 @@ export default function LongListen() {
   const [endsAt, setEndsAt] = useState<number | null>(null);
   const [done, setDone] = useState(false);
   const [dark, setDark] = useState(false);
+  const listen = useListenMode();
   const wantPlay = useRef(false);
   const current = queue[Math.min(i, queue.length - 1)];
   const player = useAudioPlayer((current?.audio ?? null) as AudioSource);
@@ -137,6 +139,7 @@ export default function LongListen() {
           </ScrollView>
           <View style={{ flexDirection: 'row', marginTop: 10, marginBottom: 18 }}>
             <Chip label={loop ? 'Keep going: on' : 'Keep going: off'} icon="repeat" active={loop} onPress={() => setLoop(!loop)} />
+            {listen.canChange ? <Chip label={listen.on ? 'Listen only: on' : 'Listen only'} icon="ear-outline" active={listen.on} onPress={listen.toggle} /> : null}
             <Chip label="Lights out" icon="moon-outline" onPress={() => setDark(true)} />
           </View>
         </>

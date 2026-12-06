@@ -1,5 +1,80 @@
 [
  {
+  "key": "audio/23-birth-of-jesus/song.m4a",
+  "bytes": 2020271,
+  "sha256": "844f54515121da12caa47c2fb5938b1e9f335c8d795d67fdaa56ca897a07173e"
+ },
+ {
+  "key": "audio/24-miriams-thank-you-dance/song.m4a",
+  "bytes": 2357473,
+  "sha256": "6c8cdbfaaa9b570507d0ba0bb76ec370ae5c518b5506e3be0bca1478ae495cbd"
+ },
+ {
+  "key": "audio/25-an-angel-visits-mary/song.m4a",
+  "bytes": 2527149,
+  "sha256": "9c6fe50c01b9d7d6995272b51a0f84f9e99811b8b6c6be48817b7831c44e053c"
+ },
+ {
+  "key": "audio/26-wise-men-follow-the-star/song.m4a",
+  "bytes": 1833583,
+  "sha256": "b2a467ed3dc1d610aed0a4aba0282073ebd8a4fdf22ad88000747fbb3b2234d6"
+ },
+ {
+  "key": "audio/27-shepherds-and-angels/song.m4a",
+  "bytes": 2672673,
+  "sha256": "30cda880f359b307ce92798687ba5f384118558f7d866ed8c6eec396b7879e56"
+ },
+ {
+  "key": "audio/28-joshua-and-jericho/song.m4a",
+  "bytes": 2093517,
+  "sha256": "67841a0528136b7b73afe7e9b58b1efb317f4ae3b60ccffdf0e855e98cd4b763"
+ },
+ {
+  "key": "audio/29-moses-and-the-burning-bush/song.m4a",
+  "bytes": 2280282,
+  "sha256": "3b2bf12bef2f2171b83df38d292eb0e300d84e225766823fe589f0637dd78530"
+ },
+ {
+  "key": "audio/30-gods-best-gift/song.m4a",
+  "bytes": 2453243,
+  "sha256": "076c9b1eb573a5d1dd39a51fbb5249a043417fd319764a8916e9409ecaaa16ee"
+ },
+ {
+  "key": "audio/31-zechariah-elizabeth-and-john/song.m4a",
+  "bytes": 2168672,
+  "sha256": "6e92c25812b898aa20475c7e140fac2ef6fc0260c0b0cbf4e415bb32e27e943b"
+ },
+ {
+  "key": "audio/32-josephs-dream/song.m4a",
+  "bytes": 2504037,
+  "sha256": "b5da5aac69b46ac9b9717a88770ef7c867017834ad454fbf7c7e1491bcd37ef2"
+ },
+ {
+  "key": "audio/33-palm-sunday/song.m4a",
+  "bytes": 2507295,
+  "sha256": "6ba3d9af81e95dc623040c93d1ced4fbd62ea66fd2bdc3796fc02d909d5accfc"
+ },
+ {
+  "key": "audio/34-four-friends-and-the-roof/song.m4a",
+  "bytes": 2214815,
+  "sha256": "1045c9107765bd951d8c4c0cfcc7f9c49b53199ea21cee18e1fec344dae81d3b"
+ },
+ {
+  "key": "audio/35-he-is-alive/song.m4a",
+  "bytes": 2307537,
+  "sha256": "aae1beb6abbe33d7d937cfacf3fd1744d4b37af745dfc6f377594653ee70ba39"
+ },
+ {
+  "key": "audio/36-jesus-calls-the-fishermen/song.m4a",
+  "bytes": 2111614,
+  "sha256": "febecffa220eb4aa18252762cc8068b9b874342526681d216f066f9266cd02eb"
+ },
+ {
+  "key": "audio/37-water-into-wine/song.m4a",
+  "bytes": 1770725,
+  "sha256": "52c3a19664689872d4735a97c2441136cc9bd1efea1d22fc5baaa48b8c549c45"
+ },
+ {
   "key": "audio/38-jairus-daughter/narration.m4a",
   "bytes": 5021364,
   "sha256": "598944cfcff2833414ed944d75d81f3719c37003c6e424ed784fd8cb88b6c8ba"

@@ -8,6 +8,7 @@ import { F, R, Tap, useTheme } from '@/ui/theme';
 import { PictureFrame } from './PictureFrame';
 import { LightsOut } from './LightsOut';
 import { useLibrary } from '@/state/library';
+import { useListenMode } from '@/state/listenMode';
 
 /** Background playback, silent switch ignored, keep playing with the screen off. */
 export async function configureAudio() {
@@ -139,6 +140,7 @@ export function PicturePlayer({ source, pictures, story, title, subtitle, onFini
   }, [autoPlay, source, status.isLoaded]);
   const [sampled, setSampled] = useState(false);
   const [dark, setDark] = useState(false);
+  const listen = useListenMode();
   useEffect(() => {
     if (sampleSeconds && status.playing && status.currentTime >= sampleSeconds) { fadeOutAndPause(player, 2500); setSampled(true); }
   }, [status.currentTime]);
@@ -195,8 +197,14 @@ export function PicturePlayer({ source, pictures, story, title, subtitle, onFini
       {sampled ? (
         <Text style={{ color: c.accent, fontFamily: F.bold, fontSize: 14, marginTop: 14, textAlign: 'center' }}>That was a sample. The full story comes with the book or the story PDF.</Text>
       ) : null}
-      <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', marginTop: 18, gap: 10 }}>
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center', marginTop: 18, gap: 10 }}>
         <SleepChip inline mins={sleep.mins} onPress={sleep.cycle} />
+        {listen.canChange && pictures.length ? (
+          <Tap onPress={listen.toggle} label={listen.on ? 'Show pictures' : 'Listen only'} style={{ flexDirection: 'row', alignItems: 'center', height: 40, paddingHorizontal: 16, borderRadius: R.pill, backgroundColor: listen.on ? c.accentSoft : c.card, borderWidth: 1, borderColor: listen.on ? c.accent : c.border }}>
+            <Ionicons name={listen.on ? 'image-outline' : 'ear-outline'} size={16} color={listen.on ? c.accent : c.dim} />
+            <Text style={{ color: listen.on ? c.accent : c.dim, fontFamily: F.bold, fontSize: 14, marginLeft: 8 }}>{listen.on ? 'Show pictures' : 'Listen only'}</Text>
+          </Tap>
+        ) : null}
         {source ? (
           <Tap onPress={() => setDark(true)} label="Lights out" style={{ flexDirection: 'row', alignItems: 'center', height: 40, paddingHorizontal: 16, borderRadius: R.pill, backgroundColor: c.card, borderWidth: 1, borderColor: c.border }}>
             <Ionicons name="moon-outline" size={16} color={c.dim} />

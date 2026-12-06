@@ -1,13 +1,16 @@
 import React, { useEffect, useRef } from 'react';
-import { Animated, Image, Platform, View } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
+import { Animated, Image, Platform, Text, View } from 'react-native';
+import { useListenMode } from '@/state/listenMode';
 import type { Story } from '@/content/types';
 import type { Img } from '@/content/assets';
 import { Cover } from '@/ui/cards';
-import { R, useTheme } from '@/ui/theme';
+import { F, R, useTheme } from '@/ui/theme';
 
 /**
  * One still picture at a time with a gentle fade between pages. No motion inside a picture.
- * Stories without pictures yet show their book's cover art instead.
+ * Stories without pictures yet show their book's cover art instead. In Listen mode it shows a
+ * calm, still card instead of the pictures.
  */
 export function PictureFrame({ pictures, index, width, story }: { pictures: Img[]; index: number; width: number; story?: Story }) {
   const { c } = useTheme();
@@ -18,7 +21,20 @@ export function PictureFrame({ pictures, index, width, story }: { pictures: Img[
     Animated.timing(fade, { toValue: 1, duration: 500, useNativeDriver: Platform.OS !== 'web' }).start();
   }, [index]);
 
+  const listen = useListenMode();
   const frame = { width, height, borderRadius: R.xl, shadowColor: c.shadow, shadowOpacity: 0.35, shadowRadius: 24, shadowOffset: { width: 0, height: 10 } };
+  if (listen.on) {
+    return (
+      <View style={[frame, { backgroundColor: c.card, borderWidth: 1, borderColor: c.border, alignItems: 'center', justifyContent: 'center', padding: 20 }]}
+        accessibilityLabel="Listen mode: no pictures, just listen">
+        <View style={{ width: 84, height: 84, borderRadius: 42, backgroundColor: c.accentSoft, alignItems: 'center', justifyContent: 'center' }}>
+          <Ionicons name="ear-outline" size={40} color={c.accent} />
+        </View>
+        <Text style={{ color: c.text, fontFamily: F.black, fontSize: 20, marginTop: 14 }}>Listen mode</Text>
+        <Text style={{ color: c.dim, fontFamily: F.semibold, fontSize: 15, marginTop: 4, textAlign: 'center' }}>Close your eyes and imagine the story.</Text>
+      </View>
+    );
+  }
   if (!pictures.length) {
     return (
       <View style={frame}>

@@ -71,6 +71,14 @@ export default function KidSettings() {
           <Switch value={kid.settings.bookPages} onValueChange={(v) => kid.update({ bookPages: v })} trackColor={{ true: c.accent, false: c.cardHi }} thumbColor="#fff" accessibilityLabel="Book pages" />
         </Panel>
 
+        <Panel style={{ marginTop: 12, flexDirection: 'row', alignItems: 'center' }}>
+          <View style={{ flex: 1, paddingRight: 12 }}>
+            <Text style={{ color: c.text, fontFamily: F.heavy, fontSize: 16 }}>Listen only</Text>
+            <Small style={{ marginTop: 2 }}>Stories and songs play with a calm, still screen and no pictures, so your child listens and imagines instead of watching. Your child can't change this.</Small>
+          </View>
+          <Switch value={kid.settings.listenOnly} onValueChange={(v) => kid.update({ listenOnly: v })} trackColor={{ true: c.accent, false: c.cardHi }} thumbColor="#fff" accessibilityLabel="Listen only" />
+        </Panel>
+
         <Heading style={{ marginTop: 28 }}>Time limit</Heading>
         <Small style={{ marginTop: 4 }}>Story time ends with a friendly goodbye screen after this long in Kid mode (goodnight in the evening).</Small>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingVertical: 10 }}>
