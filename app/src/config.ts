@@ -28,3 +28,9 @@ export const SUPABASE_KEY = process.env.EXPO_PUBLIC_SUPABASE_KEY ?? 'sb_publisha
  * can't contact other sites), so the preview build (bundled assets) runs with sign-in off.
  */
 export const SIGN_IN_REQUIRED = process.env.EXPO_PUBLIC_ASSET_MODE !== 'bundled';
+
+/**
+ * While testing: parents may tap "Not now" on the sign-in screen and use the app without an
+ * account (Kid mode settings then stay on the phone). Decide before launch whether to keep it.
+ */
+export const SIGN_IN_SKIPPABLE = true;

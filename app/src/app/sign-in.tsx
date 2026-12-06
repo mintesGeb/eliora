@@ -3,6 +3,7 @@ import { router, Stack } from 'expo-router';
 import React, { useState } from 'react';
 import { ActivityIndicator, KeyboardAvoidingView, Platform, ScrollView, Text, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { SIGN_IN_SKIPPABLE } from '@/config';
 import { useAuth } from '@/state/auth';
 import { Body, Button, Display, F, R, Screen, Small, Tap, useTheme } from '@/ui/theme';
 
@@ -93,6 +94,12 @@ export default function SignIn() {
                 <Text style={{ color: c.dim, fontFamily: F.bold, fontSize: 15 }}>{resent ? 'Sent again' : 'Send a new code'}</Text>
               </Tap>
             </View>
+          ) : null}
+
+          {SIGN_IN_SKIPPABLE && step === 'email' ? (
+            <Tap label="Not now" onPress={() => { auth.skip(); router.replace('/'); }} style={{ alignSelf: 'center', padding: 10, marginTop: 10 }}>
+              <Text style={{ color: c.dim, fontFamily: F.bold, fontSize: 15 }}>Not now, look around first</Text>
+            </Tap>
           ) : null}
 
           <View style={{ flexDirection: 'row', alignItems: 'flex-start', marginTop: 32 }}>

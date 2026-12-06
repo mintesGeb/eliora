@@ -34,7 +34,12 @@ export default function Account() {
       <ScrollView contentContainerStyle={{ paddingHorizontal: 20, paddingTop: 96, paddingBottom: 48, maxWidth: 720, width: '100%', alignSelf: 'center' }}>
         <Display>Account</Display>
 
-        {auth.enabled ? (
+        {auth.enabled && !auth.session ? (
+          <View style={{ marginTop: 18 }}>
+            <Body color={c.dim}>Sign in to keep your Kid mode settings safe and use them on another phone.</Body>
+            <View style={{ marginTop: 12 }}><Button kind="primary" icon="log-in-outline" label="Sign in" onPress={() => router.push('/sign-in')} /></View>
+          </View>
+        ) : auth.enabled ? (
           <Panel style={{ marginTop: 18, flexDirection: 'row', alignItems: 'center' }}>
             <View style={{ width: 48, height: 48, borderRadius: 24, backgroundColor: c.cardHi, alignItems: 'center', justifyContent: 'center' }}>
               <Ionicons name="person-outline" size={24} color={c.text} />
@@ -80,7 +85,7 @@ export default function Account() {
           </>
         ) : null}
 
-        {auth.enabled ? (
+        {auth.enabled && auth.session ? (
           <>
             <Heading style={{ marginTop: 28 }}>Sign out</Heading>
             <Small style={{ marginTop: 4 }}>You can sign back in any time with your email.</Small>

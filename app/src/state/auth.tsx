@@ -3,7 +3,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createClient, type Session, type SupabaseClient } from '@supabase/supabase-js';
 import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import { AppState, Platform } from 'react-native';
-import { SIGN_IN_REQUIRED, SUPABASE_KEY, SUPABASE_URL } from '@/config';
+import { SIGN_IN_REQUIRED, SIGN_IN_SKIPPABLE, SUPABASE_KEY, SUPABASE_URL } from '@/config';
 
 /**
  * Parent accounts. Only grown-ups have accounts: a parent signs in with their email and a
@@ -31,6 +31,9 @@ type Auth = {
   ready: boolean;
   session: Session | null;
   email: string | null;
+  /** The parent chose "Not now" on the sign-in screen (testing only, see SIGN_IN_SKIPPABLE). */
+  skipped: boolean;
+  skip: () => void;
   /** Emails a one-time sign-in code. Creates the parent's account on first use. */
   sendCode: (email: string) => Promise<string | null>;
   /** Checks the code; on success the parent is signed in. Returns an error message or null. */
@@ -40,6 +43,7 @@ type Auth = {
   deleteAccount: () => Promise<string | null>;
 };
 
+const SKIP_KEY = 'eliora.auth.skipped.v1';
 const Ctx = createContext<Auth | null>(null);
 export const useAuth = () => {
   const v = useContext(Ctx);
@@ -58,11 +62,15 @@ const friendly = (msg: string | undefined) => {
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [session, setSession] = useState<Session | null>(null);
   const [ready, setReady] = useState(!SIGN_IN_REQUIRED);
+  const [skipped, setSkipped] = useState(false);
 
   useEffect(() => {
     if (!SIGN_IN_REQUIRED) return;
     const sb = supabase();
-    sb.auth.getSession().then(({ data }) => setSession(data.session)).finally(() => setReady(true));
+    Promise.all([
+      sb.auth.getSession().then(({ data }) => setSession(data.session)),
+      AsyncStorage.getItem(SKIP_KEY).then((v) => setSkipped(SIGN_IN_SKIPPABLE && v === '1')),
+    ]).finally(() => setReady(true));
     const { data: sub } = sb.auth.onAuthStateChange((_e, s) => setSession(s));
     // Keep the session fresh only while the app is on screen (Supabase's advice for React Native).
     const appSub = Platform.OS === 'web' ? null : AppState.addEventListener('change', (st) => {
@@ -76,6 +84,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     ready,
     session,
     email: session?.user.email ?? null,
+    skipped,
+    skip: () => { setSkipped(true); AsyncStorage.setItem(SKIP_KEY, '1').catch(() => {}); },
     sendCode: async (email) => {
       const { error } = await supabase().auth.signInWithOtp({ email: email.trim().toLowerCase(), options: { shouldCreateUser: true } });
       return error ? friendly(error.message) : null;
@@ -91,7 +101,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       await supabase().auth.signOut();
       return null;
     },
-  }), [ready, session]);
+  }), [ready, session, skipped]);
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

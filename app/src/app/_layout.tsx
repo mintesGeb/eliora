@@ -30,7 +30,7 @@ function AuthGuard() {
   const path = usePathname();
   useEffect(() => {
     if (!auth.enabled || !auth.ready || kid.enabled) return;
-    if (!auth.session && path !== '/sign-in') router.replace('/sign-in');
+    if (!auth.session && !auth.skipped && path !== '/sign-in') router.replace('/sign-in');
     if (auth.session && path === '/sign-in') router.replace('/');
   }, [auth.enabled, auth.ready, auth.session, kid.enabled, path]);
   return null;
