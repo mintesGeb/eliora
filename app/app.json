@@ -43,6 +43,12 @@
     ],
     "experiments": {
       "typedRoutes": false
+    },
+    "owner": "mintes4",
+    "extra": {
+      "eas": {
+        "projectId": "213b649f-869f-4754-870c-b08b2e2d7a53"
+      }
     }
   }
 }

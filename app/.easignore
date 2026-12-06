@@ -1,3 +1,6 @@
+# Files EAS leaves out of the build upload. Pictures, audio and book pages load from Cloudflare R2,
+# and the episode sources aren't part of the app. (Patterns work whether EAS reads them from the
+# repository root or from app/.)
 __pycache__/
 *.wav
 *.mp4
@@ -5,18 +8,15 @@ __pycache__/
 _main_cfg.json
 node_modules/
 .expo/
-app/dist/
+dist/
+dist-web/
 ios/
 android/
 *.tsbuildinfo
-app/dist-web/
-# Not needed to build the app (pictures, audio and book pages load from Cloudflare R2)
-/ep*/
-/episodes/
-/tests/
-/assets/
-/app/assets/audio/
-/app/assets/pictures/
-/app/assets/books/
-/app/scripts/
-.git/
+ep[0-9][0-9]/
+episodes/
+tests/
+assets/audio/
+assets/pictures/
+assets/books/
+scripts/

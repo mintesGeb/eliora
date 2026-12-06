@@ -39,20 +39,15 @@ jobs:
       - name: Install
         run: npm ci
 
-      - name: Link the Expo project (creates it on the first run)
-        run: |
-          eas init --non-interactive --force
-          echo "EAS project id: $(node -p "require('./app.json').expo.extra?.eas?.projectId")"
-
       - name: Build Android test app
         id: build
         run: |
           eas build --platform android --profile preview --non-interactive --wait --json > build.json
           node -e "
             const b = require('./build.json')[0];
-            const page = 'https://expo.dev/accounts/' + b.project.ownerAccount.name + '/projects/' + b.project.slug + '/builds/' + b.id;
-            const apk = b.artifacts && b.artifacts.buildUrl;
+            const page = 'https://expo.dev/accounts/mintes4/projects/eliora-storybook/builds/' + b.id;
+            const apk = (b.artifacts && (b.artifacts.applicationArchiveUrl || b.artifacts.buildUrl)) || '(see the build page)';
             console.log('Build page: ' + page); console.log('APK: ' + apk);
             require('fs').appendFileSync(process.env.GITHUB_STEP_SUMMARY,
-              '## Eliora Android test app\n\n- Status: ' + b.status + '\n- Install page (open on the phone): ' + page + '\n- APK: ' + apk + '\n');
+              '## Eliora Android test app\n\n- Status: ' + b.status + '\n- Build page: ' + page + '\n- APK (open on the phone to install): ' + apk + '\n');
           "
