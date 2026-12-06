@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { LinearGradient } from 'expo-linear-gradient';
 import React, { useState } from 'react';
-import { Image, ScrollView, Text, View, type StyleProp, type ViewStyle } from 'react-native';
+import { Image, ScrollView, Text, View, type StyleProp, type ViewStyle, useWindowDimensions } from 'react-native';
 import { bookCoverImage, isPlayable, releaseLabel, storyCoverImage, storyForSong, storyHeroImage } from '@/content/registry';
 import type { Book, Song, Story } from '@/content/types';
 import { bookArt, storyArt, type Art } from './art';
@@ -136,7 +136,9 @@ export function BookCover({ book, width = 140, onPress }: { book: Book; width?: 
 
 /** Wide hero: big art with title and actions laid over a soft fade. */
 export function HeroCard({ story, label, width, children }: { story: Story; label: string; width: number; children?: React.ReactNode }) {
-  const h = Math.round(width * 0.78);
+  const screenH = useWindowDimensions().height;
+  // Tall on phones; on tablets and in landscape keep it to about half the screen.
+  const h = Math.round(Math.min(width * 0.78, Math.max(280, screenH * 0.52)));
   return (
     <Tap onPress={() => router.push(`/story/${story.id}`)} label={story.title}>
       <Cover story={story} wide width={width} height={h} radius={R.xl} iconScale={0.28}>

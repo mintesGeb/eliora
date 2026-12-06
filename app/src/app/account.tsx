@@ -2,6 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { router, Stack } from 'expo-router';
 import React, { useState } from 'react';
 import { ActivityIndicator, Modal, Pressable, ScrollView, Switch, Text, View } from 'react-native';
+import * as Updates from 'expo-updates';
 import { useAdmin } from '@/state/admin';
 import { useAuth } from '@/state/auth';
 import { useKidMode } from '@/state/kidMode';
@@ -116,6 +117,9 @@ export default function Account() {
             </Pressable>
           </>
         ) : null}
+        <Small style={{ marginTop: 36, textAlign: 'center' }}>
+          {`Version ${Updates.createdAt ? Updates.createdAt.toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) : 'dev'}${admin.isAdmin ? ' · admin' : auth.session ? ' · parent' : ''}`}
+        </Small>
       </ScrollView>
 
       <Modal visible={confirm} transparent animationType="fade" onRequestClose={() => setConfirm(false)}>
