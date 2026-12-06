@@ -4,6 +4,7 @@ import { Stack } from 'expo-router';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { FlatList, ScrollView, Text, useWindowDimensions, View } from 'react-native';
 import { LightsOut } from '@/audio/LightsOut';
+import { LyricsView } from '@/audio/Lyrics';
 import { PictureFrame } from '@/audio/PictureFrame';
 import { useListenMode } from '@/state/listenMode';
 import { configureAudio, fadeOutAndPause, Progress } from '@/audio/PicturePlayer';
@@ -14,7 +15,7 @@ import { isEvening } from '@/ui/time';
 import { Chip, F, P, R, Screen, Tap, useTheme } from '@/ui/theme';
 import { useReleases } from '@/state/admin';
 
-type Item = { key: string; kind: 'story' | 'song'; title: string; storyId: string; audio: AudioRef; sample: number | null };
+type Item = { key: string; kind: 'story' | 'song'; title: string; storyId: string; audio: AudioRef; sample: number | null; lyrics?: string[] | null };
 type Mode = 'songs' | 'stories';
 const STOP_OPTIONS = [0, 20, 40, 60]; // minutes; 0 = play the whole list
 
@@ -22,7 +23,7 @@ function buildQueue(mode: Mode): Item[] {
   if (mode === 'songs') {
     return songs
       .filter((g) => isPlayable(g.release) && g.audio)
-      .map((g) => ({ key: g.id, kind: 'song', title: g.title, storyId: g.storyId, audio: g.audio ?? null, sample: sampleLimit(g.release) }));
+      .map((g) => ({ key: g.id, kind: 'song', title: g.title, storyId: g.storyId, audio: g.audio ?? null, sample: sampleLimit(g.release), lyrics: g.lyrics }));
   }
   // Stories with their songs: each story's narration, then its song.
   return stories
@@ -30,7 +31,7 @@ function buildQueue(mode: Mode): Item[] {
     .flatMap((s) => {
       const out: Item[] = [{ key: s.id, kind: 'story', title: s.title, storyId: s.id, audio: s.narration ?? null, sample: sampleLimit(s.release) }];
       const g = songsForStory(s)[0];
-      if (g && isPlayable(g.release) && g.audio) out.push({ key: g.id, kind: 'song', title: g.title, storyId: s.id, audio: g.audio, sample: sampleLimit(g.release) });
+      if (g && isPlayable(g.release) && g.audio) out.push({ key: g.id, kind: 'song', title: g.title, storyId: s.id, audio: g.audio, sample: sampleLimit(g.release), lyrics: g.lyrics });
       return out;
     });
 }
@@ -52,6 +53,7 @@ export default function LongListen() {
   const [endsAt, setEndsAt] = useState<number | null>(null);
   const [done, setDone] = useState(false);
   const [dark, setDark] = useState(false);
+  const [words, setWords] = useState(true); // songs show their words, following along
   const listen = useListenMode();
   const wantPlay = useRef(false);
   const current = queue[Math.min(i, queue.length - 1)];
@@ -115,7 +117,9 @@ export default function LongListen() {
       </View>
       {current ? (
         <>
-          <PictureFrame pictures={(() => { const st = getStory(current.storyId); const h = st && storyHeroImage(st); return h ? [h] : []; })()} index={0} width={Math.min(width, 640) - 40} story={getStory(current.storyId)} />
+          {words && current.kind === 'song' && current.lyrics?.length ? (
+            <LyricsView key={current.key} lyrics={current.lyrics} width={Math.min(width, 640) - 40} height={Math.round((Math.min(width, 640) - 40) * 0.8)} current={status.currentTime} duration={status.duration} follow={status.duration > 0} />
+          ) : <PictureFrame pictures={(() => { const st = getStory(current.storyId); const h = st && storyHeroImage(st); return h ? [h] : []; })()} index={0} width={Math.min(width, 640) - 40} story={getStory(current.storyId)} />}
           <Text style={{ color: c.dim, fontFamily: F.bold, fontSize: 13, marginTop: 14 }}>{current.kind === 'story' ? 'Story' : 'Song'} · {Math.min(i, queue.length - 1) + 1} of {queue.length}</Text>
           <Text style={{ color: c.text, fontFamily: F.black, fontSize: 24, marginTop: 2, textAlign: 'center' }}>{current.title}</Text>
           <Progress current={status.currentTime} duration={status.duration} onSeek={(s) => player.seekTo(s)} />
@@ -139,7 +143,8 @@ export default function LongListen() {
               <Chip key={m} label={m ? `Stop after ${m} min` : 'Whole list'} icon={m ? 'timer-outline' : 'infinite'} active={stopAfter === m} onPress={() => chooseStop(m)} />
             ))}
           </ScrollView>
-          <View style={{ flexDirection: 'row', marginTop: 10, marginBottom: 18 }}>
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', rowGap: 8, marginTop: 10, marginBottom: 18 }}>
+            <Chip label={words ? 'Words: on' : 'Words'} icon="text" active={words} onPress={() => setWords(!words)} />
             <Chip label={loop ? 'Keep going: on' : 'Keep going: off'} icon="repeat" active={loop} onPress={() => setLoop(!loop)} />
             {listen.canChange ? <Chip label={listen.on ? 'Listen only: on' : 'Listen only'} icon="ear-outline" active={listen.on} onPress={listen.toggle} /> : null}
             <Chip label="Lights out" icon="moon-outline" onPress={() => setDark(true)} />
