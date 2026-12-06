@@ -7,6 +7,7 @@ import type { Img } from '@/content/assets';
 import { F, R, Tap, useTheme } from '@/ui/theme';
 import { PictureFrame } from './PictureFrame';
 import { LightsOut } from './LightsOut';
+import { useLibrary } from '@/state/library';
 
 /** Background playback, silent switch ignored, keep playing with the screen off. */
 export async function configureAudio() {
@@ -87,7 +88,7 @@ export function SleepChip({ mins, onPress, inline }: { mins: number; onPress: ()
  * Audio + still pictures. Pictures change like turning pages, spread evenly across
  * the audio. Never video, never animation (design principle 0b).
  */
-export function PicturePlayer({ source, pictures, story, title, subtitle, onFinish, onStart, missingAudioNote, sampleSeconds, autoPlay }: {
+export function PicturePlayer({ source, pictures, story, title, subtitle, onFinish, onStart, missingAudioNote, sampleSeconds, autoPlay, resumeId }: {
   source: AudioRef;
   pictures: Img[];
   story?: Story;
@@ -100,6 +101,8 @@ export function PicturePlayer({ source, pictures, story, title, subtitle, onFini
   sampleSeconds?: number | null;
   /** Start playing as soon as the audio is ready (used by the bedtime routine between steps). */
   autoPlay?: boolean;
+  /** Remember where this recording was paused under this id, and offer to continue from there. */
+  resumeId?: string;
 }) {
   const { c } = useTheme();
   const player = useAudioPlayer((source ?? null) as AudioSource);
@@ -114,6 +117,19 @@ export function PicturePlayer({ source, pictures, story, title, subtitle, onFini
     try { player.setActiveForLockScreen(true, { title, artist: 'Eliora', albumTitle: subtitle }); } catch {}
   }, [player, source, title]);
   useEffect(() => { if (status.didJustFinish) onFinish?.(); }, [status.didJustFinish]);
+  const lib = useLibrary();
+  const [resumeFrom] = useState(() => (resumeId ? lib.resumeAt(resumeId) : null));
+  const [offerResume, setOfferResume] = useState(resumeFrom !== null);
+  const lastSaved = useRef(0);
+  useEffect(() => {
+    if (!resumeId || !source || !status.duration) return;
+    if (status.didJustFinish) { lib.clearPosition(resumeId); return; }
+    if (status.currentTime > 0 && Math.abs(status.currentTime - lastSaved.current) >= 5) {
+      lastSaved.current = status.currentTime;
+      lib.savePosition(resumeId, status.currentTime, status.duration);
+      if (offerResume && status.playing) setOfferResume(false);
+    }
+  }, [Math.floor(status.currentTime), status.didJustFinish]);
   const autoStarted = useRef(false);
   useEffect(() => {
     if (!autoPlay || !source || autoStarted.current || !status.isLoaded) return;
@@ -172,6 +188,13 @@ export function PicturePlayer({ source, pictures, story, title, subtitle, onFini
         </Tap>
         {side('play-forward', 15, 'Forward 15 seconds')}
       </View>
+      {offerResume && resumeFrom !== null && !status.playing ? (
+        <Tap label="Continue where you stopped" onPress={() => { player.seekTo(resumeFrom); setOfferResume(false); onStart?.(); player.play(); }}
+          style={{ flexDirection: 'row', alignItems: 'center', marginTop: 16, height: 44, paddingHorizontal: 18, borderRadius: R.pill, backgroundColor: c.accentSoft }}>
+          <Ionicons name="play-forward-circle" size={20} color={c.accent} />
+          <Text style={{ color: c.accent, fontFamily: F.heavy, fontSize: 15, marginLeft: 8 }}>Continue from {Math.floor(resumeFrom / 60)}:{String(Math.floor(resumeFrom % 60)).padStart(2, '0')}</Text>
+        </Tap>
+      ) : null}
       {sampled ? (
         <Text style={{ color: c.accent, fontFamily: F.bold, fontSize: 14, marginTop: 14, textAlign: 'center' }}>That was a sample. The full story comes with the book or the story PDF.</Text>
       ) : null}

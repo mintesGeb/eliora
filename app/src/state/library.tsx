@@ -1,0 +1,61 @@
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import React, { createContext, useContext, useEffect, useRef, useState } from 'react';
+
+/**
+ * The family's own library on this device: favorite stories, and where each recording was
+ * paused so it can pick up there next time. Nothing about the child is recorded.
+ */
+type Position = { t: number; d: number; at: string };
+type Data = { favorites: string[]; positions: Record<string, Position> };
+const KEY = 'eliora.library.v1';
+
+type Api = Data & {
+  isFavorite: (storyId: string) => boolean;
+  toggleFavorite: (storyId: string) => void;
+  /** Saved spot in a recording, if it's worth resuming (not at the very start or end). */
+  resumeAt: (id: string) => number | null;
+  savePosition: (id: string, t: number, d: number) => void;
+  clearPosition: (id: string) => void;
+};
+
+const Ctx = createContext<Api | null>(null);
+export const useLibrary = () => {
+  const v = useContext(Ctx);
+  if (!v) throw new Error('useLibrary outside LibraryProvider');
+  return v;
+};
+
+export function LibraryProvider({ children }: { children: React.ReactNode }) {
+  const [data, setData] = useState<Data>({ favorites: [], positions: {} });
+  const latest = useRef(data);
+  latest.current = data;
+  useEffect(() => {
+    AsyncStorage.getItem(KEY).then((v) => v && setData({ favorites: [], positions: {}, ...JSON.parse(v) })).catch(() => {});
+  }, []);
+  const write = (next: Data) => { setData(next); AsyncStorage.setItem(KEY, JSON.stringify(next)).catch(() => {}); };
+
+  const api: Api = {
+    ...data,
+    isFavorite: (id) => data.favorites.includes(id),
+    toggleFavorite: (id) => {
+      const d = latest.current;
+      write({ ...d, favorites: d.favorites.includes(id) ? d.favorites.filter((x) => x !== id) : [id, ...d.favorites] });
+    },
+    resumeAt: (id) => {
+      const p = data.positions[id];
+      return p && p.t > 10 && p.t < p.d - 15 ? p.t : null;
+    },
+    savePosition: (id, t, d) => {
+      const cur = latest.current;
+      write({ ...cur, positions: { ...cur.positions, [id]: { t, d, at: new Date().toISOString() } } });
+    },
+    clearPosition: (id) => {
+      const cur = latest.current;
+      if (!cur.positions[id]) return;
+      const positions = { ...cur.positions };
+      delete positions[id];
+      write({ ...cur, positions });
+    },
+  };
+  return <Ctx.Provider value={api}>{children}</Ctx.Provider>;
+}

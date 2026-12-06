@@ -30,6 +30,7 @@ export default function Listen() {
           subtitle={story.passage ?? undefined}
           onStart={() => record({ itemId: story.id, kind: 'story', how: 'listened' })}
           onFinish={() => setEnded(true)}
+          resumeId={story.id}
         />
         {song && isPlayable(song.release) ? (
           <View style={{ marginTop: 22 }}><Button kind={ended ? 'primary' : 'soft'} icon="musical-notes" label={`Now sing: ${song.title}`} onPress={() => router.push(`/song/${song.id}`)} /></View>

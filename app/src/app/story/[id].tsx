@@ -9,6 +9,7 @@ import { ParentGuide } from '@/ui/ParentGuide';
 import { storyArt } from '@/ui/art';
 import { Cover } from '@/ui/cards';
 import { SaveOffline } from '@/ui/SaveOffline';
+import { useLibrary } from '@/state/library';
 import { ActionCircle, Badge, Body, Button, Display, F, P, Panel, R, Screen, Small, Tap, useTheme } from '@/ui/theme';
 
 /**
@@ -22,6 +23,7 @@ export default function StoryPage() {
   const { openOutside } = useParentCheck();
   const { width } = useWindowDimensions();
   const { c } = useTheme();
+  const lib = useLibrary();
   if (!story) return <Screen><P>Story not found.</P></Screen>;
 
   const W = Math.min(width, 720);
@@ -33,7 +35,12 @@ export default function StoryPage() {
 
   return (
     <Screen>
-      <Stack.Screen options={{ title: '' }} />
+      <Stack.Screen options={{ title: '', headerRight: () => (
+        <Tap label={lib.isFavorite(story.id) ? 'Remove from favorites' : 'Add to favorites'} onPress={() => lib.toggleFavorite(story.id)}
+          style={{ width: 42, height: 42, borderRadius: 21, backgroundColor: 'rgba(8,10,30,0.45)', alignItems: 'center', justifyContent: 'center' }}>
+          <Ionicons name={lib.isFavorite(story.id) ? 'heart' : 'heart-outline'} size={22} color={lib.isFavorite(story.id) ? '#FF7A8A' : '#FFF8EC'} />
+        </Tap>
+      ) }} />
       <ScrollView contentContainerStyle={{ paddingBottom: 48, maxWidth: 720, width: '100%', alignSelf: 'center' }}>
         <Cover story={story} wide width={W} height={Math.round(W * 0.66)} radius={0} iconScale={0.3}>
           <LinearGradient colors={['rgba(14,18,48,0.35)', 'rgba(14,18,48,0)', c.bg]} locations={[0, 0.35, 1]} style={{ flex: 1 }} />

@@ -4,6 +4,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import React, { useMemo } from 'react';
 import { ScrollView, Text, useWindowDimensions, View } from 'react-native';
 import { activeSeasonalSets, getSong, getStory, isPlayable, songsForStory, stories } from '@/content/registry';
+import { useLibrary } from '@/state/library';
 import { useSharedRecord } from '@/state/sharedRecord';
 import { HeroCard, HeroPill, Shelf } from '@/ui/cards';
 import { Body, F, Icon, Panel, R, Screen, ScreenTitle, SectionHeader, Small, Tap, useTheme } from '@/ui/theme';
@@ -20,6 +21,7 @@ const greeting = () => {
 export default function Tonight() {
   const { c, isNight, toggle } = useTheme();
   const { entries } = useSharedRecord();
+  const lib = useLibrary();
   const { width } = useWindowDimensions();
   const W = Math.min(width, 720);
   const available = stories.filter((s) => isPlayable(s.release));
@@ -95,6 +97,30 @@ export default function Tonight() {
             </View>
           );
         })}
+
+        {(() => {
+          const going = Object.entries(lib.positions)
+            .filter(([id]) => lib.resumeAt(id) !== null && getStory(id))
+            .sort((a, b) => b[1].at.localeCompare(a[1].at))
+            .map(([id]) => getStory(id)!)
+            .filter((s) => isPlayable(s.release));
+          return going.length ? (
+            <>
+              <SectionHeader title="Keep listening" sub="Pick up where you stopped" />
+              <Shelf items={going} />
+            </>
+          ) : null;
+        })()}
+
+        {(() => {
+          const favs = lib.favorites.map((id) => getStory(id)).filter((s): s is NonNullable<typeof s> => !!s && isPlayable(s.release));
+          return favs.length ? (
+            <>
+              <SectionHeader title="Our favorites" sub="The ones your family loves" />
+              <Shelf items={favs} />
+            </>
+          ) : null;
+        })()}
 
         {listen.length ? (
           <>

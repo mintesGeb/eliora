@@ -5,6 +5,7 @@ import { Pressable, ScrollView, Text, View } from 'react-native';
 import { getBook, isPlayable, songs, stories } from '@/content/registry';
 import type { Story } from '@/content/types';
 import { useKidMode } from '@/state/kidMode';
+import { useLibrary } from '@/state/library';
 import { Cover } from '@/ui/cards';
 import { KidExit } from '@/ui/KidExit';
 import { F, R, Screen, Tap, useTheme } from '@/ui/theme';
@@ -30,7 +31,11 @@ export default function KidHome() {
   const { settings } = useKidMode();
   const [exiting, setExiting] = useState(false);
 
-  const allowed = stories.filter((s) => isPlayable(s.release) && (settings.shelf === 'all' || settings.picked.includes(s.id)));
+  const lib = useLibrary();
+  // The family's favorites come first, so a child finds them right away.
+  const allowed = stories
+    .filter((s) => isPlayable(s.release) && (settings.shelf === 'all' || settings.picked.includes(s.id)))
+    .sort((a, b) => Number(lib.isFavorite(b.id)) - Number(lib.isFavorite(a.id)));
   const tiles = allowed.map((s) => ({ s, to: kidTarget(s, settings.bookPages) })).filter((t) => t.to) as { s: Story; to: string }[];
   const allowedIds = new Set(allowed.map((s) => s.id));
   const songTiles = songs.filter((g) => allowedIds.has(g.storyId) && isPlayable(g.release) && (g.audio || g.lyrics));

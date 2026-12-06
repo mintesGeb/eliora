@@ -33,6 +33,7 @@ export default function SongScreen() {
           subtitle={[song.subtitle && `“${song.subtitle}”`, story && `Song for ${story.title}`].filter(Boolean).join(' · ') || undefined}
           missingAudioNote="The recording is coming soon. Sing it together from the words below."
           onStart={() => record({ itemId: song.id, kind: 'song', how: 'sang' })}
+          resumeId={song.id}
         />
         {song.lyrics ? (
           <Panel style={{ marginTop: 24 }}>
