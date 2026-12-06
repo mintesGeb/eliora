@@ -5,7 +5,7 @@ import { Pressable, Text, View, useWindowDimensions } from 'react-native';
 import type { AudioRef, Story } from '@/content/types';
 import type { Img } from '@/content/assets';
 import { F, R, Tap, useTheme } from '@/ui/theme';
-import { LyricsView } from './Lyrics';
+import { ViewSwitch } from './ViewSwitch';
 import { PictureFrame } from './PictureFrame';
 import { LightsOut } from './LightsOut';
 import { useLibrary } from '@/state/library';
@@ -90,7 +90,7 @@ export function SleepChip({ mins, onPress, inline }: { mins: number; onPress: ()
  * Audio + still pictures. Pictures change like turning pages, spread evenly across
  * the audio. Never video, never animation (design principle 0b).
  */
-export function PicturePlayer({ source, pictures, story, title, subtitle, onFinish, onStart, missingAudioNote, sampleSeconds, autoPlay, resumeId, lyrics }: {
+export function PicturePlayer({ source, pictures, story, title, subtitle, onFinish, onStart, missingAudioNote, sampleSeconds, autoPlay, resumeId, onProgress }: {
   source: AudioRef;
   pictures: Img[];
   story?: Story;
@@ -105,8 +105,8 @@ export function PicturePlayer({ source, pictures, story, title, subtitle, onFini
   autoPlay?: boolean;
   /** Remember where this recording was paused under this id, and offer to continue from there. */
   resumeId?: string;
-  /** A song's words: a Words button shows them in place of the picture, following along. */
-  lyrics?: string[] | null;
+  /** Playback position, for a page that shows the song's words elsewhere (LyricsSection). */
+  onProgress?: (current: number, duration: number) => void;
 }) {
   const { c } = useTheme();
   const player = useAudioPlayer((source ?? null) as AudioSource);
@@ -144,8 +144,7 @@ export function PicturePlayer({ source, pictures, story, title, subtitle, onFini
   const [sampled, setSampled] = useState(false);
   const [dark, setDark] = useState(false);
   const listen = useListenMode();
-  // Songs open on their words (easy to sing along); Picture switches back.
-  const [words, setWords] = useState(!!lyrics?.length);
+  useEffect(() => { onProgress?.(status.currentTime, status.duration); }, [Math.floor(status.currentTime * 2), status.duration]);
   useEffect(() => {
     if (sampleSeconds && status.playing && status.currentTime >= sampleSeconds) { fadeOutAndPause(player, 2500); setSampled(true); }
   }, [status.currentTime]);
@@ -170,11 +169,12 @@ export function PicturePlayer({ source, pictures, story, title, subtitle, onFini
 
   return (
     <View style={{ alignItems: 'center', alignSelf: 'center', width: W }}>
-      {words && lyrics?.length ? (
-        <LyricsView lyrics={lyrics} width={W} height={Math.round(W * 0.95)} current={status.currentTime} duration={status.duration} follow={!!source && status.duration > 0} />
-      ) : (
-        <PictureFrame pictures={pictures} index={page} width={W} story={story} />
-      )}
+      <PictureFrame pictures={pictures} index={page} width={W} story={story} />
+      {listen.canChange && pictures.length ? (
+        <View style={{ marginTop: 14 }}>
+          <ViewSwitch hasWords={false} value={listen.on ? 'listen' : 'picture'} onChange={(v) => listen.set(v === 'listen')} />
+        </View>
+      ) : null}
       <Text style={{ color: c.text, fontFamily: F.black, fontSize: 26, lineHeight: 31, marginTop: 14, textAlign: 'center' }}>{title}</Text>
       {subtitle ? <Text style={{ color: c.dim, fontFamily: F.semibold, fontSize: 15, marginTop: 2, textAlign: 'center' }}>{subtitle}</Text> : null}
 
@@ -207,19 +207,7 @@ export function PicturePlayer({ source, pictures, story, title, subtitle, onFini
         <Text style={{ color: c.accent, fontFamily: F.bold, fontSize: 14, marginTop: 14, textAlign: 'center' }}>That was a sample. The full story comes with the book or the story PDF.</Text>
       ) : null}
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center', marginTop: 18, gap: 10 }}>
-        {lyrics?.length ? (
-          <Tap onPress={() => setWords((w) => !w)} label={words ? 'Show the picture' : 'Show the words'} style={{ flexDirection: 'row', alignItems: 'center', height: 40, paddingHorizontal: 16, borderRadius: R.pill, backgroundColor: words ? c.accentSoft : c.card, borderWidth: 1, borderColor: words ? c.accent : c.border }}>
-            <Ionicons name={words ? 'image-outline' : 'text'} size={16} color={words ? c.accent : c.dim} />
-            <Text style={{ color: words ? c.accent : c.dim, fontFamily: F.bold, fontSize: 14, marginLeft: 8 }}>{words ? 'Picture' : 'Words'}</Text>
-          </Tap>
-        ) : null}
         <SleepChip inline mins={sleep.mins} onPress={sleep.cycle} />
-        {listen.canChange && pictures.length ? (
-          <Tap onPress={listen.toggle} label={listen.on ? 'Show pictures' : 'Listen only'} style={{ flexDirection: 'row', alignItems: 'center', height: 40, paddingHorizontal: 16, borderRadius: R.pill, backgroundColor: listen.on ? c.accentSoft : c.card, borderWidth: 1, borderColor: listen.on ? c.accent : c.border }}>
-            <Ionicons name={listen.on ? 'image-outline' : 'ear-outline'} size={16} color={listen.on ? c.accent : c.dim} />
-            <Text style={{ color: listen.on ? c.accent : c.dim, fontFamily: F.bold, fontSize: 14, marginLeft: 8 }}>{listen.on ? 'Show pictures' : 'Listen only'}</Text>
-          </Tap>
-        ) : null}
         {source ? (
           <Tap onPress={() => setDark(true)} label="Lights out" style={{ flexDirection: 'row', alignItems: 'center', height: 40, paddingHorizontal: 16, borderRadius: R.pill, backgroundColor: c.card, borderWidth: 1, borderColor: c.border }}>
             <Ionicons name="moon-outline" size={16} color={c.dim} />

@@ -9,6 +9,6 @@ import { useLibrary } from './library';
 export function useListenMode() {
   const lib = useLibrary();
   const kid = useKidMode();
-  if (kid.enabled) return { on: kid.settings.listenOnly, canChange: false, toggle: () => {} };
-  return { on: lib.listenOnly, canChange: true, toggle: () => lib.setListenOnly(!lib.listenOnly) };
+  if (kid.enabled) return { on: kid.settings.listenOnly, canChange: false, toggle: () => {}, set: (_on: boolean) => {} };
+  return { on: lib.listenOnly, canChange: true, toggle: () => lib.setListenOnly(!lib.listenOnly), set: (on: boolean) => { if (on !== lib.listenOnly) lib.setListenOnly(on); } };
 }

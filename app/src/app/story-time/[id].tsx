@@ -1,7 +1,8 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import React, { useEffect, useRef, useState } from 'react';
-import { Pressable, ScrollView, Text, View } from 'react-native';
+import { Pressable, ScrollView, Text, useWindowDimensions, View } from 'react-native';
+import { LyricsSection } from '@/audio/Lyrics';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { PicturePlayer } from '@/audio/PicturePlayer';
 import { getBook, getStory, isPlayable, picturesFor, songsForStory } from '@/content/registry';
@@ -35,6 +36,8 @@ export default function StoryTime() {
   const song = story ? songsForStory(story).find((g) => isPlayable(g.release) && (g.audio || g.lyrics)) : undefined;
   const steps: Step[] = ['story', ...(song ? (['song'] as Step[]) : []), ...(kid.enabled ? [] : (['talk'] as Step[])), 'end'];
   const [step, setStep] = useState<Step>('story');
+  const [pos, setPos] = useState({ t: 0, d: 0 });
+  const { width } = useWindowDimensions();
   const [countdown, setCountdown] = useState<number | null>(null);
   const tick = useRef<ReturnType<typeof setInterval> | null>(null);
 
@@ -139,9 +142,10 @@ export default function StoryTime() {
               missingAudioNote="No recording yet: sing it together from the words."
               onStart={() => record({ itemId: song.id, kind: 'song', how: 'sang' })}
               onFinish={() => setCountdown(NEXT_IN)}
-              lyrics={song.lyrics}
+              onProgress={(t, d) => setPos({ t, d })}
             />
             <NextUp label={nextLabel} />
+            {song.lyrics?.length ? <LyricsSection lyrics={song.lyrics} width={Math.min(width, 640) - 40} current={pos.t} duration={pos.d} follow={!!song.audio && pos.d > 0} /> : null}
           </>
         ) : null}
 

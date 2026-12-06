@@ -1,5 +1,7 @@
+import { Ionicons } from '@expo/vector-icons';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { ScrollView, Text, View } from 'react-native';
+import { Pressable, ScrollView, Text, View } from 'react-native';
+import { useLibrary } from '@/state/library';
 import { F, R, useTheme } from '@/ui/theme';
 
 type Line = { kind: 'label' | 'line'; text: string; n: number };
@@ -68,6 +70,27 @@ export function LyricsView({ lyrics, width, height, current, duration, follow }:
           </Text>
         ))}
       </ScrollView>
+    </View>
+  );
+}
+
+/**
+ * "Show lyrics" button with the words underneath when open: the line being sung highlighted and
+ * followed. The open/closed choice is remembered.
+ */
+export function LyricsSection({ lyrics, width, current, duration, follow }: { lyrics: string[]; width: number; current: number; duration: number; follow: boolean }) {
+  const { c } = useTheme();
+  const lib = useLibrary();
+  const open = lib.showLyrics;
+  return (
+    <View style={{ marginTop: 16, alignSelf: 'stretch' }}>
+      <Pressable accessibilityRole="button" accessibilityState={{ expanded: open }} onPress={() => lib.setShowLyrics(!open)}
+        style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', height: 52, borderRadius: R.pill, borderWidth: 1, borderColor: open ? c.accent : c.border, backgroundColor: open ? c.accentSoft : c.card }}>
+        <Ionicons name="text" size={18} color={open ? c.accent : c.text} />
+        <Text style={{ color: open ? c.accent : c.text, fontFamily: F.heavy, fontSize: 16, marginLeft: 8 }}>{open ? 'Hide lyrics' : 'Show lyrics'}</Text>
+        <Ionicons name={open ? 'chevron-up' : 'chevron-down'} size={18} color={open ? c.accent : c.dim} style={{ marginLeft: 6 }} />
+      </Pressable>
+      {open ? <View style={{ marginTop: 12 }}><LyricsView lyrics={lyrics} width={width} height={380} current={current} duration={duration} follow={follow} /></View> : null}
     </View>
   );
 }

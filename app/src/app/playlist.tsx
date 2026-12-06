@@ -4,7 +4,8 @@ import { Stack } from 'expo-router';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { FlatList, ScrollView, Text, useWindowDimensions, View } from 'react-native';
 import { LightsOut } from '@/audio/LightsOut';
-import { LyricsView } from '@/audio/Lyrics';
+import { LyricsSection } from '@/audio/Lyrics';
+import { ViewSwitch } from '@/audio/ViewSwitch';
 import { PictureFrame } from '@/audio/PictureFrame';
 import { useListenMode } from '@/state/listenMode';
 import { configureAudio, fadeOutAndPause, Progress } from '@/audio/PicturePlayer';
@@ -53,7 +54,6 @@ export default function LongListen() {
   const [endsAt, setEndsAt] = useState<number | null>(null);
   const [done, setDone] = useState(false);
   const [dark, setDark] = useState(false);
-  const [words, setWords] = useState(true); // songs show their words, following along
   const listen = useListenMode();
   const wantPlay = useRef(false);
   const current = queue[Math.min(i, queue.length - 1)];
@@ -117,9 +117,12 @@ export default function LongListen() {
       </View>
       {current ? (
         <>
-          {words && current.kind === 'song' && current.lyrics?.length ? (
-            <LyricsView key={current.key} lyrics={current.lyrics} width={Math.min(width, 640) - 40} height={Math.round((Math.min(width, 640) - 40) * 0.8)} current={status.currentTime} duration={status.duration} follow={status.duration > 0} />
-          ) : <PictureFrame pictures={(() => { const st = getStory(current.storyId); const h = st && storyHeroImage(st); return h ? [h] : []; })()} index={0} width={Math.min(width, 640) - 40} story={getStory(current.storyId)} />}
+          <PictureFrame pictures={(() => { const st = getStory(current.storyId); const h = st && storyHeroImage(st); return h ? [h] : []; })()} index={0} width={Math.min(width, 640) - 40} story={getStory(current.storyId)} />
+          {listen.canChange ? (
+            <View style={{ marginTop: 14 }}>
+              <ViewSwitch hasWords={false} value={listen.on ? 'listen' : 'picture'} onChange={(v) => listen.set(v === 'listen')} />
+            </View>
+          ) : null}
           <Text style={{ color: c.dim, fontFamily: F.bold, fontSize: 13, marginTop: 14 }}>{current.kind === 'story' ? 'Story' : 'Song'} · {Math.min(i, queue.length - 1) + 1} of {queue.length}</Text>
           <Text style={{ color: c.text, fontFamily: F.black, fontSize: 24, marginTop: 2, textAlign: 'center' }}>{current.title}</Text>
           <Progress current={status.currentTime} duration={status.duration} onSeek={(s) => player.seekTo(s)} />
@@ -144,11 +147,14 @@ export default function LongListen() {
             ))}
           </ScrollView>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', rowGap: 8, marginTop: 10, marginBottom: 18 }}>
-            <Chip label={words ? 'Words: on' : 'Words'} icon="text" active={words} onPress={() => setWords(!words)} />
             <Chip label={loop ? 'Keep going: on' : 'Keep going: off'} icon="repeat" active={loop} onPress={() => setLoop(!loop)} />
-            {listen.canChange ? <Chip label={listen.on ? 'Listen only: on' : 'Listen only'} icon="ear-outline" active={listen.on} onPress={listen.toggle} /> : null}
             <Chip label="Lights out" icon="moon-outline" onPress={() => setDark(true)} />
           </View>
+          {current.kind === 'song' && current.lyrics?.length ? (
+            <View style={{ alignSelf: 'stretch', marginBottom: 18 }}>
+              <LyricsSection key={current.key} lyrics={current.lyrics} width={Math.min(width, 640) - 40} current={status.currentTime} duration={status.duration} follow={status.duration > 0} />
+            </View>
+          ) : null}
         </>
       ) : (
         <View style={{ padding: 24 }}><P dim>The recordings for this list are on their way.</P></View>

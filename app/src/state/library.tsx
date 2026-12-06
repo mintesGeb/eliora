@@ -6,7 +6,7 @@ import React, { createContext, useContext, useEffect, useRef, useState } from 'r
  * paused so it can pick up there next time. Nothing about the child is recorded.
  */
 type Position = { t: number; d: number; at: string };
-type Data = { favorites: string[]; positions: Record<string, Position>; listenOnly: boolean };
+type Data = { favorites: string[]; positions: Record<string, Position>; listenOnly: boolean; showLyrics: boolean };
 const KEY = 'eliora.library.v1';
 
 type Api = Data & {
@@ -18,6 +18,8 @@ type Api = Data & {
   clearPosition: (id: string) => void;
   /** Listen mode for parents (see useListenMode). */
   setListenOnly: (on: boolean) => void;
+  /** Song words open under the player (remembered). */
+  setShowLyrics: (on: boolean) => void;
 };
 
 const Ctx = createContext<Api | null>(null);
@@ -28,11 +30,11 @@ export const useLibrary = () => {
 };
 
 export function LibraryProvider({ children }: { children: React.ReactNode }) {
-  const [data, setData] = useState<Data>({ favorites: [], positions: {}, listenOnly: false });
+  const [data, setData] = useState<Data>({ favorites: [], positions: {}, listenOnly: false, showLyrics: false });
   const latest = useRef(data);
   latest.current = data;
   useEffect(() => {
-    AsyncStorage.getItem(KEY).then((v) => v && setData({ favorites: [], positions: {}, listenOnly: false, ...JSON.parse(v) })).catch(() => {});
+    AsyncStorage.getItem(KEY).then((v) => v && setData({ favorites: [], positions: {}, listenOnly: false, showLyrics: false, ...JSON.parse(v) })).catch(() => {});
   }, []);
   const write = (next: Data) => { setData(next); AsyncStorage.setItem(KEY, JSON.stringify(next)).catch(() => {}); };
 
@@ -52,6 +54,7 @@ export function LibraryProvider({ children }: { children: React.ReactNode }) {
       write({ ...cur, positions: { ...cur.positions, [id]: { t, d, at: new Date().toISOString() } } });
     },
     setListenOnly: (on) => write({ ...latest.current, listenOnly: on }),
+    setShowLyrics: (on) => write({ ...latest.current, showLyrics: on }),
     clearPosition: (id) => {
       const cur = latest.current;
       if (!cur.positions[id]) return;
