@@ -1875,6 +1875,196 @@
   "sha256": "421c5558bc53c42a95ad8b6d1b744a78baa8a3eaf98f1fd5788715b6366a1214"
  },
  {
+  "key": "covers/06-baby-moses.jpg",
+  "bytes": 241785,
+  "sha256": "9fa58c1d9cb529dcb9c8e2365dc042532cae7ceef82d3f43f34f3afa1e8627aa"
+ },
+ {
+  "key": "covers/07-jesus-calms-the-storm.jpg",
+  "bytes": 197092,
+  "sha256": "970af7a9a11de15a57f1d6a589569afa3ee4b745d136b5181fa35e87ad68195c"
+ },
+ {
+  "key": "covers/08-feeding-the-5000.jpg",
+  "bytes": 208745,
+  "sha256": "f36b951301a8a352a279f18d8ee0322997fc4f7cc87a0959752e649b36592e06"
+ },
+ {
+  "key": "covers/09-good-samaritan.jpg",
+  "bytes": 206577,
+  "sha256": "f54d25c585eec4f8efcfa0b00b8dd40f773df1f7fb760e77cd5e53f5d39f17cf"
+ },
+ {
+  "key": "covers/10-zacchaeus.jpg",
+  "bytes": 263296,
+  "sha256": "bd8bb5eb1fd3ae90010da6bab71a0f1a6b5761bfcaef0e1950d1641bef9c552e"
+ },
+ {
+  "key": "covers/11-joseph-and-his-coat.jpg",
+  "bytes": 292757,
+  "sha256": "d59b2dc259872b2afedbdd0f42dc45e323f0390f90b43dc0c19d947c694e58a5"
+ },
+ {
+  "key": "covers/12-ruth-and-naomi.jpg",
+  "bytes": 166727,
+  "sha256": "f96ab5d90e1e18a61b6551a6bec0f4cedef9c504fc140efdb1c7bc4b741db3b2"
+ },
+ {
+  "key": "covers/13-gideon.jpg",
+  "bytes": 223251,
+  "sha256": "f3cab24900770435fc57690ce7b51c93e46746c3c364e6aabf737a9a94331a29"
+ },
+ {
+  "key": "covers/14-elijah-and-the-ravens.jpg",
+  "bytes": 192954,
+  "sha256": "a41fd571eebd7cc1e5a088ce6b38f1872e692d583c2bd552369580512473acc0"
+ },
+ {
+  "key": "covers/15-queen-esther.jpg",
+  "bytes": 222215,
+  "sha256": "367351cff6ab731b272ea342ec05fd8c992dbe8fdf988a2c08ce2f63dcee590d"
+ },
+ {
+  "key": "covers/16-the-lost-sheep.jpg",
+  "bytes": 146344,
+  "sha256": "b521c0a0fc6bb26c2b96a21b0daaa1585830fbfb6d7ae678077c7ed961997d91"
+ },
+ {
+  "key": "covers/17-the-prodigal-son.jpg",
+  "bytes": 157677,
+  "sha256": "767ff7acd8883bd3c90f5580931f8dcc0765a32db3bb01e2043f1d2807da8fad"
+ },
+ {
+  "key": "covers/18-jesus-blesses-the-children.jpg",
+  "bytes": 218521,
+  "sha256": "6ee57b01735acbc44c850ca2ed846ad2962a3bcab97f75797a04a2feaee3c41a"
+ },
+ {
+  "key": "covers/19-pauls-shipwreck.jpg",
+  "bytes": 261870,
+  "sha256": "161fc272fe4341d64b7e1d4bba8e5667d0f0a09c65e4637a468d6e35fff43c31"
+ },
+ {
+  "key": "covers/20-blind-bartimaeus.jpg",
+  "bytes": 204663,
+  "sha256": "53e2cad2ba7a1abe4aa2f273fe2ff9ec1d81e01abe15836357eff6f367faed49"
+ },
+ {
+  "key": "covers/21-ten-thankful-friends.jpg",
+  "bytes": 220961,
+  "sha256": "c237402eda8ed1abb2cbd98d7a7710ef0b6e4b870f113e9b4a79808969ceb0b0"
+ },
+ {
+  "key": "covers/22-jesus-walks-on-water.jpg",
+  "bytes": 195240,
+  "sha256": "82caf657d3ee981e5ce71a5111bd9adb411ffc9666a8cc32ad71b59424b79dcd"
+ },
+ {
+  "key": "covers/23-birth-of-jesus.jpg",
+  "bytes": 237232,
+  "sha256": "c6ae6faac232edc4553a0cbd8016b46061b1479181f58315d547ff657a533468"
+ },
+ {
+  "key": "covers/24-miriams-thank-you-dance.jpg",
+  "bytes": 186526,
+  "sha256": "241d7403b12e70ab12661f0624e89ccc162161e06062562494872aa63df3a144"
+ },
+ {
+  "key": "covers/25-an-angel-visits-mary.jpg",
+  "bytes": 176300,
+  "sha256": "48c234926509ba9110ddbdd1bfd1768f79220a5390144c28d03613b8ba18ab3a"
+ },
+ {
+  "key": "covers/26-wise-men-follow-the-star.jpg",
+  "bytes": 224337,
+  "sha256": "805c15e714492611027a812c74326ef3b52ca60b6915dc9b7587bb854f9a5b5b"
+ },
+ {
+  "key": "covers/27-shepherds-and-angels.jpg",
+  "bytes": 219699,
+  "sha256": "6ba170fa9366cd0edf96608655607521e781b1111e151f8ad34f86564883c07c"
+ },
+ {
+  "key": "covers/28-joshua-and-jericho.jpg",
+  "bytes": 305523,
+  "sha256": "276d13e4824eb36a492bed7177966d0d62342a63e9e77dcc7f86458328944ae0"
+ },
+ {
+  "key": "covers/29-moses-and-the-burning-bush.jpg",
+  "bytes": 211957,
+  "sha256": "2b97218215d14b6c212ca5d46a6dd7c5a832d893e213db57d634b40bf43d790e"
+ },
+ {
+  "key": "covers/30-gods-best-gift.jpg",
+  "bytes": 194103,
+  "sha256": "d1d81c975d60dc0d1cd7b8b652223f8475bcf085295b3d56ee66436053716306"
+ },
+ {
+  "key": "covers/31-zechariah-elizabeth-and-john.jpg",
+  "bytes": 304815,
+  "sha256": "a83ba579a783362288dd559dfbb874c07d251e7089d16a9dcfe698e890583a5e"
+ },
+ {
+  "key": "covers/32-josephs-dream.jpg",
+  "bytes": 156061,
+  "sha256": "80f8f35bbb0fa61452a33a7d3a4f12fd24ddbcef544c3982adadc598f48b90be"
+ },
+ {
+  "key": "covers/33-palm-sunday.jpg",
+  "bytes": 322387,
+  "sha256": "ff93624e22f83cc821133dc80d7de7ac3883111a28fb3fb56edd21a2f20d8376"
+ },
+ {
+  "key": "covers/34-four-friends-and-the-roof.jpg",
+  "bytes": 217904,
+  "sha256": "527d334a7ec415c1c92b7208fb90ebb1572640c29d3e2512fffd7fddbfcfbd24"
+ },
+ {
+  "key": "covers/35-he-is-alive.jpg",
+  "bytes": 210992,
+  "sha256": "85d6c8ecd984884c84cc084cc10ae75242465250f29fffe51c6302d6a0b5da4d"
+ },
+ {
+  "key": "covers/36-jesus-calls-the-fishermen.jpg",
+  "bytes": 366652,
+  "sha256": "f6341081b3d22c9e904ef926598a9d9950362d20219a6ed9d48ca9bcbe1d466c"
+ },
+ {
+  "key": "covers/37-water-into-wine.jpg",
+  "bytes": 216176,
+  "sha256": "24f4eeb228faaf3b34dec2cb01a4ec04f6d8421feb0d7f40dec72bce11620230"
+ },
+ {
+  "key": "covers/43-wise-and-foolish-builders.jpg",
+  "bytes": 340348,
+  "sha256": "083a876044974068a323b9b53006166df4ac25e8746c6be7622feb064671f026"
+ },
+ {
+  "key": "covers/44-lost-coin.jpg",
+  "bytes": 178953,
+  "sha256": "7fc7423e5de8426d63f4e779f6fb260b43a6f3d9f7b2684604c6ff9a775deba7"
+ },
+ {
+  "key": "covers/45-woman-touched-cloak.jpg",
+  "bytes": 171466,
+  "sha256": "b81f61d429f6d504e9bb0ec3fef571a11381b7447aee7bacc57934ede53f469f"
+ },
+ {
+  "key": "covers/46-widows-two-coins.jpg",
+  "bytes": 192695,
+  "sha256": "455938637e88af67e250e1f0f5151c59677abca3186ddb1b7c7e90c84ff21e22"
+ },
+ {
+  "key": "covers/47-jesus-gives-his-life.jpg",
+  "bytes": 65878,
+  "sha256": "3e44304c432cdb6a8864679a8dd863d5b831c42e4f38be38df9094909fdf1e2c"
+ },
+ {
+  "key": "covers/48-the-mustard-seed.jpg",
+  "bytes": 201446,
+  "sha256": "312f609c176816dba05114fa0dd95a5fc505c57fe67236fd2da2240181ef5b51"
+ },
+ {
   "key": "pictures/01-david-and-goliath/00.jpg",
   "bytes": 126164,
   "sha256": "b6836d893b5db2d3769188edde01eaa0d2e329fc212e8f7ee457982bc990b521"

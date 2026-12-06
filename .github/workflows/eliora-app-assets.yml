@@ -11,7 +11,7 @@ name: Eliora app assets → R2
 on:
   push:
     branches: [eliora-storybook-app]
-    paths: ['app/assets/audio/**', 'app/assets/pictures/**', 'app/assets/books/**', '.github/workflows/eliora-app-assets.yml']
+    paths: ['app/assets/audio/**', 'app/assets/pictures/**', 'app/assets/books/**', 'app/assets/covers/**', '.github/workflows/eliora-app-assets.yml']
   workflow_dispatch:
 
 jobs:

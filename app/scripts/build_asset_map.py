@@ -12,7 +12,7 @@ from pathlib import Path
 
 APP = Path(__file__).resolve().parent.parent
 ROOT = APP / "assets"
-FOLDERS = ["audio", "pictures", "books"]
+FOLDERS = ["audio", "pictures", "books", "covers"]
 remote = "--remote" in sys.argv
 
 files = sorted(p for f in FOLDERS if (ROOT / f).exists() for p in (ROOT / f).rglob("*") if p.is_file() and not p.name.startswith("."))
