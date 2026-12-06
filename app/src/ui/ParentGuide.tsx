@@ -1,6 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
-import { Text, View } from 'react-native';
+import { router } from 'expo-router';
+import { Pressable, Text, View } from 'react-native';
 import type { Story } from '@/content/types';
 import { F, Heading, R, Small, useTheme, type IconName } from './theme';
 
@@ -40,6 +41,11 @@ export function ParentGuide({ story }: { story: Story }) {
       {memory ? (
         <Step icon="sparkles" title="Say it together">
           <Text style={{ color: c.text, fontFamily: F.black, fontSize: 20, lineHeight: 27 }}>“{memory}”</Text>
+          <Pressable accessibilityRole="button" accessibilityLabel="Play the memory game" onPress={() => router.push(`/say/${story.id}`)}
+            style={{ flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-start', marginTop: 10, paddingVertical: 8, paddingHorizontal: 14, borderRadius: R.pill, backgroundColor: c.accentSoft }}>
+            <Ionicons name="game-controller-outline" size={16} color={c.accent} />
+            <Text style={{ color: c.accent, fontFamily: F.heavy, fontSize: 14, marginLeft: 6 }}>Learn it by heart</Text>
+          </Pressable>
         </Step>
       ) : null}
       {g?.questionsYoung || g?.questionsOlder ? (

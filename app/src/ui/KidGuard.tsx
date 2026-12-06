@@ -8,7 +8,7 @@ import { F } from './theme';
 
 /** Screens a child may be on in Kid mode. Everything else sends them back to the kid home. */
 export const kidAllowed = (p: string) =>
-  p === '/kid' || p.startsWith('/kid/') || p.startsWith('/listen/') || p.startsWith('/song/') || p.startsWith('/reader/') || p.startsWith('/tv/') || p.startsWith('/bedtime/') || p === '/playlist';
+  p === '/kid' || p.startsWith('/kid/') || p.startsWith('/listen/') || p.startsWith('/song/') || p.startsWith('/reader/') || p.startsWith('/tv/') || p.startsWith('/bedtime/') || p.startsWith('/say/') || p === '/playlist';
 
 /**
  * Keeps a child inside Kid mode (any other screen bounces back to the kid home) and shows the
