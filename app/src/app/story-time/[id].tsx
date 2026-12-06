@@ -11,6 +11,7 @@ import { useSharedRecord } from '@/state/sharedRecord';
 import { ParentGuide } from '@/ui/ParentGuide';
 import { Body, Button, F, P, R, Screen, Small, useTheme } from '@/ui/theme';
 import { isEvening } from '@/ui/time';
+import { useReleases } from '@/state/admin';
 
 type Step = 'story' | 'song' | 'talk' | 'end';
 const evening = isEvening();
@@ -24,6 +25,7 @@ const NEXT_IN = 8; // seconds before the routine moves on by itself after a reco
  * /story-time/<storyId>
  */
 export default function StoryTime() {
+  useReleases();
   const { id } = useLocalSearchParams<{ id: string }>();
   const story = getStory(id);
   const { c } = useTheme();

@@ -39,6 +39,12 @@ const CACHE = 'eliora.content-status.v1';
 const SEE_ALL = 'eliora.admin.see-all.v1';
 const REFRESH_MS = 3 * 60 * 1000;
 
+/**
+ * Redraw this screen whenever release settings change (an admin made a story or song available or
+ * coming soon), so lists like Keep listening and Favorites never show something that won't open.
+ */
+export const useReleases = () => useAdmin().status;
+
 export function AdminProvider({ children }: { children: React.ReactNode }) {
   const auth = useAuth();
   const [ready, setReady] = useState(!SIGN_IN_REQUIRED);

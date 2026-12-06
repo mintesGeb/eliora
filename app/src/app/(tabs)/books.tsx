@@ -5,9 +5,11 @@ import { getBook, packs } from '@/content/registry';
 import { useParentCheck } from '@/ui/ParentCheck';
 import { BookCover } from '@/ui/cards';
 import { F, Screen, ScreenTitle, SectionHeader, useTheme } from '@/ui/theme';
+import { useReleases } from '@/state/admin';
 
 /** Twelve picture books in four packs, as a shelf of covers per pack. */
 export default function Books() {
+  useReleases();
   const { c } = useTheme();
   const { openOutside } = useParentCheck();
   return (

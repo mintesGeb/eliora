@@ -8,9 +8,11 @@ import { useKidMode } from '@/state/kidMode';
 import { useSharedRecord } from '@/state/sharedRecord';
 import { useParentCheck } from '@/ui/ParentCheck';
 import { Button, F, Heading, P, Panel, Screen, useTheme } from '@/ui/theme';
+import { useReleases } from '@/state/admin';
 
 /** A story's song, audio only, with the same still pictures. Lyrics below for singing along. */
 export default function SongScreen() {
+  useReleases();
   const { id } = useLocalSearchParams<{ id: string }>();
   const song = getSong(id);
   const { record } = useSharedRecord();

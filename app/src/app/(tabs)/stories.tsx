@@ -4,6 +4,7 @@ import { ScrollView, TextInput, useWindowDimensions, View } from 'react-native';
 import { getBook, isPlayable, packs, stories } from '@/content/registry';
 import { Grid, StoryCard } from '@/ui/cards';
 import { Chip, F, R, Screen, ScreenTitle, Small, useTheme } from '@/ui/theme';
+import { useReleases } from '@/state/admin';
 
 const SHORT: Record<string, string> = {
   'gods-people': 'Old Testament',
@@ -14,6 +15,7 @@ const SHORT: Record<string, string> = {
 
 /** All stories: search, filter chips (ready / with audio / by pack), and a grid of covers. */
 export default function Stories() {
+  useReleases();
   const { c } = useTheme();
   const { width } = useWindowDimensions();
   const [q, setQ] = useState('');

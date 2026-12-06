@@ -6,9 +6,11 @@ import { ScrollView, Text, useWindowDimensions, View } from 'react-native';
 import { isPlayable, songs } from '@/content/registry';
 import { Grid, SongTile } from '@/ui/cards';
 import { Chip, F, R, Screen, ScreenTitle, Tap } from '@/ui/theme';
+import { useReleases } from '@/state/admin';
 
 /** Songs are first-class: a speaker-playlist hero, then every story's song as a tile. */
 export default function Songs() {
+  useReleases();
   const { width } = useWindowDimensions();
   const [filter, setFilter] = useState<'ready' | 'all'>('ready');
   const cols = width > 700 ? 4 : width > 500 ? 3 : 2;

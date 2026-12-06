@@ -11,6 +11,7 @@ import { Cover } from '@/ui/cards';
 import { SaveOffline } from '@/ui/SaveOffline';
 import { useLibrary } from '@/state/library';
 import { ActionCircle, Badge, Body, Button, Display, F, P, Panel, R, Screen, Small, Tap, useTheme } from '@/ui/theme';
+import { useReleases } from '@/state/admin';
 
 /**
  * Story page: big cover, then one row of ways to share it tonight (Listen leads when there's
@@ -18,6 +19,7 @@ import { ActionCircle, Badge, Body, Button, Display, F, P, Panel, R, Screen, Sma
  * Unreleased stories stay fully locked (MG, 2026-12-05).
  */
 export default function StoryPage() {
+  useReleases();
   const { id } = useLocalSearchParams<{ id: string }>();
   const story = getStory(id);
   const { openOutside } = useParentCheck();

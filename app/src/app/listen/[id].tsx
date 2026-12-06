@@ -7,9 +7,11 @@ import { sampleLimit } from '@/content/types';
 import { useSharedRecord } from '@/state/sharedRecord';
 import { ParentGuide } from '@/ui/ParentGuide';
 import { Button, P, Screen } from '@/ui/theme';
+import { useReleases } from '@/state/admin';
 
 /** Listen: narration with still pictures. When it ends: the song, then the family's talk-and-pray time. */
 export default function Listen() {
+  useReleases();
   const { id } = useLocalSearchParams<{ id: string }>();
   const story = getStory(id);
   const { record } = useSharedRecord();

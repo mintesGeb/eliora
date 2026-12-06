@@ -10,6 +10,7 @@ import { Cover } from '@/ui/cards';
 import { KidExit } from '@/ui/KidExit';
 import { F, R, Screen, Tap, useTheme } from '@/ui/theme';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useReleases } from '@/state/admin';
 
 /** What a story tile opens in Kid mode: the narration if there is one, else the book pages. */
 function kidTarget(s: Story, bookPages: boolean): string | null {
@@ -26,6 +27,7 @@ function kidTarget(s: Story, bookPages: boolean): string | null {
  * reading. No shop, prices, outside links, search or settings. Leaving needs the parent passcode.
  */
 export default function KidHome() {
+  useReleases();
   const { c } = useTheme();
   const insets = useSafeAreaInsets();
   const { settings } = useKidMode();

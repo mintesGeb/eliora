@@ -12,6 +12,7 @@ import { sampleLimit, type AudioRef } from '@/content/types';
 import { Cover } from '@/ui/cards';
 import { isEvening } from '@/ui/time';
 import { Chip, F, P, R, Screen, Tap, useTheme } from '@/ui/theme';
+import { useReleases } from '@/state/admin';
 
 type Item = { key: string; kind: 'story' | 'song'; title: string; storyId: string; audio: AudioRef; sample: number | null };
 type Mode = 'songs' | 'stories';
@@ -40,6 +41,7 @@ function buildQueue(mode: Mode): Item[] {
  * (it fades out gently). Lights out turns the screen almost black. Background + lock-screen playback.
  */
 export default function LongListen() {
+  useReleases();
   const { c } = useTheme();
   const { width } = useWindowDimensions();
   const [mode, setMode] = useState<Mode>('songs');

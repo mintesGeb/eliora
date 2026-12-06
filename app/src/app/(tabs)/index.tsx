@@ -9,6 +9,7 @@ import { isEvening } from '@/ui/time';
 import { useSharedRecord } from '@/state/sharedRecord';
 import { HeroCard, HeroPill, Shelf } from '@/ui/cards';
 import { Body, F, Icon, Panel, R, Screen, ScreenTitle, SectionHeader, Small, Tap, useTheme } from '@/ui/theme';
+import { useReleases } from '@/state/admin';
 
 const greeting = () => {
   const h = new Date().getHours();
@@ -20,6 +21,7 @@ const greeting = () => {
  * Locked stories appear as one quiet note, never as price tags.
  */
 export default function Home() {
+  useReleases();
   const { c, isNight, toggle } = useTheme();
   const { entries } = useSharedRecord();
   const lib = useLibrary();
@@ -34,7 +36,7 @@ export default function Home() {
     const withAudio = fresh.filter((s) => s.narration);
     const pool = withAudio.length ? withAudio : fresh.length ? fresh : available;
     return pool[new Date().getDate() % Math.max(pool.length, 1)];
-  }, [available.length, entries.length]);
+  }, [available.map((s) => s.id).join(), entries.length]);
 
   const listen = available.filter((s) => s.narration && s.id !== pick?.id);
   const readAloud = available.filter((s) => !s.narration && s.id !== pick?.id);
