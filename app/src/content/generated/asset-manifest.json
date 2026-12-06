@@ -1,5 +1,105 @@
 [
  {
+  "key": "audio/02-noahs-ark/song.m4a",
+  "bytes": 1346477,
+  "sha256": "f34544986baf09e90161f05e4aefc0f33272f62f94356d7f0ec1a3d7bd918c02"
+ },
+ {
+  "key": "audio/03-daniel/song.m4a",
+  "bytes": 2463015,
+  "sha256": "3441dc0e1f5948d6b61a5ac256268f89dbc6ce7d1d9c1724a6aab17b046ce288"
+ },
+ {
+  "key": "audio/04-jonah/song.m4a",
+  "bytes": 1628352,
+  "sha256": "0b25034ec028bb84a2a4c450b587fcc84a3c16698c335dc6565cb727f83c86ed"
+ },
+ {
+  "key": "audio/05-creation/song.m4a",
+  "bytes": 1649268,
+  "sha256": "5cfa1d6ee7035efb80ce5c374171b560e349f66a8ebb581418c79396d200410a"
+ },
+ {
+  "key": "audio/06-baby-moses/song.m4a",
+  "bytes": 1638830,
+  "sha256": "e2ee0c7841f03797c95177b7483968886dbc79b5346ad1f4718af367631662db"
+ },
+ {
+  "key": "audio/07-jesus-calms-the-storm/song.m4a",
+  "bytes": 1681367,
+  "sha256": "7bd791f151a1b226f3d87e047d7143f9da80190e03fbd863e58c02f3129a9564"
+ },
+ {
+  "key": "audio/08-feeding-the-5000/song.m4a",
+  "bytes": 1602341,
+  "sha256": "0a49d56917fd0dce2d7923c38211af6b0d5c307c5ca064210f553a04bac380cf"
+ },
+ {
+  "key": "audio/09-good-samaritan/song.m4a",
+  "bytes": 1652659,
+  "sha256": "41f333670f2ff428d7e4337770f7c780dee91bd78eb4dbe815fc59083264b5cf"
+ },
+ {
+  "key": "audio/10-zacchaeus/song.m4a",
+  "bytes": 1818239,
+  "sha256": "e7314b2671a69287a284eaa9447fad4d4e9d99f018209a0ad85eebb2ea43adac"
+ },
+ {
+  "key": "audio/11-joseph-and-his-coat/song.m4a",
+  "bytes": 1504121,
+  "sha256": "af70a18d4e10b79413ea6cf118080cfad330a171df2087d443d642f1d56b68ba"
+ },
+ {
+  "key": "audio/12-ruth-and-naomi/song.m4a",
+  "bytes": 1985047,
+  "sha256": "ed619df0a2cc11ec630b97d6f2a55babbbff9d6148aa949439bf9eedb92ae679"
+ },
+ {
+  "key": "audio/13-gideon/song.m4a",
+  "bytes": 1568585,
+  "sha256": "30d4074b186adc478c4bb3ff6a3f18984541c9092036adb615a6a3dac449741a"
+ },
+ {
+  "key": "audio/14-elijah-and-the-ravens/song.m4a",
+  "bytes": 1184442,
+  "sha256": "5d851ee3625145c11f79106953d66938a4b5a52216a829b7adc71fda32d30c6b"
+ },
+ {
+  "key": "audio/15-queen-esther/song.m4a",
+  "bytes": 1503123,
+  "sha256": "832d759a6a47b4add46dfcd916ba1c63683b1109161acf26b3ab4366baaaf4e9"
+ },
+ {
+  "key": "audio/16-the-lost-sheep/song.m4a",
+  "bytes": 1695178,
+  "sha256": "cd0f22881662be849360de210746f97d1dc7b187f53b51e166177e9c9aec4125"
+ },
+ {
+  "key": "audio/17-the-prodigal-son/song.m4a",
+  "bytes": 1365570,
+  "sha256": "cf99b29b6a36173301e0d72a35b2bf9abd04cabce46df0e4fd8aff1886f8ab21"
+ },
+ {
+  "key": "audio/18-jesus-blesses-the-children/song.m4a",
+  "bytes": 1313997,
+  "sha256": "cc5a51ec7284971a876fef984fe54fe6088ef175803a03087ba8851f47abb2db"
+ },
+ {
+  "key": "audio/19-pauls-shipwreck/song.m4a",
+  "bytes": 1975234,
+  "sha256": "186916175158a30e348a346e4b38a85a7479a15ce29e07cf15e3b6dc36fbe79c"
+ },
+ {
+  "key": "audio/20-blind-bartimaeus/song.m4a",
+  "bytes": 2126808,
+  "sha256": "168949b03eaafb1ae96c4b741647034ef4b926a0d319cb7596e7044c1753f05f"
+ },
+ {
+  "key": "audio/21-ten-thankful-friends/song.m4a",
+  "bytes": 2175013,
+  "sha256": "fa57f5ba94bc989347a0286e92ef2b5ea2e821ebc0c18391bc3a33365192bae5"
+ },
+ {
   "key": "audio/23-birth-of-jesus/song.m4a",
   "bytes": 2020271,
   "sha256": "844f54515121da12caa47c2fb5938b1e9f335c8d795d67fdaa56ca897a07173e"

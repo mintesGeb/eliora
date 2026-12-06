@@ -22,15 +22,30 @@ export type StoryOverride = {
 };
 
 export const overrides: Record<string, StoryOverride> = {
+  // Songs 2-14: Suno takes used in the videos (uploaded to incoming/songs, 2026-12-06).
+  '02-noahs-ark': { song: 'audio/02-noahs-ark/song.m4a' },
+  '03-daniel': { song: 'audio/03-daniel/song.m4a' },
+  '04-jonah': { song: 'audio/04-jonah/song.m4a' },
+  '05-creation': { song: 'audio/05-creation/song.m4a' },
+  '06-baby-moses': { song: 'audio/06-baby-moses/song.m4a' },
+  '07-jesus-calms-the-storm': { song: 'audio/07-jesus-calms-the-storm/song.m4a' },
+  '08-feeding-the-5000': { song: 'audio/08-feeding-the-5000/song.m4a' },
+  '09-good-samaritan': { song: 'audio/09-good-samaritan/song.m4a' },
+  '10-zacchaeus': { song: 'audio/10-zacchaeus/song.m4a' },
+  '11-joseph-and-his-coat': { song: 'audio/11-joseph-and-his-coat/song.m4a' },
+  '12-ruth-and-naomi': { song: 'audio/12-ruth-and-naomi/song.m4a' },
+  '13-gideon': { song: 'audio/13-gideon/song.m4a' },
+  '14-elijah-and-the-ravens': { song: 'audio/14-elijah-and-the-ravens/song.m4a' },
+
   // Song titles missing from episodes.json: the titles printed in the picture books (MG, 2026-12-05).
   // 18: the YouTube chat guessed 'Jesus Has a Lap for You' (unconfirmed); keep the book title.
-  '15-queen-esther': { songTitle: 'Brave Queen Esther' },
-  '16-the-lost-sheep': { songTitle: 'One Little Lamb' },
-  '17-the-prodigal-son': { songTitle: 'Welcome Home' },
-  '18-jesus-blesses-the-children': { songTitle: 'Let the Children Come' },
-  '19-pauls-shipwreck': { songTitle: 'Safe in the Storm' },
-  '20-blind-bartimaeus': { songTitle: 'Jesus Hears Me' },
-  '21-ten-thankful-friends': { songTitle: 'Thank You, Jesus' },
+  '15-queen-esther': { songTitle: 'Brave Queen Esther', song: 'audio/15-queen-esther/song.m4a' },
+  '16-the-lost-sheep': { songTitle: 'One Little Lamb', song: 'audio/16-the-lost-sheep/song.m4a' },
+  '17-the-prodigal-son': { songTitle: 'Welcome Home', song: 'audio/17-the-prodigal-son/song.m4a' },
+  '18-jesus-blesses-the-children': { songTitle: 'Let the Children Come', song: 'audio/18-jesus-blesses-the-children/song.m4a' },
+  '19-pauls-shipwreck': { songTitle: 'Safe in the Storm', song: 'audio/19-pauls-shipwreck/song.m4a' },
+  '20-blind-bartimaeus': { songTitle: 'Jesus Hears Me', song: 'audio/20-blind-bartimaeus/song.m4a' },
+  '21-ten-thankful-friends': { songTitle: 'Thank You, Jesus', song: 'audio/21-ten-thankful-friends/song.m4a' },
 
   // Songs 23-37: audio taken from the song videos on the media branch (vids/epNN_song.mp4).
   '23-birth-of-jesus': { song: 'audio/23-birth-of-jesus/song.m4a' },
