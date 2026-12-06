@@ -1,4 +1,4 @@
-# Uploads the Storybook app's pictures, audio and book pages to Cloudflare R2.
+# Uploads the Storybook app's pictures, audio and book pages to Cloudflare R2 (bucket: eliora-media).
 # Each file's path under app/assets/ is its key in the bucket (see app/src/content/assets.ts).
 #
 # Does nothing until these repository secrets exist (Settings → Secrets and variables → Actions):
