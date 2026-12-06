@@ -35,7 +35,6 @@ export default function Tonight() {
 
   const listen = available.filter((s) => s.narration && s.id !== pick?.id);
   const readAloud = available.filter((s) => !s.narration && s.id !== pick?.id);
-  const song = pick ? songsForStory(pick)[0] : undefined;
   const sharedStories = new Set(entries.filter((e) => e.kind === 'story').map((e) => e.itemId)).size;
   const sharedSongs = new Set(entries.filter((e) => e.kind === 'song').map((e) => e.itemId)).size;
 
@@ -64,12 +63,12 @@ export default function Tonight() {
         {pick ? (
           <View style={{ paddingHorizontal: 20, marginTop: 16 }}>
             <HeroCard story={pick} label="Tonight's story" width={W - 40}>
+              <HeroPill primary icon="moon" label="Start bedtime" onPress={() => router.push(`/bedtime/${pick.id}`)} />
               {pick.narration ? (
-                <HeroPill primary icon="play" label="Listen" onPress={() => router.push(`/listen/${pick.id}`)} />
+                <HeroPill icon="play" label="Listen" onPress={() => router.push(`/listen/${pick.id}`)} />
               ) : (
-                <HeroPill primary icon="book" label="Read aloud" onPress={() => router.push(`/read/${pick.id}`)} />
+                <HeroPill icon="book" label="Read" onPress={() => router.push(`/read/${pick.id}`)} />
               )}
-              {song && isPlayable(song.release) ? <HeroPill icon="musical-notes" label="Song" onPress={() => router.push(`/song/${song.id}`)} /> : null}
             </HeroCard>
           </View>
         ) : null}

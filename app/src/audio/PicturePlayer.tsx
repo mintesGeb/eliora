@@ -87,7 +87,7 @@ export function SleepChip({ mins, onPress, inline }: { mins: number; onPress: ()
  * Audio + still pictures. Pictures change like turning pages, spread evenly across
  * the audio. Never video, never animation (design principle 0b).
  */
-export function PicturePlayer({ source, pictures, story, title, subtitle, onFinish, onStart, missingAudioNote, sampleSeconds }: {
+export function PicturePlayer({ source, pictures, story, title, subtitle, onFinish, onStart, missingAudioNote, sampleSeconds, autoPlay }: {
   source: AudioRef;
   pictures: Img[];
   story?: Story;
@@ -98,6 +98,8 @@ export function PicturePlayer({ source, pictures, story, title, subtitle, onFini
   missingAudioNote?: string;
   /** Sample switch: stop after this many seconds (null = play it all). */
   sampleSeconds?: number | null;
+  /** Start playing as soon as the audio is ready (used by the bedtime routine between steps). */
+  autoPlay?: boolean;
 }) {
   const { c } = useTheme();
   const player = useAudioPlayer((source ?? null) as AudioSource);
@@ -112,6 +114,13 @@ export function PicturePlayer({ source, pictures, story, title, subtitle, onFini
     try { player.setActiveForLockScreen(true, { title, artist: 'Eliora', albumTitle: subtitle }); } catch {}
   }, [player, source, title]);
   useEffect(() => { if (status.didJustFinish) onFinish?.(); }, [status.didJustFinish]);
+  const autoStarted = useRef(false);
+  useEffect(() => {
+    if (!autoPlay || !source || autoStarted.current || !status.isLoaded) return;
+    autoStarted.current = true;
+    onStart?.();
+    player.play();
+  }, [autoPlay, source, status.isLoaded]);
   const [sampled, setSampled] = useState(false);
   const [dark, setDark] = useState(false);
   useEffect(() => {

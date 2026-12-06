@@ -58,6 +58,9 @@ export default function StoryPage() {
                 <ActionCircle icon="tv-outline" label="Big screen" onPress={() => router.push(`/tv/${story.id}`)} />
               </View>
               {!hasAudio ? <Small style={{ marginTop: 12 }}>Narration audio is coming soon. Tonight, you can read it aloud and let them imagine it.</Small> : null}
+              <View style={{ marginTop: 20 }}>
+                <Button kind="primary" icon="moon" label="Start bedtime" sub={song ? 'Story, song, talk and pray, goodnight' : 'Story, talk and pray, goodnight'} onPress={() => router.push(`/bedtime/${story.id}`)} />
+              </View>
 
               {song ? (
                 <Tap onPress={() => router.push(`/song/${song.id}`)} label={song.title} style={{ marginTop: 22 }}>
