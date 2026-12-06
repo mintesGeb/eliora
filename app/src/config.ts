@@ -14,3 +14,17 @@
 const R2_PUBLIC_URL = 'https://pub-25956b5ff30d469bbd56004d9f7139a3.r2.dev';
 
 export const ASSET_BASE_URL: string | null = process.env.EXPO_PUBLIC_ASSET_MODE === 'bundled' ? null : R2_PUBLIC_URL;
+
+/**
+ * Parent accounts (Supabase project "eliora"). The publishable key is meant to ship inside the
+ * app; what each signed-in parent may read or write is enforced by row-level security in the
+ * database (see supabase/migrations). Never put a secret or service_role key in the app.
+ */
+export const SUPABASE_URL = process.env.EXPO_PUBLIC_SUPABASE_URL ?? 'https://wftodcpjbrcrnxntvfug.supabase.co';
+export const SUPABASE_KEY = process.env.EXPO_PUBLIC_SUPABASE_KEY ?? 'sb_publishable_lenK1wy9qw8ZPLnC-zx0Uw_zo0FGaQu';
+
+/**
+ * Parents sign in before using the app. The claude.ai preview can't reach Supabase (its pages
+ * can't contact other sites), so the preview build (bundled assets) runs with sign-in off.
+ */
+export const SIGN_IN_REQUIRED = process.env.EXPO_PUBLIC_ASSET_MODE !== 'bundled';

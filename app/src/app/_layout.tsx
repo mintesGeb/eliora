@@ -6,21 +6,39 @@ import {
   Nunito_900Black,
   useFonts,
 } from '@expo-google-fonts/nunito';
-import { Stack } from 'expo-router';
+import { router, Stack, usePathname } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import React from 'react';
+import React, { useEffect } from 'react';
 import { View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { AuthProvider, useAuth } from '@/state/auth';
 import { KidModeProvider, useKidMode } from '@/state/kidMode';
 import { SharedRecordProvider } from '@/state/sharedRecord';
 import { KidGuard } from '@/ui/KidGuard';
 import { ParentCheckProvider } from '@/ui/ParentCheck';
 import { F, ThemeProvider, useTheme } from '@/ui/theme';
 
+/**
+ * Parents sign in before using the app. A child in Kid mode is never sent to sign-in, even if
+ * the parent's session lapses; Kid mode keeps working on the device.
+ */
+function AuthGuard() {
+  const auth = useAuth();
+  const kid = useKidMode();
+  const path = usePathname();
+  useEffect(() => {
+    if (!auth.enabled || !auth.ready || kid.enabled) return;
+    if (!auth.session && path !== '/sign-in') router.replace('/sign-in');
+    if (auth.session && path === '/sign-in') router.replace('/');
+  }, [auth.enabled, auth.ready, auth.session, kid.enabled, path]);
+  return null;
+}
+
 function Inner() {
   const { c, isNight } = useTheme();
   const kid = useKidMode();
-  if (!kid.ready) return <View style={{ flex: 1, backgroundColor: c.bg }} />;
+  const auth = useAuth();
+  if (!kid.ready || !auth.ready) return <View style={{ flex: 1, backgroundColor: c.bg }} />;
   return (
     <>
       <StatusBar style={isNight ? 'light' : 'dark'} />
@@ -38,6 +56,7 @@ function Inner() {
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
       </Stack>
       <KidGuard />
+      <AuthGuard />
     </>
   );
 }
@@ -48,13 +67,15 @@ export default function RootLayout() {
   return (
     <SafeAreaProvider>
       <ThemeProvider>
-        <KidModeProvider>
-          <SharedRecordProvider>
-            <ParentCheckProvider>
-              <Inner />
-            </ParentCheckProvider>
-          </SharedRecordProvider>
-        </KidModeProvider>
+        <AuthProvider>
+          <KidModeProvider>
+            <SharedRecordProvider>
+              <ParentCheckProvider>
+                <Inner />
+              </ParentCheckProvider>
+            </SharedRecordProvider>
+          </KidModeProvider>
+        </AuthProvider>
       </ThemeProvider>
     </SafeAreaProvider>
   );

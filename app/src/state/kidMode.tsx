@@ -1,12 +1,14 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import React, { createContext, useContext, useEffect, useRef, useState } from 'react';
+import { supabase, useAuth } from './auth';
 
 /**
  * Kid mode: the parent turns it on from their side of the app; the app becomes a safe space
  * for the child, and only the parent's passcode turns it off again.
  *
- * Everything here stays on this device. Nothing about the child is collected or sent anywhere.
- * When parent accounts arrive, these settings can sync with the parent's account.
+ * Nothing about the child is collected. The parent's choices (which stories, book pages, bedtime
+ * stop) and the hashed passcode are saved with the parent's account, so they follow the parent to
+ * a new phone; whether Kid mode is on right now stays on this device.
  */
 export type KidSettings = {
   /** 'all' = every released story and song; 'picked' = only the parent's hand-picked stories. */
@@ -77,6 +79,32 @@ export function KidModeProvider({ children }: { children: React.ReactNode }) {
       .finally(() => setReady(true));
   }, []);
 
+  // Parent account sync: on sign-in, the account's saved choices win; a new account takes this
+  // device's choices. Each change is saved back. Failures are ignored (the device copy still works).
+  const auth = useAuth();
+  const userId = auth.session?.user.id ?? null;
+  const synced = useRef<string | null>(null);
+  useEffect(() => {
+    if (!ready || !userId || synced.current === userId) return;
+    synced.current = userId;
+    supabase().from('parent_settings').select('kid_settings, passcode_hash').eq('user_id', userId).maybeSingle()
+      .then(({ data, error }) => {
+        if (error) return;
+        if (data) {
+          const nextSettings = { ...DEFAULTS, ...(data.kid_settings ?? {}) };
+          const nextPin = data.passcode_hash ?? pinHash;
+          setSettings(nextSettings); setPinHash(nextPin);
+          save({ settings: nextSettings, pinHash: nextPin });
+        } else push(settings, pinHash);
+      });
+  }, [ready, userId]);
+  const push = (s: KidSettings, pin: string | null) => {
+    if (!userId) return;
+    supabase().from('parent_settings')
+      .upsert({ user_id: userId, kid_settings: s, passcode_hash: pin, updated_at: new Date().toISOString() })
+      .then(() => {});
+  };
+
   const save = (next: { enabled?: boolean; pinHash?: string | null; settings?: KidSettings }) => {
     const data = { enabled: next.enabled ?? enabled, pinHash: next.pinHash !== undefined ? next.pinHash : pinHash, settings: next.settings ?? settings };
     AsyncStorage.setItem(KEY, JSON.stringify(data)).catch(() => {});
@@ -97,11 +125,11 @@ export function KidModeProvider({ children }: { children: React.ReactNode }) {
     settings,
     timeUp,
     ready,
-    setPasscode: (pin) => { const h = hash(pin); setPinHash(h); save({ pinHash: h }); },
+    setPasscode: (pin) => { const h = hash(pin); setPinHash(h); save({ pinHash: h }); push(settings, h); },
     checkPasscode: (pin) => !!pinHash && hash(pin) === pinHash,
     turnOn: () => { setEnabled(true); setTimeUp(false); setStartedAt(Date.now()); save({ enabled: true }); },
     turnOff: () => { setEnabled(false); setTimeUp(false); setStartedAt(null); save({ enabled: false }); },
-    update: (s) => { const next = { ...settings, ...s }; setSettings(next); save({ settings: next }); },
+    update: (s) => { const next = { ...settings, ...s }; setSettings(next); save({ settings: next }); push(next, pinHash); },
     continueStoryTime: () => { setTimeUp(false); setStartedAt(Date.now()); },
   };
   return <Ctx.Provider value={api}>{children}</Ctx.Provider>;

@@ -46,10 +46,13 @@ export default function Tonight() {
           title={greeting()}
           sub="What story will you share tonight?"
           right={
-            <View style={{ flexDirection: 'row', gap: 10 }}>
-              <Tap onPress={() => router.push('/kid-settings')} label="Kid mode" style={{ height: 46, paddingHorizontal: 14, borderRadius: 23, backgroundColor: c.card, flexDirection: 'row', alignItems: 'center', borderWidth: 1, borderColor: c.border }}>
-                <Icon name="happy-outline" size={20} />
-                <Text style={{ color: c.text, fontFamily: F.bold, fontSize: 14, marginLeft: 6 }}>Kid mode</Text>
+            <View style={{ flexDirection: 'row', gap: 8 }}>
+              <Tap onPress={() => router.push('/kid-settings')} label="Kid mode" style={{ height: 46, minWidth: 46, paddingHorizontal: width < 520 ? 0 : 14, borderRadius: 23, backgroundColor: c.card, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: c.border }}>
+                <Icon name="happy-outline" size={21} />
+                {width < 520 ? null : <Text style={{ color: c.text, fontFamily: F.bold, fontSize: 14, marginLeft: 6 }}>Kid mode</Text>}
+              </Tap>
+              <Tap onPress={() => router.push('/account')} label="Account" style={{ width: 46, height: 46, borderRadius: 23, backgroundColor: c.card, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: c.border }}>
+                <Icon name="person-outline" size={21} />
               </Tap>
               <Tap onPress={toggle} label={isNight ? 'Switch to day mode' : 'Switch to night mode'} style={{ width: 46, height: 46, borderRadius: 23, backgroundColor: c.card, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: c.border }}>
                 <Icon name={isNight ? 'sunny-outline' : 'moon-outline'} size={22} />
