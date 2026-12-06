@@ -3,7 +3,7 @@ import { router } from 'expo-router';
 import { LinearGradient } from 'expo-linear-gradient';
 import React, { useState } from 'react';
 import { Image, ScrollView, Text, View, type StyleProp, type ViewStyle } from 'react-native';
-import { bookCoverImage, isPlayable, picturesFor, releaseLabel, storyCoverImage, storyForSong } from '@/content/registry';
+import { bookCoverImage, isPlayable, releaseLabel, storyCoverImage, storyForSong, storyHeroImage } from '@/content/registry';
 import type { Book, Song, Story } from '@/content/types';
 import { bookArt, storyArt, type Art } from './art';
 import { F, R, Tap, useTheme, type IconName } from './theme';
@@ -14,8 +14,8 @@ const WHITE = '#FFF8EC';
 export function Cover({ story, art, width, height, radius = R.lg, iconScale = 0.4, children, style, wide }: {
   story?: Story; art?: Art; wide?: boolean; width: number | `${number}%`; height: number; radius?: number; iconScale?: number; children?: React.ReactNode; style?: StyleProp<ViewStyle>;
 }) {
-  // Wide boxes use the first picture spread; cards and thumbnails use the book's title page.
-  const pic = story ? (wide ? picturesFor(story.id)[0] ?? storyCoverImage(story) : storyCoverImage(story)) : undefined;
+  // Wide boxes use a scene from the story itself; cards and thumbnails use the book's title page.
+  const pic = story ? (wide ? storyHeroImage(story) : storyCoverImage(story)) : undefined;
   const a = art ?? (story ? storyArt(story) : bookArt(null));
   const iconSize = Math.round(Math.min(typeof width === 'number' ? width : height, height) * iconScale);
   return (

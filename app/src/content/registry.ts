@@ -64,6 +64,25 @@ export const picturesFor = (storyId: string): Img[] => {
   return assetList(bookPagesFor(s)?.spreads);
 };
 
+/**
+ * Wide cover (Tonight hero, story page): a Krea scene from the Bible story itself, never the
+ * porch/intro frames with Grandpa Sol or the YouTube thumbnail. Hand-picked per episode; stories
+ * without a pick use the first picture spread from the printed book.
+ */
+const SCENE_COVER: Record<string, number> = {
+  '38-jairus-daughter': 19, // Jesus raises the little girl
+  '39-jesus-is-baptized': 18, // the dove and the light over Jesus
+  '40-boy-jesus-temple': 16, // boy Jesus with the teachers
+  '41-jesus-washes-feet': 11, // Jesus washing feet
+  '42-sower-and-seeds': 6, // the sower in the field
+};
+export const storyHeroImage = (story: Story): Img | undefined => {
+  const set = story.pictureSetId ? pictureSets[story.pictureSetId] : undefined;
+  const pick = story.pictureSetId ? SCENE_COVER[story.pictureSetId] : undefined;
+  if (set && pick !== undefined && set[pick]) return asset(set[pick]) ?? undefined;
+  return assetList(bookPagesFor(story)?.spreads)[0] ?? storyCoverImage(story);
+};
+
 /** Portrait cover for cards: the story's title page from the printed book. */
 export const storyCoverImage = (story: Story): Img | undefined => asset(bookPagesFor(story)?.titlePage) ?? picturesFor(story.id)[0];
 

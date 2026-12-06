@@ -6,7 +6,7 @@ import { FlatList, ScrollView, Text, useWindowDimensions, View } from 'react-nat
 import { LightsOut } from '@/audio/LightsOut';
 import { PictureFrame } from '@/audio/PictureFrame';
 import { configureAudio, fadeOutAndPause, Progress } from '@/audio/PicturePlayer';
-import { getStory, isPlayable, picturesFor, songs, stories, songsForStory } from '@/content/registry';
+import { getStory, isPlayable, songs, storyHeroImage, stories, songsForStory } from '@/content/registry';
 import { sampleLimit, type AudioRef } from '@/content/types';
 import { Cover } from '@/ui/cards';
 import { Chip, F, P, R, Screen, Tap, useTheme } from '@/ui/theme';
@@ -110,7 +110,7 @@ export default function LongListen() {
       </View>
       {current ? (
         <>
-          <PictureFrame pictures={picturesFor(current.storyId).slice(0, 1)} index={0} width={Math.min(width, 640) - 40} story={getStory(current.storyId)} />
+          <PictureFrame pictures={(() => { const st = getStory(current.storyId); const h = st && storyHeroImage(st); return h ? [h] : []; })()} index={0} width={Math.min(width, 640) - 40} story={getStory(current.storyId)} />
           <Text style={{ color: c.dim, fontFamily: F.bold, fontSize: 13, marginTop: 14 }}>{current.kind === 'story' ? 'Story' : 'Song'} · {Math.min(i, queue.length - 1) + 1} of {queue.length}</Text>
           <Text style={{ color: c.text, fontFamily: F.black, fontSize: 24, marginTop: 2, textAlign: 'center' }}>{current.title}</Text>
           <Progress current={status.currentTime} duration={status.duration} onSeek={(s) => player.seekTo(s)} />
