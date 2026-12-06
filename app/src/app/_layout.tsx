@@ -11,6 +11,7 @@ import { StatusBar } from 'expo-status-bar';
 import React, { useEffect } from 'react';
 import { View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { AdminProvider, useAdmin } from '@/state/admin';
 import { AuthProvider, useAuth } from '@/state/auth';
 import { KidModeProvider, useKidMode } from '@/state/kidMode';
 import { LibraryProvider } from '@/state/library';
@@ -41,11 +42,13 @@ function Inner() {
   const kid = useKidMode();
   const auth = useAuth();
   const offline = useOffline();
-  if (!kid.ready || !auth.ready || !offline.ready) return <View style={{ flex: 1, backgroundColor: c.bg }} />;
+  const admin = useAdmin();
+  if (!kid.ready || !auth.ready || !offline.ready || !admin.ready) return <View style={{ flex: 1, backgroundColor: c.bg }} />;
   return (
     <>
       <StatusBar style={isNight ? 'light' : 'dark'} />
       <Stack
+        key={admin.version}
         screenOptions={{
           headerTransparent: true,
           headerShadowVisible: false,
@@ -71,6 +74,7 @@ export default function RootLayout() {
     <SafeAreaProvider>
       <ThemeProvider>
         <AuthProvider>
+        <AdminProvider>
           <KidModeProvider>
             <OfflineProvider>
             <LibraryProvider>
@@ -82,6 +86,7 @@ export default function RootLayout() {
             </LibraryProvider>
             </OfflineProvider>
           </KidModeProvider>
+        </AdminProvider>
         </AuthProvider>
       </ThemeProvider>
     </SafeAreaProvider>

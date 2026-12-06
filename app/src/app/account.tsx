@@ -1,7 +1,8 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router, Stack } from 'expo-router';
 import React, { useState } from 'react';
-import { ActivityIndicator, Modal, Pressable, ScrollView, Text, View } from 'react-native';
+import { ActivityIndicator, Modal, Pressable, ScrollView, Switch, Text, View } from 'react-native';
+import { useAdmin } from '@/state/admin';
 import { useAuth } from '@/state/auth';
 import { useKidMode } from '@/state/kidMode';
 import { useOffline } from '@/state/offline';
@@ -14,6 +15,7 @@ export default function Account() {
   const auth = useAuth();
   const kid = useKidMode();
   const off = useOffline();
+  const admin = useAdmin();
   const [confirm, setConfirm] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -52,6 +54,22 @@ export default function Account() {
         ) : (
           <Body color={c.dim} style={{ marginTop: 10 }}>Sign-in is off in this preview. In the app, parents sign in with their email.</Body>
         )}
+
+        {admin.isAdmin ? (
+          <>
+            <Heading style={{ marginTop: 28 }}>Admin</Heading>
+            <View style={{ marginTop: 12 }}>
+              <Button kind="primary" icon="shield-checkmark-outline" label="Manage Eliora" sub="Release stories and songs, parent accounts" onPress={() => router.push('/admin')} />
+            </View>
+            <Panel style={{ marginTop: 12, flexDirection: 'row', alignItems: 'center' }}>
+              <View style={{ flex: 1, paddingRight: 12 }}>
+                <Text style={{ color: c.text, fontFamily: F.heavy, fontSize: 16 }}>See everything</Text>
+                <Small style={{ marginTop: 2 }}>Unlock every story, song and book on this phone to check them before release. Families still see only what's released.</Small>
+              </View>
+              <Switch value={admin.seeAll} onValueChange={admin.setSeeAllOn} trackColor={{ true: c.accent, false: c.cardHi }} thumbColor="#fff" accessibilityLabel="See everything" />
+            </Panel>
+          </>
+        ) : null}
 
         <Heading style={{ marginTop: 28 }}>Kid mode</Heading>
         <Small style={{ marginTop: 4 }}>{kid.hasPasscode ? 'Set up. Your passcode turns it off.' : 'A safe space for your child, locked with your passcode.'}</Small>

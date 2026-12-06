@@ -9,25 +9,32 @@ import { overrides } from './overrides';
 import { asset, assetList, type Img } from './assets';
 import { isInWindow, seasonalSets, type SeasonalSet } from './seasons';
 import type { Book, Release, Song, Story } from './types';
+import { itemKey, remoteRelease, seeAllOn } from './releaseControl';
 
 const DEFAULT_PDF_PRICE = null; // TODO: single-story PDF price
+
+/** Release state that admins set in the app wins over the one in the content files. */
+const withRelease = <T extends object>(item: T, key: string, base: Release): T & { release: Release } =>
+  Object.defineProperty(item, 'release', { get: () => remoteRelease(key) ?? base, enumerable: true, configurable: true }) as T & { release: Release };
 
 export const stories: Story[] = (storiesJson as Story[]).map((s) => {
   const o = overrides[s.slug] ?? {};
   const bookId = books.find((b) => b.storyIds.includes(s.id))?.id ?? null;
-  return {
-    ...s,
+  const { release: _base, ...rest } = s;
+  return withRelease({
+    ...rest,
     narration: asset(o.narration),
-    release: o.release ?? s.release,
     bookId,
     pdf: o.pdf ?? { url: null, price: DEFAULT_PDF_PRICE, label: 'Buy this story (PDF)' },
-  };
+  }, itemKey('story', s.slug), o.release ?? s.release) as Story;
 });
 
 export const songs: Song[] = (songsJson as Song[]).map((g) => {
   const story = stories.find((s) => s.id === g.storyId);
   const o = story ? overrides[story.slug] ?? {} : {};
-  return { ...g, title: o.songTitle ?? g.title, subtitle: o.songSubtitle ?? null, audio: asset(o.song), release: o.songRelease ?? o.release ?? g.release };
+  const { release: _base, ...rest } = g;
+  return withRelease({ ...rest, title: o.songTitle ?? g.title, subtitle: o.songSubtitle ?? null, audio: asset(o.song) },
+    itemKey('song', story?.slug ?? g.storyId), o.songRelease ?? o.release ?? g.release) as Song;
 });
 
 export { books, packs, merchItems, merchCollections };
@@ -123,7 +130,7 @@ export function readerPages(bookId: string): ReaderPage[] {
   return out;
 }
 
-export const isPlayable = (r: Release) => r.state === 'available';
+export const isPlayable = (r: Release) => r.state === 'available' || seeAllOn();
 
 const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
 
