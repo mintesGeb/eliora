@@ -59,7 +59,7 @@ export default function SignIn() {
             <>
               <Display>Welcome to Eliora</Display>
               <Body color={c.dim} style={{ marginTop: 8 }}>
-                Bedtime Bible stories and songs for your family. Sign in with your email and we'll send you a code. No password needed.
+                Bedtime Bible stories and songs for your family. Sign in with your email and we'll send you a sign-in link. No password needed.
               </Body>
               <TextInput value={email} onChangeText={(t) => { setEmail(t); setError(null); }} onSubmitEditing={send}
                 placeholder="Your email" placeholderTextColor={c.faint} autoCapitalize="none" autoComplete="email" keyboardType="email-address"
@@ -68,7 +68,9 @@ export default function SignIn() {
           ) : (
             <>
               <Display>Check your email</Display>
-              <Body color={c.dim} style={{ marginTop: 8 }}>We sent a code to {email.trim()}. Enter it below.</Body>
+              <Body color={c.dim} style={{ marginTop: 8 }}>
+                We sent an email to {email.trim()}. Open it on this phone and tap the sign-in link: Eliora opens, signed in. If the email shows a code instead, type it here.
+              </Body>
               <TextInput value={code} onChangeText={(t) => { const v = t.replace(/\D/g, '').slice(0, 8); setCode(v); setError(null); if (v.length === 8) verify(v); }}
                 onSubmitEditing={() => verify()} placeholder="Code" placeholderTextColor={c.faint} keyboardType="number-pad"
                 autoComplete="one-time-code" textContentType="oneTimeCode" returnKeyType="done" accessibilityLabel="Code from the email"
@@ -76,12 +78,13 @@ export default function SignIn() {
             </>
           )}
 
+          {auth.linkError && !error ? <Text style={{ color: c.accent, fontFamily: F.bold, fontSize: 15, marginTop: 12 }}>{auth.linkError}</Text> : null}
           {error ? <Text style={{ color: c.accent, fontFamily: F.bold, fontSize: 15, marginTop: 12 }}>{error}</Text> : null}
 
           <View style={{ marginTop: 20 }}>
             {busy ? <ActivityIndicator color={c.accent} style={{ height: 60 }} /> : (
               <Button kind="primary" icon={step === 'email' ? 'mail-outline' : 'log-in-outline'}
-                label={step === 'email' ? 'Send me a code' : 'Sign in'} onPress={step === 'email' ? send : () => verify()} />
+                label={step === 'email' ? 'Email me a sign-in link' : 'Sign in with the code'} onPress={step === 'email' ? send : () => verify()} />
             )}
           </View>
 

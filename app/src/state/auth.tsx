@@ -1,13 +1,15 @@
 import 'react-native-url-polyfill/auto';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createClient, type Session, type SupabaseClient } from '@supabase/supabase-js';
+import * as Linking from 'expo-linking';
 import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import { AppState, Platform } from 'react-native';
 import { SIGN_IN_REQUIRED, SIGN_IN_SKIPPABLE, SUPABASE_KEY, SUPABASE_URL } from '@/config';
 
 /**
- * Parent accounts. Only grown-ups have accounts: a parent signs in with their email and a
- * one-time code (no password to forget). Children never sign in and nothing about a child is
+ * Parent accounts. Only grown-ups have accounts: a parent signs in with their email and either
+ * taps the link in the email (it opens the app signed in) or types the one-time code if the email
+ * shows one (once Eliora sends its own emails). No password to forget. Children never sign in and nothing about a child is
  * stored; Kid mode lives inside the parent's account.
  */
 let client: SupabaseClient | null = null;
@@ -33,6 +35,8 @@ type Auth = {
   email: string | null;
   /** The parent chose "Not now" on the sign-in screen (testing only, see SIGN_IN_SKIPPABLE). */
   skipped: boolean;
+  /** Set when a sign-in link from the email didn't work (expired or already used). */
+  linkError: string | null;
   skip: () => void;
   /** Emails a one-time sign-in code. Creates the parent's account on first use. */
   sendCode: (email: string) => Promise<string | null>;
@@ -63,6 +67,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [session, setSession] = useState<Session | null>(null);
   const [ready, setReady] = useState(!SIGN_IN_REQUIRED);
   const [skipped, setSkipped] = useState(false);
+  const [linkError, setLinkError] = useState<string | null>(null);
 
   useEffect(() => {
     if (!SIGN_IN_REQUIRED) return;
@@ -76,7 +81,26 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     const appSub = Platform.OS === 'web' ? null : AppState.addEventListener('change', (st) => {
       if (st === 'active') sb.auth.startAutoRefresh(); else sb.auth.stopAutoRefresh();
     });
-    return () => { sub.subscription.unsubscribe(); appSub?.remove(); };
+    // The sign-in link in the email comes back to the app with the session in the address.
+    const take = async (url: string | null) => {
+      if (!url) return;
+      const hash = url.includes('#') ? url.slice(url.indexOf('#') + 1) : '';
+      const query = url.includes('?') ? url.slice(url.indexOf('?') + 1).split('#')[0] : '';
+      const p = new URLSearchParams(hash || query);
+      const access_token = p.get('access_token'), refresh_token = p.get('refresh_token');
+      if (access_token && refresh_token) {
+        const { error } = await sb.auth.setSession({ access_token, refresh_token });
+        setLinkError(error ? friendly(error.message) : null);
+      } else if (p.get('code')) {
+        const { error } = await sb.auth.exchangeCodeForSession(p.get('code')!);
+        setLinkError(error ? friendly(error.message) : null);
+      } else if (p.get('error_description')) {
+        setLinkError(/expired|invalid/i.test(p.get('error_description')!) ? 'That sign-in link has expired or was already used. Send a new one.' : p.get('error_description'));
+      }
+    };
+    Linking.getInitialURL().then(take).catch(() => {});
+    const linkSub = Linking.addEventListener('url', (e) => { take(e.url); });
+    return () => { sub.subscription.unsubscribe(); appSub?.remove(); linkSub.remove(); };
   }, []);
 
   const value = useMemo<Auth>(() => ({
@@ -85,9 +109,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     session,
     email: session?.user.email ?? null,
     skipped,
+    linkError,
     skip: () => { setSkipped(true); AsyncStorage.setItem(SKIP_KEY, '1').catch(() => {}); },
     sendCode: async (email) => {
-      const { error } = await supabase().auth.signInWithOtp({ email: email.trim().toLowerCase(), options: { shouldCreateUser: true } });
+      setLinkError(null);
+      const { error } = await supabase().auth.signInWithOtp({
+        email: email.trim().toLowerCase(),
+        options: { shouldCreateUser: true, emailRedirectTo: Linking.createURL('sign-in') },
+      });
       return error ? friendly(error.message) : null;
     },
     verifyCode: async (email, code) => {
@@ -101,7 +130,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       await supabase().auth.signOut();
       return null;
     },
-  }), [ready, session, skipped]);
+  }), [ready, session, skipped, linkError]);
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
