@@ -1,0 +1,22 @@
+__pycache__/
+*.wav
+*.mp4
+*.log
+_main_cfg.json
+node_modules/
+.expo/
+app/dist/
+ios/
+android/
+*.tsbuildinfo
+app/dist-web/
+# Not needed to build the app (pictures, audio and book pages load from Cloudflare R2)
+/ep*/
+/episodes/
+/tests/
+/assets/
+/app/assets/audio/
+/app/assets/pictures/
+/app/assets/books/
+/app/scripts/
+.git/

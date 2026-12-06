@@ -4,9 +4,9 @@
     "slug": "eliora-storybook",
     "scheme": "eliora",
     "version": "0.1.0",
-    "orientation": "portrait",
+    "orientation": "default",
     "userInterfaceStyle": "automatic",
-    "icon": "../assets/logo_warm.png",
+    "icon": "./assets/icon.png",
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.eliora.storybook",
@@ -18,7 +18,12 @@
     },
     "android": {
       "package": "com.eliora.storybook",
-      "permissions": []
+      "permissions": [],
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/icon.png",
+        "backgroundColor": "#F2C47A"
+      },
+      "versionCode": 1
     },
     "plugins": [
       [
@@ -33,7 +38,8 @@
           "enableBackgroundPlayback": true
         }
       ],
-      "expo-font"
+      "expo-font",
+      "expo-asset"
     ],
     "experiments": {
       "typedRoutes": false

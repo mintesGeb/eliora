@@ -1,0 +1,58 @@
+# Builds the Eliora Storybook Android test app (an .apk anyone can install) with Expo EAS.
+# Runs when started by hand (Actions → "Eliora app build" → Run workflow), or on a push to
+# eliora-storybook-app whose commit message contains [android].
+# Needs the repository secret EXPO_TOKEN (an Expo access token). Builds run on Expo's servers;
+# the free plan includes a limited number of builds a month, so this never runs on every push.
+name: Eliora app build
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [eliora-storybook-app]
+
+concurrency:
+  group: eliora-app-build
+  cancel-in-progress: false
+
+jobs:
+  android:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[android]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+
+      - uses: expo/expo-github-action@v8
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+
+      - name: Install
+        run: npm ci
+
+      - name: Link the Expo project (creates it on the first run)
+        run: |
+          eas init --non-interactive --force
+          echo "EAS project id: $(node -p "require('./app.json').expo.extra?.eas?.projectId")"
+
+      - name: Build Android test app
+        id: build
+        run: |
+          eas build --platform android --profile preview --non-interactive --wait --json > build.json
+          node -e "
+            const b = require('./build.json')[0];
+            const page = 'https://expo.dev/accounts/' + b.project.ownerAccount.name + '/projects/' + b.project.slug + '/builds/' + b.id;
+            const apk = b.artifacts && b.artifacts.buildUrl;
+            console.log('Build page: ' + page); console.log('APK: ' + apk);
+            require('fs').appendFileSync(process.env.GITHUB_STEP_SUMMARY,
+              '## Eliora Android test app\n\n- Status: ' + b.status + '\n- Install page (open on the phone): ' + page + '\n- APK: ' + apk + '\n');
+          "
