@@ -1,0 +1,59 @@
+# Publishes the current app code to Expo (EAS Update, channel "preview").
+# - iPhone without an Apple developer account: open the link from the job summary in the free
+#   Expo Go app.
+# - Android test app (built after expo-updates was added): picks the update up on its next launch.
+# Runs when started by hand (Actions → "Eliora app update" → Run workflow), or on a push to
+# eliora-storybook-app whose commit message contains [update]. Needs the EXPO_TOKEN secret.
+name: Eliora app update
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [eliora-storybook-app]
+
+concurrency:
+  group: eliora-app-update
+  cancel-in-progress: true
+
+jobs:
+  update:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[update]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+
+      - uses: expo/expo-github-action@v8
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+
+      - name: Install
+        run: npm ci
+
+      - name: Publish update
+        run: |
+          eas update --channel preview --message "$(git log -1 --format=%s | cut -c1-120)" --non-interactive --json > update.json
+          node -e "
+            const u = require('./update.json');
+            const list = Array.isArray(u) ? u : [u];
+            const group = list[0].group;
+            const project = '213b649f-869f-4754-870c-b08b2e2d7a53';
+            const expoGo = 'exp://u.expo.dev/' + project + '/group/' + group;
+            const channel = 'exp://u.expo.dev/' + project + '?channel-name=preview';
+            const page = 'https://expo.dev/accounts/mintes4/projects/eliora-storybook/updates/' + group;
+            console.log('Update group: ' + group); console.log('Expo Go (this update): ' + expoGo); console.log('Expo Go (latest preview): ' + channel); console.log('Page: ' + page);
+            require('fs').appendFileSync(process.env.GITHUB_STEP_SUMMARY,
+              '## Eliora app update\n\n- Platforms: ' + list.map(x => x.platform).join(', ') +
+              '\n- Open in Expo Go (latest preview, always current): ' + channel +
+              '\n- This exact update: ' + expoGo + '\n- Update page (has a QR code): ' + page + '\n');
+          "
