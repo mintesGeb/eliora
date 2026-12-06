@@ -1875,6 +1875,131 @@
   "sha256": "421c5558bc53c42a95ad8b6d1b744a78baa8a3eaf98f1fd5788715b6366a1214"
  },
  {
+  "key": "pictures/01-david-and-goliath/00.jpg",
+  "bytes": 126164,
+  "sha256": "b6836d893b5db2d3769188edde01eaa0d2e329fc212e8f7ee457982bc990b521"
+ },
+ {
+  "key": "pictures/01-david-and-goliath/01.jpg",
+  "bytes": 144252,
+  "sha256": "c15ea78792e4e0a21ae4b91080e25f5b248b5405afe233f124aaad08dac1eb4d"
+ },
+ {
+  "key": "pictures/01-david-and-goliath/02.jpg",
+  "bytes": 148884,
+  "sha256": "c9e5b2e83f0f377781f5c0255a9035a302d22e5dc6a4425dff02ce7b27e8f62a"
+ },
+ {
+  "key": "pictures/01-david-and-goliath/03.jpg",
+  "bytes": 150120,
+  "sha256": "9f068a1ccfe31a9bf0e24a168136c9e56cdaf9b28aaf6f64fe4b4c89c132ec42"
+ },
+ {
+  "key": "pictures/01-david-and-goliath/04.jpg",
+  "bytes": 126548,
+  "sha256": "0ef547cb4166e9eecf372dc78b608edce5cce72b92a5ecc4b0edb38a06056d69"
+ },
+ {
+  "key": "pictures/01-david-and-goliath/05.jpg",
+  "bytes": 110219,
+  "sha256": "23c79e5315bcd8953bb0378aa88671557fd097ed664b5696f94c71cf1ea7eee8"
+ },
+ {
+  "key": "pictures/01-david-and-goliath/06.jpg",
+  "bytes": 114946,
+  "sha256": "1a73d79c8ff85e74a60521fda5a934092dcbd454e340d13dd98058d131833353"
+ },
+ {
+  "key": "pictures/01-david-and-goliath/07.jpg",
+  "bytes": 102219,
+  "sha256": "4895c54c3064742c75b1e648f545b9aa3ebd25c457377f482f9416e30882ee73"
+ },
+ {
+  "key": "pictures/01-david-and-goliath/08.jpg",
+  "bytes": 126312,
+  "sha256": "aa2428e7990eb17f726864ddb558897820f97f33c446daddf71a04a983a590e7"
+ },
+ {
+  "key": "pictures/01-david-and-goliath/09.jpg",
+  "bytes": 118994,
+  "sha256": "f87528727b7cc2dcfb0d96a3fe9620084a704ecb2fb33982dc3101b8c664846b"
+ },
+ {
+  "key": "pictures/01-david-and-goliath/10.jpg",
+  "bytes": 127810,
+  "sha256": "13f01f40b02d4018e5623a4d2d976b8269314d03c98edfcfef17c1f009a01409"
+ },
+ {
+  "key": "pictures/01-david-and-goliath/11.jpg",
+  "bytes": 108009,
+  "sha256": "89af4b87fcd1b89438346fa8c3b0550e6f42028748c1f9b623c3892e7415439f"
+ },
+ {
+  "key": "pictures/01-david-and-goliath/12.jpg",
+  "bytes": 85309,
+  "sha256": "e55ee61238b6c2ee1475f18db8b4eace537c586db9de9efe6d33855f7cdc53b9"
+ },
+ {
+  "key": "pictures/01-david-and-goliath/13.jpg",
+  "bytes": 113808,
+  "sha256": "969ea9abdba949c5edfcd5c659483fd1490f1d28e213fefccbb8cc94e2c56834"
+ },
+ {
+  "key": "pictures/01-david-and-goliath/14.jpg",
+  "bytes": 110119,
+  "sha256": "ec9dd2d6da77982deb37c90d4845a99626d2fd5afe6abdb0c411c94ce636e3dc"
+ },
+ {
+  "key": "pictures/01-david-and-goliath/15.jpg",
+  "bytes": 107485,
+  "sha256": "f6fe466ef8dd47aacdf62021b24852598df331da928bb50d511dcc55b2fbe34a"
+ },
+ {
+  "key": "pictures/01-david-and-goliath/16.jpg",
+  "bytes": 123768,
+  "sha256": "a2810cc9b511fc4365e48baeb2e8bba763bfc7852ee13a47637d96a21b2ef704"
+ },
+ {
+  "key": "pictures/01-david-and-goliath/17.jpg",
+  "bytes": 121989,
+  "sha256": "c3b3bc619f0ee336d6f04ad03262cf74cc2afdd6f6860a395fa11735a7c636d3"
+ },
+ {
+  "key": "pictures/01-david-and-goliath/18.jpg",
+  "bytes": 91264,
+  "sha256": "dac9214870d651e77a06208f4b6a4f89a562e7382959b0c00baf86d04e3a2649"
+ },
+ {
+  "key": "pictures/01-david-and-goliath/19.jpg",
+  "bytes": 124527,
+  "sha256": "063a9c2b130b3a8fa26d0038593af9af9e9cd9113ca652ad207eaf7d1d456386"
+ },
+ {
+  "key": "pictures/01-david-and-goliath/20.jpg",
+  "bytes": 114994,
+  "sha256": "342cd289419c32ee8e4f90c22c79a11d32615b1ed0a72e5f717ffd8a58cb6325"
+ },
+ {
+  "key": "pictures/01-david-and-goliath/21.jpg",
+  "bytes": 122511,
+  "sha256": "cf2055d512f4b4a5b607d39c2945de58e8c0df517dc68b08dc5eb7198912deca"
+ },
+ {
+  "key": "pictures/01-david-and-goliath/22.jpg",
+  "bytes": 130545,
+  "sha256": "b28f6b18d41f7c179b7752f0df68d1d669cfde5e6a2a9e73ce0ad9eb8b5866e8"
+ },
+ {
+  "key": "pictures/01-david-and-goliath/23.jpg",
+  "bytes": 90529,
+  "sha256": "0354fbcc3e973bdeb6a30eef6140327adeb0275dc11c72b981d868d00eb77c47"
+ },
+ {
+  "key": "pictures/01-david-and-goliath/24.jpg",
+  "bytes": 132866,
+  "sha256": "c41bdd3eecbc31864c314706b5ec34ab70e419cf79095b2a35b01b2299423da0"
+ },
+ {
   "key": "pictures/09-good-samaritan/00.jpg",
   "bytes": 147263,
   "sha256": "fda95bc8cb8261c56ca7fe06977e79e96cc1601c63645862216825a6a54c3c8a"

@@ -1,6 +1,6 @@
 import storiesJson from './generated/stories.json';
 import songsJson from './generated/songs.json';
-import { pictureSets } from './generated/pictures';
+import { pictureCovers, pictureSets } from './generated/pictures';
 import { bookPages, type BookStoryPages } from './generated/bookPages';
 import { books, packs } from './books';
 import { merchCollections, merchItems } from './merch';
@@ -66,7 +66,8 @@ export const picturesFor = (storyId: string): Img[] => {
 
 /**
  * Wide cover (Tonight hero, story page): a Krea scene from the Bible story itself, never the
- * porch/intro frames with Grandpa Sol or the YouTube thumbnail. Hand-picked per episode; stories
+ * porch/intro frames with Grandpa Sol or the YouTube thumbnail. Comes from ep<nn>/cover.txt, else the
+ * hand-picks below (38-42); stories
  * without a pick use the first picture spread from the printed book.
  */
 const SCENE_COVER: Record<string, number> = {
@@ -78,7 +79,7 @@ const SCENE_COVER: Record<string, number> = {
 };
 export const storyHeroImage = (story: Story): Img | undefined => {
   const set = story.pictureSetId ? pictureSets[story.pictureSetId] : undefined;
-  const pick = story.pictureSetId ? SCENE_COVER[story.pictureSetId] : undefined;
+  const pick = story.pictureSetId ? pictureCovers[story.pictureSetId] ?? SCENE_COVER[story.pictureSetId] : undefined;
   if (set && pick !== undefined && set[pick]) return asset(set[pick]) ?? undefined;
   return assetList(bookPagesFor(story)?.spreads)[0] ?? storyCoverImage(story);
 };

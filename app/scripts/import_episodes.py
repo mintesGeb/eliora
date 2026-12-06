@@ -134,6 +134,18 @@ def main():
     for slug, files in pics.items():
         reqs = ", ".join(f"'pictures/{f}'" for f in files)
         lines.append(f"  '{slug}': [{reqs}],")
+    lines.append("};")
+    # ep<nn>/cover.txt names the scene (e.g. "s20") that best shows the story; it becomes the
+    # story's wide cover. Index 0 is the title art, so scene sNN is picture NN.
+    lines.append("")
+    lines.append("/** Picture index to use as each story's cover, from ep<nn>/cover.txt. */")
+    lines.append("export const pictureCovers: Record<string, number> = {")
+    for slug in pics:
+        n = int(slug.split("-")[0])
+        cov = REPO / f"ep{n:02d}" / "cover.txt"
+        m = re.search(r"s(\d+)", cov.read_text()) if cov.exists() else None
+        if m and int(m.group(1)) < len(pics[slug]):
+            lines.append(f"  '{slug}': {int(m.group(1))},")
     lines.append("};\n")
     (OUT / "pictures.ts").write_text("\n".join(lines), encoding="utf-8")
     print(f"{len(stories)} stories, {len(songs)} songs, {len(pics)} picture sets")
