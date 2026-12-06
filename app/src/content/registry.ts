@@ -87,6 +87,15 @@ export const storyHeroImage = (story: Story): Img | undefined => {
 /** Portrait cover for cards: the story's title page from the printed book. */
 export const storyCoverImage = (story: Story): Img | undefined => asset(bookPagesFor(story)?.titlePage) ?? picturesFor(story.id)[0];
 
+/** Every file a story needs to play with no connection: pictures, narration, song, title page. */
+export function storyAssetKeys(story: Story): string[] {
+  const o = overrides[story.slug] ?? {};
+  const set = story.pictureSetId ? pictureSets[story.pictureSetId] ?? [] : [];
+  const pages = bookPagesFor(story);
+  const keys = [o.narration, o.song, ...set, ...(set.length ? [] : pages?.spreads ?? []), pages?.titlePage];
+  return [...new Set(keys.filter((k): k is string => !!k))];
+}
+
 /** Front cover of a printed book. */
 export const bookCoverImage = (bookId: string): Img | null => asset(bookPages[bookId]?.cover);
 

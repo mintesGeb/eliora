@@ -4,6 +4,8 @@ import React, { useState } from 'react';
 import { ActivityIndicator, Modal, Pressable, ScrollView, Text, View } from 'react-native';
 import { useAuth } from '@/state/auth';
 import { useKidMode } from '@/state/kidMode';
+import { useOffline } from '@/state/offline';
+import { getStory } from '@/content/registry';
 import { Body, Button, Display, F, Heading, Panel, R, Screen, Small, useTheme } from '@/ui/theme';
 
 /** The parent's account: who is signed in, Kid mode, sign out, delete account. */
@@ -11,6 +13,7 @@ export default function Account() {
   const { c } = useTheme();
   const auth = useAuth();
   const kid = useKidMode();
+  const off = useOffline();
   const [confirm, setConfirm] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -50,6 +53,32 @@ export default function Account() {
         <View style={{ marginTop: 12 }}>
           <Button kind="ghost" icon="happy-outline" label="Kid mode settings" onPress={() => router.push('/kid-settings')} />
         </View>
+
+        {off.available ? (
+          <>
+            <Heading style={{ marginTop: 28 }}>Saved on this phone</Heading>
+            <Small style={{ marginTop: 4 }}>
+              {off.savedIds.length ? `${off.savedIds.length} ${off.savedIds.length === 1 ? 'story' : 'stories'}, ${(off.bytes / 1e6).toFixed(0)} MB. They play with no Wi-Fi or data.` : 'Nothing saved yet. Tap "Save for offline" on any story.'}
+            </Small>
+            {off.savedIds.map((id) => {
+              const s = getStory(id);
+              return s ? (
+                <View key={id} style={{ flexDirection: 'row', alignItems: 'center', marginTop: 10 }}>
+                  <Ionicons name="checkmark-circle" size={18} color={c.accent} />
+                  <Text numberOfLines={1} style={{ flex: 1, color: c.text, fontFamily: F.bold, fontSize: 15, marginLeft: 8 }}>{s.title}</Text>
+                  <Pressable accessibilityRole="button" accessibilityLabel={`Remove ${s.title} from this phone`} onPress={() => off.remove(id)} style={{ padding: 6 }}>
+                    <Text style={{ color: c.dim, fontFamily: F.bold, fontSize: 14 }}>Remove</Text>
+                  </Pressable>
+                </View>
+              ) : null;
+            })}
+            {off.savedIds.length > 1 ? (
+              <Pressable accessibilityRole="button" onPress={off.removeAll} style={{ marginTop: 8, padding: 6, alignSelf: 'flex-start' }}>
+                <Text style={{ color: c.dim, fontFamily: F.bold, fontSize: 14, textDecorationLine: 'underline' }}>Remove all</Text>
+              </Pressable>
+            ) : null}
+          </>
+        ) : null}
 
         {auth.enabled ? (
           <>

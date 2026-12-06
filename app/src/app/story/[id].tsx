@@ -8,6 +8,7 @@ import { useParentCheck } from '@/ui/ParentCheck';
 import { ParentGuide } from '@/ui/ParentGuide';
 import { storyArt } from '@/ui/art';
 import { Cover } from '@/ui/cards';
+import { SaveOffline } from '@/ui/SaveOffline';
 import { ActionCircle, Badge, Body, Button, Display, F, P, Panel, R, Screen, Small, Tap, useTheme } from '@/ui/theme';
 
 /**
@@ -61,6 +62,7 @@ export default function StoryPage() {
               <View style={{ marginTop: 20 }}>
                 <Button kind="primary" icon="moon" label="Start bedtime" sub={song ? 'Story, song, talk and pray, goodnight' : 'Story, talk and pray, goodnight'} onPress={() => router.push(`/bedtime/${story.id}`)} />
               </View>
+              <SaveOffline storyId={story.id} />
 
               {song ? (
                 <Tap onPress={() => router.push(`/song/${song.id}`)} label={song.title} style={{ marginTop: 22 }}>

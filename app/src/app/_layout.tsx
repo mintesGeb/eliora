@@ -13,6 +13,7 @@ import { View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { AuthProvider, useAuth } from '@/state/auth';
 import { KidModeProvider, useKidMode } from '@/state/kidMode';
+import { OfflineProvider, useOffline } from '@/state/offline';
 import { SharedRecordProvider } from '@/state/sharedRecord';
 import { KidGuard } from '@/ui/KidGuard';
 import { ParentCheckProvider } from '@/ui/ParentCheck';
@@ -38,7 +39,8 @@ function Inner() {
   const { c, isNight } = useTheme();
   const kid = useKidMode();
   const auth = useAuth();
-  if (!kid.ready || !auth.ready) return <View style={{ flex: 1, backgroundColor: c.bg }} />;
+  const offline = useOffline();
+  if (!kid.ready || !auth.ready || !offline.ready) return <View style={{ flex: 1, backgroundColor: c.bg }} />;
   return (
     <>
       <StatusBar style={isNight ? 'light' : 'dark'} />
@@ -69,11 +71,13 @@ export default function RootLayout() {
       <ThemeProvider>
         <AuthProvider>
           <KidModeProvider>
+            <OfflineProvider>
             <SharedRecordProvider>
               <ParentCheckProvider>
                 <Inner />
               </ParentCheckProvider>
             </SharedRecordProvider>
+            </OfflineProvider>
           </KidModeProvider>
         </AuthProvider>
       </ThemeProvider>
