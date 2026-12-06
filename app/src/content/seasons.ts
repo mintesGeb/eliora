@@ -18,7 +18,7 @@ export const seasonalSets: SeasonalSet[] = [
   {
     id: 'advent-christmas',
     title: 'Advent & Christmas',
-    blurb: 'The Christmas story, one night at a time, from Zechariah to the wise men.',
+    blurb: 'The Christmas story, one day at a time, from Zechariah to the wise men.',
     seasons: ['advent', 'christmas'],
     from: '11-27',
     to: '01-06',

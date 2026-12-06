@@ -38,7 +38,7 @@ export default function Stories() {
   return (
     <Screen top>
       <ScrollView contentContainerStyle={{ paddingBottom: 40, maxWidth: 900, width: '100%', alignSelf: 'center' }} keyboardShouldPersistTaps="handled">
-        <ScreenTitle title="Stories" sub={`${stories.filter((s) => isPlayable(s.release)).length} ready tonight · ${stories.length} in all`} />
+        <ScreenTitle title="Stories" sub={`${stories.filter((s) => isPlayable(s.release)).length} ready now · ${stories.length} in all`} />
 
         <View style={{ marginHorizontal: 20, marginTop: 14, flexDirection: 'row', alignItems: 'center', backgroundColor: c.card, borderRadius: R.pill, borderWidth: 1, borderColor: c.border, paddingHorizontal: 16, height: 50 }}>
           <Ionicons name="search" size={19} color={c.dim} />
@@ -53,7 +53,7 @@ export default function Stories() {
         </View>
 
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: 20, paddingVertical: 14 }}>
-          <Chip label="Ready tonight" icon="moon" active={filter === 'ready'} onPress={() => setFilter('ready')} />
+          <Chip label="Ready now" icon="play-circle-outline" active={filter === 'ready'} onPress={() => setFilter('ready')} />
           <Chip label="With audio" icon="headset" active={filter === 'listen'} onPress={() => setFilter('listen')} />
           {packs.map((p) => <Chip key={p.id} label={SHORT[p.id] ?? p.title} active={filter === `pack:${p.id}`} onPress={() => setFilter(`pack:${p.id}`)} />)}
           <Chip label="Coming soon" icon="time-outline" active={filter === 'soon'} onPress={() => setFilter('soon')} />

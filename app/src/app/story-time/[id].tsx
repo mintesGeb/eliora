@@ -10,17 +10,20 @@ import { useKidMode } from '@/state/kidMode';
 import { useSharedRecord } from '@/state/sharedRecord';
 import { ParentGuide } from '@/ui/ParentGuide';
 import { Body, Button, F, P, R, Screen, Small, useTheme } from '@/ui/theme';
+import { isEvening } from '@/ui/time';
 
-type Step = 'story' | 'song' | 'talk' | 'goodnight';
-const LABEL: Record<Step, string> = { story: 'Story', song: 'Song', talk: 'Talk & pray', goodnight: 'Goodnight' };
+type Step = 'story' | 'song' | 'talk' | 'end';
+const evening = isEvening();
+const LABEL: Record<Step, string> = { story: 'Story', song: 'Song', talk: 'Talk & pray', end: evening ? 'Goodnight' : 'Amen' };
 const NEXT_IN = 8; // seconds before the routine moves on by itself after a recording ends
 
 /**
- * One-tap bedtime: the story, its song, talk and pray, goodnight. Each step moves on by itself
- * when its recording ends (with a few seconds to stay), so a tired parent only has to start it.
- * /bedtime/<storyId>
+ * Story time: the story, its song, talk and pray, then a closing screen (Amen by day, Goodnight in
+ * the evening). Each step moves on by itself when its recording ends (with a few seconds to stay),
+ * so a busy parent only has to start it. Works any time of day.
+ * /story-time/<storyId>
  */
-export default function Bedtime() {
+export default function StoryTime() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const story = getStory(id);
   const { c } = useTheme();
@@ -28,7 +31,7 @@ export default function Bedtime() {
   const kid = useKidMode();
   const { record } = useSharedRecord();
   const song = story ? songsForStory(story).find((g) => isPlayable(g.release) && (g.audio || g.lyrics)) : undefined;
-  const steps: Step[] = ['story', ...(song ? (['song'] as Step[]) : []), ...(kid.enabled ? [] : (['talk'] as Step[])), 'goodnight'];
+  const steps: Step[] = ['story', ...(song ? (['song'] as Step[]) : []), ...(kid.enabled ? [] : (['talk'] as Step[])), 'end'];
   const [step, setStep] = useState<Step>('story');
   const [countdown, setCountdown] = useState<number | null>(null);
   const tick = useRef<ReturnType<typeof setInterval> | null>(null);
@@ -47,16 +50,16 @@ export default function Bedtime() {
   const bookIndex = story.bookId ? getBook(story.bookId)?.storyIds.indexOf(story.id) ?? -1 : -1;
   const pictures = picturesFor(story.id);
 
-  if (step === 'goodnight') {
+  if (step === 'end') {
     return (
-      <View style={{ flex: 1, backgroundColor: '#07091C', alignItems: 'center', justifyContent: 'center', padding: 28 }}>
+      <View style={{ flex: 1, backgroundColor: evening ? '#07091C' : '#1D2A5C', alignItems: 'center', justifyContent: 'center', padding: 28 }}>
         <Stack.Screen options={{ headerShown: false }} />
-        <Ionicons name="moon" size={72} color="#F4C25B" />
-        <Text style={{ color: '#F6EFE2', fontFamily: F.black, fontSize: 36, marginTop: 18, textAlign: 'center' }}>Goodnight</Text>
+        <Ionicons name={evening ? 'moon' : 'sunny'} size={72} color="#F4C25B" />
+        <Text style={{ color: '#F6EFE2', fontFamily: F.black, fontSize: 36, marginTop: 18, textAlign: 'center' }}>{evening ? 'Goodnight' : 'Amen!'}</Text>
         {story.memoryLine ? (
           <Text style={{ color: '#D9D3F0', fontFamily: F.heavy, fontSize: 20, lineHeight: 28, marginTop: 14, textAlign: 'center', maxWidth: 460 }}>“{story.memoryLine}”</Text>
         ) : null}
-        <Text style={{ color: '#9C9BBE', fontFamily: F.semibold, fontSize: 16, marginTop: 14, textAlign: 'center' }}>Sleep well. God is with you tonight.</Text>
+        <Text style={{ color: '#9C9BBE', fontFamily: F.semibold, fontSize: 16, marginTop: 14, textAlign: 'center' }}>{evening ? 'Sleep well. God is with you tonight.' : 'Go and live it today. God is with you.'}</Text>
         <Pressable accessibilityRole="button" accessibilityLabel="Done" onPress={() => router.back()}
           style={{ position: 'absolute', bottom: insets.bottom + 36, paddingVertical: 12, paddingHorizontal: 28, borderRadius: R.pill, borderWidth: 1, borderColor: '#2E3160' }}>
           <Text style={{ color: '#9C9BBE', fontFamily: F.bold, fontSize: 16 }}>Done</Text>
@@ -86,7 +89,7 @@ export default function Bedtime() {
     <Screen>
       <Stack.Screen options={{ title: '' }} />
       <ScrollView contentContainerStyle={{ paddingHorizontal: 20, paddingTop: 88, paddingBottom: 48, maxWidth: 640, width: '100%', alignSelf: 'center' }}>
-        <View style={{ flexDirection: 'row', justifyContent: 'center', flexWrap: 'wrap', gap: 6, marginBottom: 18 }} accessibilityLabel={`Bedtime, step ${steps.indexOf(step) + 1} of ${steps.length}: ${LABEL[step]}`}>
+        <View style={{ flexDirection: 'row', justifyContent: 'center', flexWrap: 'wrap', gap: 6, marginBottom: 18 }} accessibilityLabel={`Story time, step ${steps.indexOf(step) + 1} of ${steps.length}: ${LABEL[step]}`}>
           {steps.map((s, i) => {
             const here = s === step, done = i < steps.indexOf(step);
             return (
@@ -151,8 +154,8 @@ export default function Bedtime() {
                 <Body>Talk about the story together: what happened, and who you'd like to be like. Then pray in your own words.</Body>
               </View>
             )}
-            <Small style={{ marginTop: 14, textAlign: 'center' }}>Take your time. Goodnight comes when you're ready.</Small>
-            <NextUp label="Goodnight" />
+            <Small style={{ marginTop: 14, textAlign: 'center' }}>Take your time. Tap below when you're ready.</Small>
+            <NextUp label={LABEL.end} />
           </>
         ) : null}
       </ScrollView>

@@ -12,7 +12,7 @@ const WAYS: { icon: React.ComponentProps<typeof Ionicons>['name']; text: string 
   { icon: 'arrow-up-circle-outline', text: 'Stand up and say it with your arms up high' },
   { icon: 'paw-outline', text: 'Say it in a big lion voice' },
   { icon: 'footsteps-outline', text: 'March in place while you say it' },
-  { icon: 'moon-outline', text: 'Sit down and whisper it, ready for bed' },
+  { icon: 'moon-outline', text: 'Sit down and whisper it' },
 ];
 
 /**
@@ -67,7 +67,7 @@ export default function SayItTogether() {
           <View style={{ alignItems: 'center', marginTop: 24 }}>
             <Ionicons name="star" size={44} color={c.accent} />
             <Text style={{ color: c.text, fontFamily: F.black, fontSize: 26, marginTop: 8, textAlign: 'center' }}>You said it from memory!</Text>
-            <Body color={c.dim} style={{ textAlign: 'center', marginTop: 6 }}>Say it once more tomorrow morning, and again at bedtime.</Body>
+            <Body color={c.dim} style={{ textAlign: 'center', marginTop: 6 }}>Say it again later today, and once more tomorrow.</Body>
             <View style={{ marginTop: 20, alignSelf: 'stretch' }}><Button kind="ghost" icon="refresh" label="Start again" onPress={() => { setHidden(0); setReveal(false); }} /></View>
             <View style={{ marginTop: 10, alignSelf: 'stretch' }}><Button kind="ghost" icon="arrow-back" label="Back to the story" onPress={() => router.back()} /></View>
           </View>

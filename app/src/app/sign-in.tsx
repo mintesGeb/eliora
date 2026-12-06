@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router, Stack } from 'expo-router';
 import React, { useState } from 'react';
-import { ActivityIndicator, KeyboardAvoidingView, Platform, ScrollView, Text, TextInput, View } from 'react-native';
+import { ActivityIndicator, Image, KeyboardAvoidingView, Platform, ScrollView, Text, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { SIGN_IN_SKIPPABLE } from '@/config';
 import { useAuth } from '@/state/auth';
@@ -51,15 +51,13 @@ export default function SignIn() {
       <Stack.Screen options={{ headerShown: false, gestureEnabled: false }} />
       <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={{ flex: 1 }}>
         <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ flexGrow: 1, justifyContent: 'center', padding: 24, paddingTop: insets.top + 24, maxWidth: 520, width: '100%', alignSelf: 'center' }}>
-          <View style={{ width: 72, height: 72, borderRadius: 36, backgroundColor: c.accent, alignItems: 'center', justifyContent: 'center' }}>
-            <Ionicons name="moon" size={34} color={c.accentText} />
-          </View>
+          <Image source={require('../../assets/icon.png')} accessibilityLabel="Eliora" style={{ width: 80, height: 80, borderRadius: 22 }} />
           <Text style={{ color: c.accent, fontFamily: F.black, fontSize: 13, letterSpacing: 1.2, marginTop: 22 }}>FOR PARENTS</Text>
           {step === 'email' ? (
             <>
               <Display>Welcome to Eliora</Display>
               <Body color={c.dim} style={{ marginTop: 8 }}>
-                Bedtime Bible stories and songs for your family. Sign in with your email and we'll send you a sign-in link. No password needed.
+                Bible stories, songs and books for your family, any time of day. Sign in with your email and we'll send you a sign-in link. No password needed.
               </Body>
               <TextInput value={email} onChangeText={(t) => { setEmail(t); setError(null); }} onSubmitEditing={send}
                 placeholder="Your email" placeholderTextColor={c.faint} autoCapitalize="none" autoComplete="email" keyboardType="email-address"

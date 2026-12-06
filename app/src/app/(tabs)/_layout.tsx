@@ -7,7 +7,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { F, Tap, useTheme, type IconName } from '@/ui/theme';
 
 const ICONS: Record<string, [IconName, IconName]> = {
-  index: ['moon', 'moon-outline'],
+  index: ['home', 'home-outline'],
   stories: ['book', 'book-outline'],
   songs: ['musical-notes', 'musical-notes-outline'],
   books: ['library', 'library-outline'],
@@ -52,7 +52,7 @@ function TabBar({ state, descriptors }: BottomTabBarProps) {
 export default function TabsLayout() {
   return (
     <Tabs tabBar={(props) => <TabBar {...props} />} screenOptions={{ headerShown: false }}>
-      <Tabs.Screen name="index" options={{ title: 'Tonight' }} />
+      <Tabs.Screen name="index" options={{ title: 'Home' }} />
       <Tabs.Screen name="stories" options={{ title: 'Stories' }} />
       <Tabs.Screen name="songs" options={{ title: 'Songs' }} />
       <Tabs.Screen name="books" options={{ title: 'Books' }} />

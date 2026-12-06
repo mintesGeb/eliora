@@ -1,6 +1,8 @@
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
-import React, { createContext, useContext, useRef, useState } from 'react';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import React, { createContext, useContext, useEffect, useRef, useState } from 'react';
+import { isEvening } from './time';
 import { Animated, Platform, Pressable, StyleSheet, Text, View, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -51,9 +53,15 @@ export const R = { sm: 12, md: 18, lg: 24, xl: 32, pill: 999 };
 
 const Ctx = createContext<{ c: Palette; isNight: boolean; toggle: () => void }>({ c: night, isNight: true, toggle: () => {} });
 
+const THEME_KEY = 'eliora.theme.v1';
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [isNight, setNight] = useState(true);
-  return <Ctx.Provider value={{ c: isNight ? night : day, isNight, toggle: () => setNight((v) => !v) }}>{children}</Ctx.Provider>;
+  // Day colors in the daytime, night colors in the evening, unless the parent picked one.
+  const [isNight, setNight] = useState(isEvening());
+  useEffect(() => {
+    AsyncStorage.getItem(THEME_KEY).then((v) => { if (v === 'night' || v === 'day') setNight(v === 'night'); }).catch(() => {});
+  }, []);
+  const toggle = () => setNight((v) => { AsyncStorage.setItem(THEME_KEY, v ? 'day' : 'night').catch(() => {}); return !v; });
+  return <Ctx.Provider value={{ c: isNight ? night : day, isNight, toggle }}>{children}</Ctx.Provider>;
 }
 export const useTheme = () => useContext(Ctx);
 

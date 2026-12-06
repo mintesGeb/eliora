@@ -21,7 +21,7 @@ export function SaveOffline({ storyId }: { storyId: string }) {
           <Text style={{ color: c.text, fontFamily: F.heavy, fontSize: 15 }}>
             {p !== undefined ? `Saving… ${Math.round(p * 100)}%` : saved ? 'Saved on this phone' : 'Save for offline'}
           </Text>
-          <Small>{saved ? 'Plays with no Wi-Fi or data.' : 'For bedtime with weak Wi-Fi, the car or a plane.'}</Small>
+          <Small>{saved ? 'Plays with no Wi-Fi or data.' : 'For weak Wi-Fi, the car or a plane.'}</Small>
         </View>
         {p !== undefined ? <ActivityIndicator color={c.accent} /> : saved ? (
           <Tap label="Remove from this phone" onPress={() => off.remove(storyId)} style={{ padding: 8 }}>

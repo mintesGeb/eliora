@@ -65,9 +65,9 @@ export default function StoryPage() {
                 <ActionCircle primary={!hasAudio} icon="book" label={hasAudio ? 'Read it' : 'Read aloud'} disabled={!story.script} onPress={() => router.push(`/read/${story.id}`)} />
                 <ActionCircle icon="tv-outline" label="Big screen" onPress={() => router.push(`/tv/${story.id}`)} />
               </View>
-              {!hasAudio ? <Small style={{ marginTop: 12 }}>Narration audio is coming soon. Tonight, you can read it aloud and let them imagine it.</Small> : null}
+              {!hasAudio ? <Small style={{ marginTop: 12 }}>Narration audio is coming soon. For now, read it aloud and let them imagine it.</Small> : null}
               <View style={{ marginTop: 20 }}>
-                <Button kind="primary" icon="moon" label="Start bedtime" sub={song ? 'Story, song, talk and pray, goodnight' : 'Story, talk and pray, goodnight'} onPress={() => router.push(`/bedtime/${story.id}`)} />
+                <Button kind="primary" icon="sparkles" label="Story time" sub={song ? 'Story, song, talk and pray, together' : 'Story, talk and pray, together'} onPress={() => router.push(`/story-time/${story.id}`)} />
               </View>
               <SaveOffline storyId={story.id} />
 

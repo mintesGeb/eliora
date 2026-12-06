@@ -9,6 +9,7 @@ import { configureAudio, fadeOutAndPause, Progress } from '@/audio/PicturePlayer
 import { getStory, isPlayable, songs, storyHeroImage, stories, songsForStory } from '@/content/registry';
 import { sampleLimit, type AudioRef } from '@/content/types';
 import { Cover } from '@/ui/cards';
+import { isEvening } from '@/ui/time';
 import { Chip, F, P, R, Screen, Tap, useTheme } from '@/ui/theme';
 
 type Item = { key: string; kind: 'story' | 'song'; title: string; storyId: string; audio: AudioRef; sample: number | null };
@@ -122,7 +123,7 @@ export default function LongListen() {
           {done ? (
             <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 16 }}>
               <Ionicons name="moon" size={18} color={c.accent} />
-              <Text style={{ color: c.accent, fontFamily: F.heavy, fontSize: 16, marginLeft: 8 }}>That's all for tonight. Goodnight!</Text>
+              <Text style={{ color: c.accent, fontFamily: F.heavy, fontSize: 16, marginLeft: 8 }}>{isEvening() ? "That's all for tonight. Goodnight!" : "That's the whole list. Well done!"}</Text>
             </View>
           ) : null}
 

@@ -71,8 +71,8 @@ export default function KidSettings() {
           <Switch value={kid.settings.bookPages} onValueChange={(v) => kid.update({ bookPages: v })} trackColor={{ true: c.accent, false: c.cardHi }} thumbColor="#fff" accessibilityLabel="Book pages" />
         </Panel>
 
-        <Heading style={{ marginTop: 28 }}>Bedtime stop</Heading>
-        <Small style={{ marginTop: 4 }}>Story time ends with a goodnight screen after this long in Kid mode.</Small>
+        <Heading style={{ marginTop: 28 }}>Time limit</Heading>
+        <Small style={{ marginTop: 4 }}>Story time ends with a friendly goodbye screen after this long in Kid mode (goodnight in the evening).</Small>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingVertical: 10 }}>
           {STOPS.map((m) => <Chip key={m} label={m ? `${m} min` : 'No limit'} icon={m ? 'moon-outline' : 'infinite'} active={kid.settings.stopAfterMins === m} onPress={() => kid.update({ stopAfterMins: m })} />)}
         </ScrollView>

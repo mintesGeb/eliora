@@ -5,10 +5,11 @@ import { Modal, Pressable, Text, View } from 'react-native';
 import { useKidMode } from '@/state/kidMode';
 import { PasscodePad } from './PasscodePad';
 import { F } from './theme';
+import { isEvening } from './time';
 
 /** Screens a child may be on in Kid mode. Everything else sends them back to the kid home. */
 export const kidAllowed = (p: string) =>
-  p === '/kid' || p.startsWith('/kid/') || p.startsWith('/listen/') || p.startsWith('/song/') || p.startsWith('/reader/') || p.startsWith('/tv/') || p.startsWith('/bedtime/') || p.startsWith('/say/') || p === '/playlist';
+  p === '/kid' || p.startsWith('/kid/') || p.startsWith('/listen/') || p.startsWith('/song/') || p.startsWith('/reader/') || p.startsWith('/tv/') || p.startsWith('/story-time/') || p.startsWith('/say/') || p === '/playlist';
 
 /**
  * Keeps a child inside Kid mode (any other screen bounces back to the kid home) and shows the
@@ -32,8 +33,8 @@ export function KidGuard() {
       <Modal visible={kid.enabled && kid.timeUp} animationType="fade" onRequestClose={() => {}}>
         <View style={{ flex: 1, backgroundColor: '#07091C', alignItems: 'center', justifyContent: 'center', padding: 28 }}>
           <Ionicons name="moon" size={72} color="#F4C25B" />
-          <Text style={{ color: '#F6EFE2', fontFamily: F.black, fontSize: 34, marginTop: 18, textAlign: 'center' }}>Goodnight!</Text>
-          <Text style={{ color: '#B0AED0', fontFamily: F.semibold, fontSize: 18, marginTop: 8, textAlign: 'center' }}>Story time is over for tonight. Sleep well.</Text>
+          <Text style={{ color: '#F6EFE2', fontFamily: F.black, fontSize: 34, marginTop: 18, textAlign: 'center' }}>{isEvening() ? 'Goodnight!' : 'All done for now!'}</Text>
+          <Text style={{ color: '#B0AED0', fontFamily: F.semibold, fontSize: 18, marginTop: 8, textAlign: 'center' }}>{isEvening() ? 'Story time is over for tonight. Sleep well.' : 'Story time is over. Time to play and explore!'}</Text>
           <Pressable accessibilityRole="button" accessibilityLabel="Grown-ups: press and hold to continue" delayLongPress={900} onLongPress={() => setPad(true)} style={{ position: 'absolute', bottom: 48, padding: 14, flexDirection: 'row', alignItems: 'center' }}>
             <Ionicons name="lock-closed" size={16} color="#6F709C" />
             <Text style={{ color: '#6F709C', fontFamily: F.bold, fontSize: 14, marginLeft: 8 }}>Grown-ups: press and hold</Text>

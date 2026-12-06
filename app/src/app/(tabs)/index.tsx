@@ -5,6 +5,7 @@ import React, { useMemo } from 'react';
 import { ScrollView, Text, useWindowDimensions, View } from 'react-native';
 import { activeSeasonalSets, getSong, getStory, isPlayable, songsForStory, stories } from '@/content/registry';
 import { useLibrary } from '@/state/library';
+import { isEvening } from '@/ui/time';
 import { useSharedRecord } from '@/state/sharedRecord';
 import { HeroCard, HeroPill, Shelf } from '@/ui/cards';
 import { Body, F, Icon, Panel, R, Screen, ScreenTitle, SectionHeader, Small, Tap, useTheme } from '@/ui/theme';
@@ -18,7 +19,7 @@ const greeting = () => {
  * Tonight: one clear suggestion, then what the family can share right now.
  * Locked stories appear as one quiet note, never as price tags.
  */
-export default function Tonight() {
+export default function Home() {
   const { c, isNight, toggle } = useTheme();
   const { entries } = useSharedRecord();
   const lib = useLibrary();
@@ -45,7 +46,7 @@ export default function Tonight() {
       <ScrollView contentContainerStyle={{ paddingBottom: 40, maxWidth: 720, width: '100%', alignSelf: 'center' }}>
         <ScreenTitle
           title={greeting()}
-          sub="What story will you share tonight?"
+          sub={isEvening() ? 'What story will you share tonight?' : 'What story will you share today?'}
           right={
             <View style={{ flexDirection: 'row', gap: 8 }}>
               <Tap onPress={() => router.push('/kid-settings')} label="Kid mode" style={{ height: 46, minWidth: 46, paddingHorizontal: width < 520 ? 0 : 14, borderRadius: 23, backgroundColor: c.card, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: c.border }}>
@@ -64,8 +65,8 @@ export default function Tonight() {
 
         {pick ? (
           <View style={{ paddingHorizontal: 20, marginTop: 16 }}>
-            <HeroCard story={pick} label="Tonight's story" width={W - 40}>
-              <HeroPill primary icon="moon" label="Start bedtime" onPress={() => router.push(`/bedtime/${pick.id}`)} />
+            <HeroCard story={pick} label={isEvening() ? "Tonight's story" : "Today's story"} width={W - 40}>
+              <HeroPill primary icon="sparkles" label="Story time" onPress={() => router.push(`/story-time/${pick.id}`)} />
               {pick.narration ? (
                 <HeroPill icon="play" label="Listen" onPress={() => router.push(`/listen/${pick.id}`)} />
               ) : (
@@ -124,7 +125,7 @@ export default function Tonight() {
 
         {listen.length ? (
           <>
-            <SectionHeader title="Listen tonight" sub="Narration with pictures" action="See all" onAction={() => router.push('/stories')} />
+            <SectionHeader title="Listen now" sub="Narration with pictures" action="See all" onAction={() => router.push('/stories')} />
             <Shelf items={listen} />
           </>
         ) : null}
