@@ -32,10 +32,13 @@ Release rule used by the importer: `published` episodes are **available**; all o
 ## Files from one place (Cloudflare-ready)
 Every picture, audio file and book page is referred to by an **asset key**: its path under `app/assets/`
 (e.g. `books/book-he-is-alive/cover.jpg`). `src/content/assets.ts` resolves keys:
-- `ASSET_BASE_URL = null` in `src/config.ts` → bundled copies (today).
-- `ASSET_BASE_URL = 'https://<your R2 public domain>'` → loaded from Cloudflare R2; then run
-  `python3 scripts/build_asset_map.py --remote` so the app no longer bundles them (small download).
-After adding or changing files in `assets/`, run `python3 scripts/build_asset_map.py`.
+- The app loads them from Cloudflare R2 (bucket `eliora-media`, address in `src/config.ts`) and bundles
+  none of them (`generated/bundled.ts` is empty, made with `scripts/build_asset_map.py --remote`).
+  App download: about 9 MB.
+- Builds made with `EXPO_PUBLIC_ASSET_MODE=bundled` carry their own copies instead; the claude.ai
+  preview uses this because its pages can't load files from other sites.
+- Before launch, switch the R2 address from the r2.dev development URL to a custom domain.
+After adding files to `assets/`, run `python3 scripts/build_asset_map.py --remote` and push; the workflow uploads them.
 `.github/workflows/eliora-app-assets.yml` uploads `assets/{audio,pictures,books}` to R2 on push once the
 R2 secrets are set in GitHub (R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_BUCKET).
 

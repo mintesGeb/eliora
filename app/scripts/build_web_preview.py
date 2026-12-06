@@ -38,8 +38,14 @@ LOADER = """<script>
 def main():
     if OUT.exists():
         shutil.rmtree(OUT)
-    subprocess.run(["npx", "expo", "export", "--platform", "web", "--output-dir", str(OUT)],
-                   cwd=APP, check=True, env={**__import__("os").environ, "CI": "1"})
+    # The claude.ai preview can't load files from other sites, so bundle every asset for it,
+    # then put the app's normal (remote, light) asset map back.
+    subprocess.run([sys.executable, str(APP / "scripts" / "build_asset_map.py")], check=True)
+    try:
+        subprocess.run(["npx", "expo", "export", "--platform", "web", "--output-dir", str(OUT), "--clear"],
+                       cwd=APP, check=True, env={**__import__("os").environ, "CI": "1", "EXPO_PUBLIC_ASSET_MODE": "bundled"})
+    finally:
+        subprocess.run([sys.executable, str(APP / "scripts" / "build_asset_map.py"), "--remote"], check=True)
 
     # Audio: m4a -> mp3, same name otherwise.
     renamed = {}

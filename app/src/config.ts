@@ -1,10 +1,16 @@
 /**
  * App configuration.
  *
- * ASSET_BASE_URL: where pictures, audio and book pages are loaded from.
- *   null  → use the copies bundled inside the app (today).
- *   'https://media.eliora.app' (example) → load every file from Cloudflare R2 by its asset key,
- *   e.g. https://media.eliora.app/books/book-he-is-alive/cover.jpg. Then build the app with
- *   `python3 scripts/build_asset_map.py --remote` so the files are no longer bundled.
+ * ASSET_BASE_URL: where pictures, audio and book pages load from.
+ *   The app loads them from Cloudflare R2 (bucket eliora-media) by asset key, e.g.
+ *   https://pub-25956b5ff30d469bbd56004d9f7139a3.r2.dev/books/book-he-is-alive/cover.jpg
+ *   The R2 address is the bucket's Public Development URL: fine for testing; switch to a custom
+ *   domain (e.g. media.<your domain>) before the app store launch.
+ *
+ *   Builds made with EXPO_PUBLIC_ASSET_MODE=bundled use copies bundled inside the build instead.
+ *   The claude.ai preview needs this (its pages can't load files from other sites); see
+ *   scripts/build_web_preview.py.
  */
-export const ASSET_BASE_URL: string | null = null;
+const R2_PUBLIC_URL = 'https://pub-25956b5ff30d469bbd56004d9f7139a3.r2.dev';
+
+export const ASSET_BASE_URL: string | null = process.env.EXPO_PUBLIC_ASSET_MODE === 'bundled' ? null : R2_PUBLIC_URL;
