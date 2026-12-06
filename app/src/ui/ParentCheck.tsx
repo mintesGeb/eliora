@@ -1,5 +1,5 @@
 import React, { createContext, useCallback, useContext, useState } from 'react';
-import { Linking, Modal, Pressable, Text, View } from 'react-native';
+import { Linking, Modal, Platform, Pressable, Text, View } from 'react-native';
 import { useKidMode } from '@/state/kidMode';
 import { F, useTheme } from './theme';
 
@@ -25,6 +25,7 @@ export function ParentCheckProvider({ children }: { children: React.ReactNode })
   const [pending, setPending] = useState<{ url: string | null; what: string } | null>(null);
   const [sum, setSum] = useState(newSum);
   const [wrong, setWrong] = useState(false);
+  const [blocked, setBlocked] = useState<string | null>(null); // web only: the browser refused to open a new window
 
   const openOutside = useCallback((url: string | null, what: string) => {
     if (kid.enabled) return; // Kid mode: nothing leaves the app
@@ -36,18 +37,34 @@ export function ParentCheckProvider({ children }: { children: React.ReactNode })
   const pick = (n: number) => {
     if (n !== sum.answer) return setWrong(true);
     const p = pending;
+    if (!p?.url) return setPending(null);
+    if (Platform.OS === 'web') {
+      // Some web hosts (like the preview) don't let a page open new windows; show the link instead.
+      const w = window.open(p.url, '_blank'); // no 'noopener': with it, browsers return null even on success
+      if (!w) { setBlocked(p.url); return; }
+      try { w.opener = null; } catch {}
+      setPending(null);
+      return;
+    }
     setPending(null);
-    if (p?.url) Linking.openURL(p.url);
+    Linking.openURL(p.url);
   };
 
   return (
     <Ctx.Provider value={{ openOutside }}>
       {children}
-      <Modal visible={!!pending} transparent animationType="fade" onRequestClose={() => setPending(null)}>
+      <Modal visible={!!pending} transparent animationType="fade" onRequestClose={() => { setPending(null); setBlocked(null); }}>
         <View style={{ flex: 1, backgroundColor: '#000a', justifyContent: 'center', padding: 24 }}>
           <View style={{ backgroundColor: c.card, borderRadius: 32, padding: 26, maxWidth: 480, width: '100%', alignSelf: 'center' }}>
             <Text style={{ color: c.text, fontSize: 24, fontFamily: F.black }}>Ask a grown-up</Text>
-            {pending?.url ? (
+            {blocked ? (
+              <>
+                <Text style={{ color: c.dim, fontSize: 16, lineHeight: 23, fontFamily: F.semibold, marginVertical: 8 }}>
+                  This page can't open links in a new window here. In the app on your phone it opens {pending?.what} directly. You can copy this link instead:
+                </Text>
+                <Text selectable style={{ color: c.text, fontSize: 17, fontFamily: F.bold, padding: 12, borderRadius: 14, borderWidth: 1, borderColor: c.border }}>{blocked}</Text>
+              </>
+            ) : pending?.url ? (
               <>
                 <Text style={{ color: c.dim, fontSize: 16, lineHeight: 23, fontFamily: F.semibold, marginVertical: 8 }}>
                   This opens {pending.what} outside the app. Grown-ups: what is {sum.a} + {sum.b}?
@@ -64,7 +81,7 @@ export function ParentCheckProvider({ children }: { children: React.ReactNode })
             ) : (
               <Text style={{ color: c.dim, fontSize: 16, lineHeight: 23, fontFamily: F.semibold, marginVertical: 8 }}>{pending?.what} isn't available yet. Check back soon.</Text>
             )}
-            <Pressable onPress={() => setPending(null)} style={{ marginTop: 16, minHeight: 52, alignItems: 'center', justifyContent: 'center' }}>
+            <Pressable onPress={() => { setPending(null); setBlocked(null); }} style={{ marginTop: 16, minHeight: 52, alignItems: 'center', justifyContent: 'center' }}>
               <Text style={{ color: c.dim, fontSize: 17, fontFamily: F.bold }}>Close</Text>
             </Pressable>
           </View>

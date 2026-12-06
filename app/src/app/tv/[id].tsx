@@ -36,6 +36,7 @@ export default function BigScreen() {
   const player = useAudioPlayer((source ?? null) as AudioSource);
   const status = useAudioPlayerStatus(player);
   const [help, setHelp] = useState(true);
+  const [manual, setManual] = useState(0); // picture shown when there is no recording
   const [showControls, setShowControls] = useState(true);
   const fade = useRef(new Animated.Value(1)).current;
   const hideTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -52,6 +53,14 @@ export default function BigScreen() {
   useEffect(() => { if (status.playing) wake(); }, [status.playing]);
   useEffect(() => { if (sample && status.playing && status.currentTime >= sample) player.pause(); }, [status.currentTime]);
 
+  const turn = (d: number) => { setManual((m) => Math.max(0, Math.min(pictures.length - 1, m + d))); wake(); };
+  useEffect(() => {
+    if (Platform.OS !== 'web' || source) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'ArrowRight' || e.key === ' ') turn(1); if (e.key === 'ArrowLeft') turn(-1); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [source, pictures.length]);
+
   if (!story || !isPlayable(story.release)) {
     return (
       <View style={{ flex: 1, backgroundColor: '#000', alignItems: 'center', justifyContent: 'center' }}>
@@ -61,9 +70,12 @@ export default function BigScreen() {
     );
   }
 
-  const page = pictures.length && status.duration > 0
-    ? Math.min(pictures.length - 1, Math.floor((status.currentTime / status.duration) * pictures.length))
-    : 0;
+  // With a recording the pictures follow the audio; without one, the grown-up turns them.
+  const page = !source
+    ? Math.min(manual, Math.max(0, pictures.length - 1))
+    : pictures.length && status.duration > 0
+      ? Math.min(pictures.length - 1, Math.floor((status.currentTime / status.duration) * pictures.length))
+      : 0;
   const toggle = () => {
     if (!source) return;
     if (status.playing) player.pause();
@@ -94,12 +106,30 @@ export default function BigScreen() {
             <Text numberOfLines={1} style={{ flex: 1, color: INK, fontFamily: F.black, fontSize: 18, textAlign: 'right' }}>{title}</Text>
           </View>
           <View style={{ position: 'absolute', bottom: 0, left: 0, right: 0, paddingHorizontal: 24, paddingBottom: 24, paddingTop: 12, backgroundColor: 'rgba(0,0,0,0.45)', alignItems: 'center' }}>
-            {source ? <View style={{ width: '100%', maxWidth: 900 }}><Progress current={status.currentTime} duration={status.duration} onSeek={(s) => player.seekTo(s)} /></View> : null}
-            <Pressable accessibilityRole="button" accessibilityLabel={status.playing ? 'Pause' : 'Play'} onPress={toggle} disabled={!source}
-              style={{ width: 76, height: 76, borderRadius: 38, backgroundColor: source ? GOLD : '#444', alignItems: 'center', justifyContent: 'center', marginTop: 8 }}>
-              <Ionicons name={status.playing ? 'pause' : 'play'} size={34} color="#2A1A00" style={{ marginLeft: status.playing ? 0 : 4 }} />
-            </Pressable>
-            {!source ? <Text style={{ color: INK, fontFamily: F.bold, marginTop: 8 }}>The recording is coming soon. You can still show the pictures and tell the story.</Text> : null}
+            {source ? (
+              <>
+                <View style={{ width: '100%', maxWidth: 900 }}><Progress current={status.currentTime} duration={status.duration} onSeek={(s) => player.seekTo(s)} /></View>
+                <Pressable accessibilityRole="button" accessibilityLabel={status.playing ? 'Pause' : 'Play'} onPress={toggle}
+                  style={{ width: 76, height: 76, borderRadius: 38, backgroundColor: GOLD, alignItems: 'center', justifyContent: 'center', marginTop: 8 }}>
+                  <Ionicons name={status.playing ? 'pause' : 'play'} size={34} color="#2A1A00" style={{ marginLeft: status.playing ? 0 : 4 }} />
+                </Pressable>
+              </>
+            ) : (
+              <>
+                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 28 }}>
+                  <Pressable accessibilityRole="button" accessibilityLabel="Previous picture" onPress={() => turn(-1)} disabled={page === 0}
+                    style={{ width: 68, height: 68, borderRadius: 34, backgroundColor: page === 0 ? '#444' : GOLD, alignItems: 'center', justifyContent: 'center' }}>
+                    <Ionicons name="chevron-back" size={32} color="#2A1A00" />
+                  </Pressable>
+                  <Text style={{ color: INK, fontFamily: F.black, fontSize: 18, minWidth: 70, textAlign: 'center' }}>{pictures.length ? `${page + 1} / ${pictures.length}` : ''}</Text>
+                  <Pressable accessibilityRole="button" accessibilityLabel="Next picture" onPress={() => turn(1)} disabled={page >= pictures.length - 1}
+                    style={{ width: 68, height: 68, borderRadius: 34, backgroundColor: page >= pictures.length - 1 ? '#444' : GOLD, alignItems: 'center', justifyContent: 'center' }}>
+                    <Ionicons name="chevron-forward" size={32} color="#2A1A00" />
+                  </Pressable>
+                </View>
+                <Text style={{ color: INK, fontFamily: F.bold, marginTop: 10, textAlign: 'center' }}>No recording yet: read the story aloud and turn the pictures.</Text>
+              </>
+            )}
           </View>
         </Animated.View>
       ) : null}
