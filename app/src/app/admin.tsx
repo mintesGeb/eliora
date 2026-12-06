@@ -76,12 +76,13 @@ function StatusRow({ label, kind, slug, release, set, hasAudio = true }: { label
   const { c } = useTheme();
   const admin = useAdmin();
   const [busy, setBusy] = useState(false);
+  const [full, setFull] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   const [date, setDate] = useState(release.state === 'comingSoon' ? release.releaseDate ?? '' : '');
   const run = async (p: Promise<string | null>) => { setBusy(true); setErr(null); setErr(await p); setBusy(false); };
   const pill = (on: boolean, text: string, onPress: () => void) => (
     <Pressable accessibilityRole="button" accessibilityState={{ selected: on }} onPress={onPress}
-      style={{ paddingVertical: 6, paddingHorizontal: 12, borderRadius: R.pill, borderWidth: 1, borderColor: on ? c.accent : c.border, backgroundColor: on ? c.accentSoft : 'transparent' }}>
+      style={{ flexShrink: 0, paddingVertical: 6, paddingHorizontal: 10, borderRadius: R.pill, borderWidth: 1, borderColor: on ? c.accent : c.border, backgroundColor: on ? c.accentSoft : 'transparent' }}>
       <Text style={{ color: on ? c.accent : c.dim, fontFamily: F.heavy, fontSize: 13 }}>{text}</Text>
     </Pressable>
   );
@@ -89,16 +90,19 @@ function StatusRow({ label, kind, slug, release, set, hasAudio = true }: { label
 
   return (
     <View style={{ marginTop: 10 }}>
-      <View style={{ flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
-        <Text style={{ color: c.dim, fontFamily: F.bold, fontSize: 14, minWidth: 120, flexShrink: 1 }} numberOfLines={1}>{label}</Text>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+        <Pressable accessibilityRole="button" accessibilityLabel={`${label}. Tap to show the full name`} onPress={() => setFull((f) => !f)} onLongPress={() => setFull(true)} style={{ flex: 1, minWidth: 0 }}>
+          <Text style={{ color: c.dim, fontFamily: F.bold, fontSize: 14 }} numberOfLines={full ? undefined : 1} ellipsizeMode="tail">{label}</Text>
+        </Pressable>
+        {busy ? <ActivityIndicator color={c.accent} style={{ width: 24 }} /> : null}
         {pill(!soon, 'Available', () => run(admin.setStatus(kind, slug, 'available')))}
         {pill(soon, 'Coming soon', () => run(admin.setStatus(kind, slug, 'comingSoon', date)))}
-        {busy ? <ActivityIndicator color={c.accent} /> : set ? (
-          <Pressable accessibilityRole="button" onPress={() => run(admin.resetStatus(kind, slug))} style={{ padding: 4 }}>
-            <Text style={{ color: c.faint, fontFamily: F.bold, fontSize: 13, textDecorationLine: 'underline' }}>Set here · Reset</Text>
-          </Pressable>
-        ) : null}
       </View>
+      {set ? (
+        <Pressable accessibilityRole="button" onPress={() => run(admin.resetStatus(kind, slug))} style={{ alignSelf: 'flex-end', paddingTop: 4, paddingHorizontal: 2 }}>
+          <Text style={{ color: c.faint, fontFamily: F.bold, fontSize: 12 }}>Set here · <Text style={{ textDecorationLine: 'underline' }}>Reset</Text></Text>
+        </Pressable>
+      ) : null}
       {soon ? (
         <TextInput value={date} onChangeText={setDate} onEndEditing={() => run(admin.setStatus(kind, slug, 'comingSoon', date))}
           placeholder="Date shown to families, e.g. Dec 24 (optional)" placeholderTextColor={c.faint}
