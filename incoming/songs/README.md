@@ -7,7 +7,7 @@ number helps, for example `01 Little Stone, Big God.mp3`.
 Claude imports them into the app (app/assets/audio/<story>/song.m4a), uploads them to storage and
 then clears this folder.
 
-Still needed (2026-12-06): 01 Little Stone, Big God and 22 Keep My Eyes on Jesus. Songs 2-21 are in the app.
+Still needed: the audio of 01 Little Stone, Big God and 22 Keep My Eyes on Jesus. Songs 2-21 and the words of 1 and 2 are in the app.
 
 01 Little Stone, Big God (David and Goliath)
 02 Two by Two (Noah's Ark)

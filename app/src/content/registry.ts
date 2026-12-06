@@ -33,7 +33,7 @@ export const songs: Song[] = (songsJson as Song[]).map((g) => {
   const story = stories.find((s) => s.id === g.storyId);
   const o = story ? overrides[story.slug] ?? {} : {};
   const { release: _base, ...rest } = g;
-  return withRelease({ ...rest, title: o.songTitle ?? g.title, subtitle: o.songSubtitle ?? null, audio: asset(o.song) },
+  return withRelease({ ...rest, title: o.songTitle ?? g.title, subtitle: o.songSubtitle ?? null, audio: asset(o.song), lyrics: o.songLyrics ?? g.lyrics },
     itemKey('song', story?.slug ?? g.storyId), o.songRelease ?? o.release ?? g.release) as Song;
 });
 
