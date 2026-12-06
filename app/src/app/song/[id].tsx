@@ -10,7 +10,7 @@ import { useParentCheck } from '@/ui/ParentCheck';
 import { Button, F, Heading, P, Panel, Screen, useTheme } from '@/ui/theme';
 import { useReleases } from '@/state/admin';
 
-/** A story's song, audio only, with the same still pictures. Lyrics below for singing along. */
+/** A story's song, audio only, with the same still pictures; Words shows the lyrics, following along. */
 export default function SongScreen() {
   useReleases();
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -33,16 +33,11 @@ export default function SongScreen() {
           sampleSeconds={sampleLimit(song.release)}
           title={song.title}
           subtitle={[song.subtitle && `“${song.subtitle}”`, story && `Song for ${story.title}`].filter(Boolean).join(' · ') || undefined}
-          missingAudioNote="The recording is coming soon. Sing it together from the words below."
+          missingAudioNote="The recording is coming soon. Sing it together from the words."
           onStart={() => record({ itemId: song.id, kind: 'song', how: 'sang' })}
           resumeId={song.id}
+          lyrics={song.lyrics}
         />
-        {song.lyrics ? (
-          <Panel style={{ marginTop: 24 }}>
-            <Heading>Sing along</Heading>
-            {song.lyrics.map((v, i) => <Text key={i} style={{ color: c.text, fontFamily: F.semibold, fontSize: 18, lineHeight: 27, marginTop: 12 }}>{v}</Text>)}
-          </Panel>
-        ) : null}
         {story && !kid.enabled ? <View style={{ marginTop: 16 }}><Button icon="book" label={`The story: ${story.title}`} onPress={() => router.push(`/story/${story.id}`)} /></View> : null}
         {story ? <View style={{ marginTop: 10 }}><Button kind="ghost" icon="tv-outline" label="Show it on the big screen" onPress={() => router.push(`/tv/${story.id}?song=1`)} /></View> : null}
       </ScrollView>

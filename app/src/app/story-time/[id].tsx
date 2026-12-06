@@ -136,15 +136,11 @@ export default function StoryTime() {
               sampleSeconds={sampleLimit(song.release)}
               title={song.title}
               subtitle={`Song for ${story.title}`}
-              missingAudioNote="No recording yet: sing it together from the words below."
+              missingAudioNote="No recording yet: sing it together from the words."
               onStart={() => record({ itemId: song.id, kind: 'song', how: 'sang' })}
               onFinish={() => setCountdown(NEXT_IN)}
+              lyrics={song.lyrics}
             />
-            {!song.audio && song.lyrics ? (
-              <View style={{ marginTop: 18 }}>
-                {song.lyrics.map((v, i) => <Text key={i} style={{ color: c.text, fontFamily: F.semibold, fontSize: 18, lineHeight: 27, marginTop: 10 }}>{v}</Text>)}
-              </View>
-            ) : null}
             <NextUp label={nextLabel} />
           </>
         ) : null}
