@@ -11,12 +11,16 @@ import { StatusBar } from 'expo-status-bar';
 import React from 'react';
 import { View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { KidModeProvider, useKidMode } from '@/state/kidMode';
 import { SharedRecordProvider } from '@/state/sharedRecord';
+import { KidGuard } from '@/ui/KidGuard';
 import { ParentCheckProvider } from '@/ui/ParentCheck';
 import { F, ThemeProvider, useTheme } from '@/ui/theme';
 
 function Inner() {
   const { c, isNight } = useTheme();
+  const kid = useKidMode();
+  if (!kid.ready) return <View style={{ flex: 1, backgroundColor: c.bg }} />;
   return (
     <>
       <StatusBar style={isNight ? 'light' : 'dark'} />
@@ -33,6 +37,7 @@ function Inner() {
       >
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
       </Stack>
+      <KidGuard />
     </>
   );
 }
@@ -43,11 +48,13 @@ export default function RootLayout() {
   return (
     <SafeAreaProvider>
       <ThemeProvider>
-        <SharedRecordProvider>
-          <ParentCheckProvider>
-            <Inner />
-          </ParentCheckProvider>
-        </SharedRecordProvider>
+        <KidModeProvider>
+          <SharedRecordProvider>
+            <ParentCheckProvider>
+              <Inner />
+            </ParentCheckProvider>
+          </SharedRecordProvider>
+        </KidModeProvider>
       </ThemeProvider>
     </SafeAreaProvider>
   );

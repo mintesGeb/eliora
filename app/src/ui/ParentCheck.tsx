@@ -1,5 +1,6 @@
 import React, { createContext, useCallback, useContext, useState } from 'react';
 import { Linking, Modal, Pressable, Text, View } from 'react-native';
+import { useKidMode } from '@/state/kidMode';
 import { F, useTheme } from './theme';
 
 /**
@@ -20,15 +21,17 @@ function newSum() {
 
 export function ParentCheckProvider({ children }: { children: React.ReactNode }) {
   const { c } = useTheme();
+  const kid = useKidMode();
   const [pending, setPending] = useState<{ url: string | null; what: string } | null>(null);
   const [sum, setSum] = useState(newSum);
   const [wrong, setWrong] = useState(false);
 
   const openOutside = useCallback((url: string | null, what: string) => {
+    if (kid.enabled) return; // Kid mode: nothing leaves the app
     setSum(newSum());
     setWrong(false);
     setPending({ url, what });
-  }, []);
+  }, [kid.enabled]);
 
   const pick = (n: number) => {
     if (n !== sum.answer) return setWrong(true);

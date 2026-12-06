@@ -6,6 +6,7 @@ import { Animated, Image, Platform, Pressable, Text, useWindowDimensions, View }
 import { configureAudio, Progress } from '@/audio/PicturePlayer';
 import { getStory, isPlayable, picturesFor, songsForStory } from '@/content/registry';
 import { sampleLimit } from '@/content/types';
+import { useKidMode } from '@/state/kidMode';
 import { useParentCheck } from '@/ui/ParentCheck';
 import { Cover } from '@/ui/cards';
 import { F } from '@/ui/theme';
@@ -31,6 +32,7 @@ export default function BigScreen() {
   const pictures = story ? picturesFor(story.id) : [];
   const { width, height } = useWindowDimensions();
   const { openOutside } = useParentCheck();
+  const kid = useKidMode();
   const player = useAudioPlayer((source ?? null) as AudioSource);
   const status = useAudioPlayerStatus(player);
   const [help, setHelp] = useState(true);
@@ -117,7 +119,7 @@ export default function BigScreen() {
               style={{ marginTop: 22, height: 56, borderRadius: 28, backgroundColor: GOLD, alignItems: 'center', justifyContent: 'center' }}>
               <Text style={{ color: '#2A1A00', fontFamily: F.black, fontSize: 17 }}>{source ? 'Start' : 'Show the pictures'}</Text>
             </Pressable>
-            {youtube ? (
+            {youtube && !kid.enabled ? (
               <Pressable accessibilityRole="button" accessibilityLabel="Watch the video on YouTube instead" onPress={() => openOutside(youtube, 'YouTube')} style={{ marginTop: 14, alignItems: 'center', padding: 8 }}>
                 <Text style={{ color: '#9C9BBE', fontFamily: F.bold, fontSize: 15, textDecorationLine: 'underline' }}>Prefer the video? Watch it on YouTube</Text>
               </Pressable>
