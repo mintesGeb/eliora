@@ -23,8 +23,10 @@ export default function ReadIt() {
   useEffect(() => { if (story && open) record({ itemId: story.id, kind: 'story', how: 'read' }); }, [story?.id]);
   if (!story?.script || !open) return <Screen style={{ padding: 16 }}><P>This story is on its way.</P></Screen>;
 
+  // Grandpa's porch greeting is for the narrated version; a parent reading aloud starts at the story.
+  const script = /^hello,? friends/i.test(story.script[0] ?? '') ? story.script.slice(1) : story.script;
   const pics = picturesFor(story.id);
-  const picIndex = pics.length ? Math.min(pics.length - 1, Math.floor((para / story.script.length) * pics.length)) : 0;
+  const picIndex = pics.length ? Math.min(pics.length - 1, Math.floor((para / script.length) * pics.length)) : 0;
   const text = '#d9c9a3';
 
   return (
@@ -39,12 +41,12 @@ export default function ReadIt() {
         onScroll={(e) => {
           const { contentOffset, contentSize } = e.nativeEvent;
           const frac = contentOffset.y / Math.max(contentSize.height - 400, 1);
-          setPara(Math.max(0, Math.min(story.script!.length - 1, Math.floor(frac * story.script!.length))));
+          setPara(Math.max(0, Math.min(script.length - 1, Math.floor(frac * script.length))));
         }}
       >
         <Text style={{ color: '#F4C25B', fontFamily: F.black, fontSize: 12, letterSpacing: 1.2 }}>READ ALOUD</Text>
         <Text style={{ color: text, fontFamily: F.black, fontSize: 28, lineHeight: 33, marginTop: 4, marginBottom: 18 }}>{story.title}</Text>
-        {story.script.map((p, i) => (
+        {script.map((p, i) => (
           <Text key={i} style={{ color: text, fontFamily: F.semibold, fontSize: size, lineHeight: size * 1.55, marginBottom: size }}>{p}</Text>
         ))}
       </ScrollView>
