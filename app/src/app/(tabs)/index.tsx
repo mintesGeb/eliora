@@ -11,11 +11,10 @@ import { useSharedRecord } from '@/state/sharedRecord';
 import { HeroCard, HeroPill, Shelf } from '@/ui/cards';
 import { Body, F, Icon, Panel, R, Screen, ScreenTitle, SectionHeader, Small, Tap, useTheme } from '@/ui/theme';
 import { useReleases } from '@/state/admin';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { HomeMenuButton } from '@/ui/HomeMenu';
+import { SeasonStrip } from '@/ui/SeasonStrip';
 
-const greeting = () => {
-  const h = new Date().getHours();
-  return h < 5 ? 'Good night' : h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
-};
 
 /**
  * Tonight: one clear suggestion, then what the family can share right now.
@@ -23,7 +22,8 @@ const greeting = () => {
  */
 export default function Home() {
   useReleases();
-  const { c, isNight, toggle } = useTheme();
+  const { c } = useTheme();
+  const insets = useSafeAreaInsets();
   const { entries } = useSharedRecord();
   const lib = useLibrary();
   const { width } = useWindowDimensions();
@@ -45,46 +45,17 @@ export default function Home() {
   const sharedSongs = new Set(entries.filter((e) => e.kind === 'song').map((e) => e.itemId)).size;
 
   return (
-    <Screen top>
+    <Screen>
       <ScrollView contentContainerStyle={{ paddingBottom: 40, maxWidth: 720, width: '100%', alignSelf: 'center' }}>
-        <View style={{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: 20, paddingTop: 8, paddingBottom: 12 }}>
-          <Image source={require('../../../assets/icon.png')} style={{ width: 34, height: 34, borderRadius: 9 }} accessibilityLabel="Eliora" />
-          <Text style={{ flex: 1, color: c.text, fontFamily: F.black, fontSize: 22, marginLeft: 10 }}>Eliora</Text>
-          <View style={{ flexDirection: 'row', gap: 8 }}>
-            <Tap onPress={() => router.push('/kid-settings')} label="Kid mode" style={{ height: 44, minWidth: 44, paddingHorizontal: width < 520 ? 0 : 14, borderRadius: 22, backgroundColor: c.card, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: c.border }}>
-              <Icon name="happy-outline" size={21} />
-              {width < 520 ? null : <Text style={{ color: c.text, fontFamily: F.bold, fontSize: 14, marginLeft: 6 }}>Kid mode</Text>}
-            </Tap>
-            <Tap onPress={() => router.push('/account')} label="Account" style={{ width: 44, height: 44, borderRadius: 22, backgroundColor: c.card, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: c.border }}>
-              <Icon name="person-outline" size={21} />
-            </Tap>
-            <Tap onPress={toggle} label={isNight ? 'Switch to day mode' : 'Switch to night mode'} style={{ width: 44, height: 44, borderRadius: 22, backgroundColor: c.card, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: c.border }}>
-              <Icon name={isNight ? 'sunny-outline' : 'moon-outline'} size={22} />
-            </Tap>
-          </View>
-        </View>
-
+        {/* The picture runs up under the status bar; no app name or icon row above it. */}
+        {!pick ? <View style={{ height: insets.top + 64 }} /> : null}
         {pick ? (
           <HeroCard edge story={pick} label={isEvening() ? "Tonight's story" : "Today's story"} width={Math.min(width, 720)}>
             <HeroPill primary icon="play" label="Story time" onPress={() => router.push(`/story-time/${pick.id}`)} />
           </HeroCard>
         ) : null}
 
-        {activeSeasonalSets().map(({ set, stories: list }) => {
-          const ready = list.filter((s) => isPlayable(s.release));
-          const waiting = list.length - ready.length;
-          return (
-            <View key={set.id}>
-              <SectionHeader title={set.title} />
-              {ready.length ? <Shelf items={ready} /> : null}
-              {waiting > 0 ? (
-                <Text style={{ paddingHorizontal: 20, marginTop: ready.length ? 10 : 0, color: c.dim, fontFamily: F.bold, fontSize: 15 }}>
-                  {ready.length ? `${waiting} more coming soon` : 'Coming soon'}
-                </Text>
-              ) : null}
-            </View>
-          );
-        })}
+        {activeSeasonalSets().map(({ set, stories: list }) => <SeasonStrip key={set.id} set={set} stories={list} />)}
 
         {(() => {
           const going = Object.entries(lib.positions)
@@ -129,6 +100,9 @@ export default function Home() {
           <StreakBlocks days={lib.days} today={localDay()} width={Math.min(width, 720) - 40} />
         </View>
       </ScrollView>
+      {/* A soft fade under the status bar so the clock stays readable over pictures and while scrolling. */}
+      <LinearGradient pointerEvents="none" colors={[c.bg, c.bg + '00']} style={{ position: 'absolute', left: 0, right: 0, top: 0, height: insets.top + 18 }} />
+      <View style={{ position: 'absolute', top: insets.top + 6, right: 16 }}><HomeMenuButton /></View>
     </Screen>
   );
 }
