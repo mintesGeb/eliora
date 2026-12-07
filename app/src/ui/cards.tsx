@@ -135,18 +135,37 @@ export function BookCover({ book, width = 140, onPress }: { book: Book; width?: 
 }
 
 /** Wide hero: big art with title and actions laid over a soft fade. */
-export function HeroCard({ story, label, width, children, edge }: { story: Story; label: string; width: number; children?: React.ReactNode; /** Full width, square corners, fading into the page. */ edge?: boolean }) {
+export function HeroCard({ story, label, width, children, edge }: { story: Story; label: string; width: number; children?: React.ReactNode; /** Full width, square corners, fading into the page; text below the picture. */ edge?: boolean }) {
   const { c } = useTheme();
   const screenH = useWindowDimensions().height;
   // Tall on phones; on tablets and in landscape keep it to about half the screen.
   const h = Math.round(Math.min(width * 0.78, Math.max(280, screenH * 0.52)));
+  if (edge) {
+    // The picture fades into the page; the title and buttons sit on the page under it, so they
+    // read the same in day and night colours whatever the picture looks like.
+    return (
+      <View>
+        <Tap onPress={() => router.push(`/story/${story.id}`)} label={story.title}>
+          <Cover story={story} wide width={width} height={Math.round(h * 0.82)} radius={0} iconScale={0.28}>
+            <LinearGradient colors={['rgba(0,0,0,0)', c.bg]} locations={[0.6, 1]} style={{ flex: 1 }} />
+          </Cover>
+        </Tap>
+        <View style={{ paddingHorizontal: 20, marginTop: 4 }}>
+          <Text style={{ color: c.dim, fontFamily: F.bold, fontSize: 15 }}>{label}</Text>
+          <Text numberOfLines={2} style={{ color: c.text, fontFamily: F.black, fontSize: 30, lineHeight: 34, marginTop: 2 }}>{story.title}</Text>
+          {story.passage ? <Text style={{ color: c.dim, fontFamily: F.semibold, fontSize: 14, marginTop: 2 }}>{story.passage}</Text> : null}
+          {children ? <View style={{ flexDirection: 'row', marginTop: 14 }}>{children}</View> : null}
+        </View>
+      </View>
+    );
+  }
   return (
     <Tap onPress={() => router.push(`/story/${story.id}`)} label={story.title}>
-      <Cover story={story} wide width={width} height={h} radius={edge ? 0 : R.xl} iconScale={0.28}>
-        <LinearGradient colors={edge ? ['rgba(8,10,30,0)', 'rgba(8,10,30,0.35)', c.bg] : ['rgba(8,10,30,0)', 'rgba(8,10,30,0.25)', 'rgba(8,10,30,0.92)']} locations={edge ? [0.25, 0.62, 1] : [0, 0.4, 1]} style={{ flex: 1, justifyContent: 'flex-end', padding: 20 }}>
-          {edge ? <Text style={{ color: c.dim, fontFamily: F.bold, fontSize: 15 }}>{label}</Text> : <Text style={{ color: '#F4C25B', fontFamily: F.black, fontSize: 12, letterSpacing: 1.2 }}>{label.toUpperCase()}</Text>}
-          <Text numberOfLines={2} style={{ color: edge ? c.text : WHITE, fontFamily: F.black, fontSize: 30, lineHeight: 34, marginTop: 4 }}>{story.title}</Text>
-          {story.passage ? <Text style={{ color: edge ? c.dim : 'rgba(255,248,236,0.8)', fontFamily: F.semibold, fontSize: 14, marginTop: 2 }}>{story.passage}</Text> : null}
+      <Cover story={story} wide width={width} height={h} radius={R.xl} iconScale={0.28}>
+        <LinearGradient colors={['rgba(8,10,30,0)', 'rgba(8,10,30,0.25)', 'rgba(8,10,30,0.92)']} locations={[0, 0.4, 1]} style={{ flex: 1, justifyContent: 'flex-end', padding: 20 }}>
+          <Text style={{ color: '#F4C25B', fontFamily: F.black, fontSize: 12, letterSpacing: 1.2 }}>{label.toUpperCase()}</Text>
+          <Text numberOfLines={2} style={{ color: WHITE, fontFamily: F.black, fontSize: 30, lineHeight: 34, marginTop: 4 }}>{story.title}</Text>
+          {story.passage ? <Text style={{ color: 'rgba(255,248,236,0.8)', fontFamily: F.semibold, fontSize: 14, marginTop: 2 }}>{story.passage}</Text> : null}
           {children ? <View style={{ flexDirection: 'row', marginTop: 14 }}>{children}</View> : null}
         </LinearGradient>
       </Cover>
