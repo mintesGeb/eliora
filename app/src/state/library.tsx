@@ -1,12 +1,13 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import React, { createContext, useContext, useEffect, useRef, useState } from 'react';
+import { localDay } from '@/ui/StreakBlocks';
 
 /**
  * The family's own library on this device: favorite stories, and where each recording was
  * paused so it can pick up there next time. Nothing about the child is recorded.
  */
 type Position = { t: number; d: number; at: string };
-type Data = { favorites: string[]; positions: Record<string, Position>; listenOnly: boolean; showLyrics: boolean };
+type Data = { favorites: string[]; positions: Record<string, Position>; listenOnly: boolean; showLyrics: boolean; /** Days the family opened Eliora (YYYY-MM-DD), for the block board. */ days: string[] };
 const KEY = 'eliora.library.v1';
 
 type Api = Data & {
@@ -30,11 +31,16 @@ export const useLibrary = () => {
 };
 
 export function LibraryProvider({ children }: { children: React.ReactNode }) {
-  const [data, setData] = useState<Data>({ favorites: [], positions: {}, listenOnly: false, showLyrics: false });
+  const [data, setData] = useState<Data>({ favorites: [], positions: {}, listenOnly: false, showLyrics: false, days: [] });
   const latest = useRef(data);
   latest.current = data;
   useEffect(() => {
-    AsyncStorage.getItem(KEY).then((v) => v && setData({ favorites: [], positions: {}, listenOnly: false, showLyrics: false, ...JSON.parse(v) })).catch(() => {});
+    AsyncStorage.getItem(KEY).then((v) => {
+      const saved: Data = { favorites: [], positions: {}, showLyrics: false, days: [], ...(v ? JSON.parse(v) : {}), listenOnly: false /* Listen is chosen per session: the app opens on pictures */ };
+      const today = localDay();
+      // Opening the app today drops today's block on the board.
+      write(saved.days.includes(today) ? saved : { ...saved, days: [...saved.days, today].slice(-400) });
+    }).catch(() => {});
   }, []);
   const write = (next: Data) => { setData(next); AsyncStorage.setItem(KEY, JSON.stringify(next)).catch(() => {}); };
 

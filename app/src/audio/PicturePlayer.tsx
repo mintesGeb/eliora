@@ -90,7 +90,7 @@ export function SleepChip({ mins, onPress, inline }: { mins: number; onPress: ()
  * Audio + still pictures. Pictures change like turning pages, spread evenly across
  * the audio. Never video, never animation (design principle 0b).
  */
-export function PicturePlayer({ source, pictures, story, title, subtitle, onFinish, onStart, missingAudioNote, sampleSeconds, autoPlay, resumeId, onProgress }: {
+export function PicturePlayer({ source, pictures, story, title, subtitle, onFinish, onStart, missingAudioNote, sampleSeconds, autoPlay, resumeId, onProgress, edge }: {
   source: AudioRef;
   pictures: Img[];
   story?: Story;
@@ -107,6 +107,8 @@ export function PicturePlayer({ source, pictures, story, title, subtitle, onFini
   resumeId?: string;
   /** Playback position, for a page that shows the song's words elsewhere (LyricsSection). */
   onProgress?: (current: number, duration: number) => void;
+  /** Picture full width with square corners (the page has 20px side padding). */
+  edge?: boolean;
 }) {
   const { c } = useTheme();
   const player = useAudioPlayer((source ?? null) as AudioSource);
@@ -169,7 +171,11 @@ export function PicturePlayer({ source, pictures, story, title, subtitle, onFini
 
   return (
     <View style={{ alignItems: 'center', alignSelf: 'center', width: W }}>
-      <PictureFrame pictures={pictures} index={page} width={W} story={story} />
+      {edge ? (
+        <View style={{ marginHorizontal: -20 }}><PictureFrame pictures={pictures} index={page} width={Math.min(width, 640)} story={story} edge /></View>
+      ) : (
+        <PictureFrame pictures={pictures} index={page} width={W} story={story} />
+      )}
       {listen.canChange && pictures.length ? (
         <View style={{ marginTop: 14 }}>
           <ViewSwitch hasWords={false} value={listen.on ? 'listen' : 'picture'} onChange={(v) => listen.set(v === 'listen')} />

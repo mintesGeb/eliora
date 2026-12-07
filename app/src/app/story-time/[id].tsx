@@ -110,6 +110,7 @@ export default function StoryTime() {
           <>
             <PicturePlayer
               key="story"
+              edge
               autoPlay
               source={story.narration ?? null}
               pictures={pictures}
@@ -132,6 +133,7 @@ export default function StoryTime() {
           <>
             <PicturePlayer
               key="song"
+              edge
               autoPlay
               source={song.audio ?? null}
               pictures={pictures}

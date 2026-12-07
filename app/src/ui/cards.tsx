@@ -14,8 +14,8 @@ const WHITE = '#FFF8EC';
 export function Cover({ story, art, width, height, radius = R.lg, iconScale = 0.4, children, style, wide }: {
   story?: Story; art?: Art; wide?: boolean; width: number | `${number}%`; height: number; radius?: number; iconScale?: number; children?: React.ReactNode; style?: StyleProp<ViewStyle>;
 }) {
-  // Wide boxes use a scene from the story itself; cards and thumbnails use the book's title page.
-  const pic = story ? (wide ? storyHeroImage(story) : storyCoverImage(story)) : undefined;
+  // Clean Krea art (no printed book text under the badges); the book's title page only as a fallback.
+  const pic = story ? (storyHeroImage(story) ?? storyCoverImage(story)) : undefined;
   const a = art ?? (story ? storyArt(story) : bookArt(null));
   const iconSize = Math.round(Math.min(typeof width === 'number' ? width : height, height) * iconScale);
   return (
@@ -135,17 +135,18 @@ export function BookCover({ book, width = 140, onPress }: { book: Book; width?: 
 }
 
 /** Wide hero: big art with title and actions laid over a soft fade. */
-export function HeroCard({ story, label, width, children }: { story: Story; label: string; width: number; children?: React.ReactNode }) {
+export function HeroCard({ story, label, width, children, edge }: { story: Story; label: string; width: number; children?: React.ReactNode; /** Full width, square corners, fading into the page. */ edge?: boolean }) {
+  const { c } = useTheme();
   const screenH = useWindowDimensions().height;
   // Tall on phones; on tablets and in landscape keep it to about half the screen.
   const h = Math.round(Math.min(width * 0.78, Math.max(280, screenH * 0.52)));
   return (
     <Tap onPress={() => router.push(`/story/${story.id}`)} label={story.title}>
-      <Cover story={story} wide width={width} height={h} radius={R.xl} iconScale={0.28}>
-        <LinearGradient colors={['rgba(8,10,30,0)', 'rgba(8,10,30,0.25)', 'rgba(8,10,30,0.92)']} locations={[0, 0.4, 1]} style={{ flex: 1, justifyContent: 'flex-end', padding: 20 }}>
-          <Text style={{ color: '#F4C25B', fontFamily: F.black, fontSize: 12, letterSpacing: 1.2 }}>{label.toUpperCase()}</Text>
-          <Text numberOfLines={2} style={{ color: WHITE, fontFamily: F.black, fontSize: 30, lineHeight: 34, marginTop: 4 }}>{story.title}</Text>
-          {story.passage ? <Text style={{ color: 'rgba(255,248,236,0.8)', fontFamily: F.semibold, fontSize: 14, marginTop: 2 }}>{story.passage}</Text> : null}
+      <Cover story={story} wide width={width} height={h} radius={edge ? 0 : R.xl} iconScale={0.28}>
+        <LinearGradient colors={edge ? ['rgba(8,10,30,0)', 'rgba(8,10,30,0.35)', c.bg] : ['rgba(8,10,30,0)', 'rgba(8,10,30,0.25)', 'rgba(8,10,30,0.92)']} locations={edge ? [0.25, 0.62, 1] : [0, 0.4, 1]} style={{ flex: 1, justifyContent: 'flex-end', padding: 20 }}>
+          {edge ? <Text style={{ color: c.dim, fontFamily: F.bold, fontSize: 15 }}>{label}</Text> : <Text style={{ color: '#F4C25B', fontFamily: F.black, fontSize: 12, letterSpacing: 1.2 }}>{label.toUpperCase()}</Text>}
+          <Text numberOfLines={2} style={{ color: edge ? c.text : WHITE, fontFamily: F.black, fontSize: 30, lineHeight: 34, marginTop: 4 }}>{story.title}</Text>
+          {story.passage ? <Text style={{ color: edge ? c.dim : 'rgba(255,248,236,0.8)', fontFamily: F.semibold, fontSize: 14, marginTop: 2 }}>{story.passage}</Text> : null}
           {children ? <View style={{ flexDirection: 'row', marginTop: 14 }}>{children}</View> : null}
         </LinearGradient>
       </Cover>
@@ -155,10 +156,11 @@ export function HeroCard({ story, label, width, children }: { story: Story; labe
 
 /** Small pill used inside the hero (on dark art, so fixed colours). */
 export function HeroPill({ icon, label, primary, onPress }: { icon: IconName; label: string; primary?: boolean; onPress: () => void }) {
+  const { c } = useTheme();
   return (
-    <Tap onPress={onPress} label={label} style={{ flexDirection: 'row', alignItems: 'center', height: 46, paddingHorizontal: 18, borderRadius: R.pill, marginRight: 10, backgroundColor: primary ? '#F4C25B' : 'rgba(255,248,236,0.16)' }}>
-      <Ionicons name={icon} size={18} color={primary ? '#2A1A00' : WHITE} />
-      <Text style={{ color: primary ? '#2A1A00' : WHITE, fontFamily: F.heavy, fontSize: 15, marginLeft: 8 }}>{label}</Text>
+    <Tap onPress={onPress} label={label} style={{ flexDirection: 'row', alignItems: 'center', height: 46, paddingHorizontal: 18, borderRadius: R.pill, marginRight: 10, backgroundColor: primary ? '#F4C25B' : c.card, borderWidth: primary ? 0 : 1, borderColor: c.border }}>
+      <Ionicons name={icon} size={18} color={primary ? '#2A1A00' : c.text} />
+      <Text style={{ color: primary ? '#2A1A00' : c.text, fontFamily: F.heavy, fontSize: 15, marginLeft: 8 }}>{label}</Text>
     </Tap>
   );
 }

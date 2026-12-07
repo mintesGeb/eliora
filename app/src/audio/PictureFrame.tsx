@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { Ionicons } from '@expo/vector-icons';
+import { LinearGradient } from 'expo-linear-gradient';
 import { Animated, Image, Platform, Text, View } from 'react-native';
 import { useListenMode } from '@/state/listenMode';
 import type { Story } from '@/content/types';
@@ -12,7 +13,7 @@ import { F, R, useTheme } from '@/ui/theme';
  * Stories without pictures yet show their book's cover art instead. In Listen mode it shows a
  * calm, still card instead of the pictures.
  */
-export function PictureFrame({ pictures, index, width, story }: { pictures: Img[]; index: number; width: number; story?: Story }) {
+export function PictureFrame({ pictures, index, width, story, edge }: { pictures: Img[]; index: number; width: number; story?: Story; /** Full width, square corners, fading into the page at the bottom. */ edge?: boolean }) {
   const { c } = useTheme();
   const height = Math.round(width * 0.66);
   const fade = useRef(new Animated.Value(1)).current;
@@ -22,10 +23,12 @@ export function PictureFrame({ pictures, index, width, story }: { pictures: Img[
   }, [index]);
 
   const listen = useListenMode();
-  const frame = { width, height, borderRadius: R.xl, shadowColor: c.shadow, shadowOpacity: 0.35, shadowRadius: 24, shadowOffset: { width: 0, height: 10 } };
+  const radius = edge ? 0 : R.xl;
+  const frame = edge ? { width, height } : { width, height, borderRadius: radius, shadowColor: c.shadow, shadowOpacity: 0.35, shadowRadius: 24, shadowOffset: { width: 0, height: 10 } };
+  const fadeOut = edge ? <LinearGradient pointerEvents="none" colors={['rgba(0,0,0,0)', c.bg]} locations={[0.6, 1]} style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: height * 0.45 }} /> : null;
   if (listen.on) {
     return (
-      <View style={[frame, { backgroundColor: c.card, borderWidth: 1, borderColor: c.border, alignItems: 'center', justifyContent: 'center', padding: 20 }]}
+      <View style={[frame, { backgroundColor: c.card, borderWidth: edge ? 0 : 1, borderColor: c.border, alignItems: 'center', justifyContent: 'center', padding: 20 }]}
         accessibilityLabel="Listen mode: no pictures, just listen">
         <View style={{ width: 84, height: 84, borderRadius: 42, backgroundColor: c.accentSoft, alignItems: 'center', justifyContent: 'center' }}>
           <Ionicons name="ear-outline" size={40} color={c.accent} />
@@ -38,13 +41,15 @@ export function PictureFrame({ pictures, index, width, story }: { pictures: Img[
   if (!pictures.length) {
     return (
       <View style={frame}>
-        <Cover story={story} width={width} height={height} radius={R.xl} iconScale={0.32} />
+        <Cover story={story} width={width} height={height} radius={radius} iconScale={0.32} />
+        {fadeOut}
       </View>
     );
   }
   return (
     <Animated.View style={[frame, { opacity: fade }]}>
-      <Image source={pictures[index]} style={{ width, height, borderRadius: R.xl }} resizeMode="cover" accessibilityIgnoresInvertColors />
+      <Image source={pictures[index]} style={{ width, height, borderRadius: radius }} resizeMode="cover" accessibilityIgnoresInvertColors />
+      {fadeOut}
     </Animated.View>
   );
 }
