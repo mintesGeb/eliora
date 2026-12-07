@@ -79,13 +79,9 @@ export const picturesFor = (storyId: string): Img[] => {
  * (scripts/make_covers.py), and failing that
  * without a pick use the first picture spread from the printed book.
  */
-const SCENE_COVER: Record<string, number> = {
-  '38-jairus-daughter': 19, // Jesus raises the little girl
-  '39-jesus-is-baptized': 18, // the dove and the light over Jesus
-  '40-boy-jesus-temple': 16, // boy Jesus with the teachers
-  '41-jesus-washes-feet': 11, // Jesus washing feet
-  '42-sower-and-seeds': 6, // the sower in the field
-};
+// Covers from episode video scenes are no longer used: 38-42's video scenes were made in ChatGPT and
+// don't match the Krea book art, so those stories use book-art covers like the rest.
+const SCENE_COVER: Record<string, number> = {};
 export const storyHeroImage = (story: Story): Img | undefined => {
   const set = story.pictureSetId ? pictureSets[story.pictureSetId] : undefined;
   const pick = story.pictureSetId ? pictureCovers[story.pictureSetId] ?? SCENE_COVER[story.pictureSetId] : undefined;
