@@ -49,7 +49,7 @@ export const overrides: Record<string, StoryOverride> = {
   '18-jesus-blesses-the-children': { songTitle: 'Let the Children Come', song: 'audio/18-jesus-blesses-the-children/song.m4a', songRelease: { state: 'available' } },
   '19-pauls-shipwreck': { songTitle: 'Safe in the Storm', song: 'audio/19-pauls-shipwreck/song.m4a', songRelease: { state: 'available' } },
   '20-blind-bartimaeus': { songTitle: 'Jesus Hears Me', song: 'audio/20-blind-bartimaeus/song.m4a', songRelease: { state: 'available' } },
-  '21-ten-thankful-friends': { songTitle: 'Thank You, Jesus', song: 'audio/21-ten-thankful-friends/song.m4a', songRelease: { state: 'available' } },
+  '21-ten-thankful-friends': { songTitle: 'Thank You, Jesus', narration: 'audio/21-ten-thankful-friends/narration.m4a', song: 'audio/21-ten-thankful-friends/song.m4a', songRelease: { state: 'available' } },
 
   // Songs 23-37: audio taken from the song videos on the media branch (vids/epNN_song.mp4).
   // Songs 18-21, 23-37 and 47 play now while their stories stay locked (MG, 2026-12-06).
