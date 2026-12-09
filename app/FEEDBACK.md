@@ -8,7 +8,7 @@ Status: **logged** → **building** → **done**. Show him a preview before publ
 
 ## 1. Search everywhere, plus the menu on every page (logged 2026-12-08)
 
-**Status:** logged
+**Status:** done (2026-12-09). Search opens its own page. It matches names, passages, memory lines and song lyrics.
 
 **Search**
 - The app now has a lot of content, and every list page needs search.
