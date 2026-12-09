@@ -10,6 +10,7 @@ import { useKidMode } from '@/state/kidMode';
 import { useParentCheck } from '@/ui/ParentCheck';
 import { Cover } from '@/ui/cards';
 import { F } from '@/ui/theme';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 const INK = '#F6EFE2';
 const GOLD = '#F4C25B';
@@ -31,6 +32,7 @@ export default function BigScreen() {
   const sample = story ? (isSong && song ? sampleLimit(song.release) : sampleLimit(story.release)) : null;
   const pictures = story ? picturesFor(story.id) : [];
   const { width, height } = useWindowDimensions();
+  const insets = useSafeAreaInsets();
   const { openOutside } = useParentCheck();
   const kid = useKidMode();
   const player = useAudioPlayer((source ?? null) as AudioSource);
@@ -42,6 +44,11 @@ export default function BigScreen() {
   const hideTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => { configureAudio(); }, []);
+  // Fetch every picture ahead, so changing pictures never waits on the network.
+  useEffect(() => {
+    pictures.forEach((p) => { const uri = (p as { uri?: string })?.uri; if (uri && /^https?:/.test(uri)) Image.prefetch(uri).catch(() => {}); });
+  }, [story?.id]);
+  const [shown, setShown] = useState(0); // last picture that finished loading
   const wake = () => {
     setShowControls(true);
     Animated.timing(fade, { toValue: 1, duration: 200, useNativeDriver: Platform.OS !== 'web' }).start();
@@ -50,6 +57,12 @@ export default function BigScreen() {
       Animated.timing(fade, { toValue: 0, duration: 600, useNativeDriver: Platform.OS !== 'web' }).start(() => setShowControls(false));
     }, 4000);
   };
+  const hide = () => {
+    if (hideTimer.current) clearTimeout(hideTimer.current);
+    Animated.timing(fade, { toValue: 0, duration: 250, useNativeDriver: Platform.OS !== 'web' }).start(() => setShowControls(false));
+  };
+  /** A tap on the picture shows the controls, or hides them if they're showing. */
+  const tapPicture = () => (showControls ? hide() : wake());
   useEffect(() => { if (status.playing) wake(); }, [status.playing]);
   useEffect(() => { if (sample && status.playing && status.currentTime >= sample) player.pause(); }, [status.currentTime]);
 
@@ -88,9 +101,13 @@ export default function BigScreen() {
   return (
     <View style={{ flex: 1, backgroundColor: '#000' }}>
       <Stack.Screen options={{ headerShown: false }} />
-      <Pressable style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }} onPress={wake} accessibilityLabel="Show controls">
+      <Pressable style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }} onPress={tapPicture} accessibilityLabel={showControls ? 'Hide controls' : 'Show controls'}>
         {pictures.length ? (
-          <Image source={pictures[page]} style={{ width, height }} resizeMode="contain" accessibilityLabel={`${story.title}, picture ${page + 1}`} />
+          <View style={{ width, height }}>
+            {/* The picture already on screen stays underneath until the next one has loaded. */}
+            {shown !== page && pictures[shown] ? <Image source={pictures[shown]} style={{ position: 'absolute', width, height }} resizeMode="contain" /> : null}
+            <Image key={page} source={pictures[page]} onLoad={() => setShown(page)} style={{ position: 'absolute', width, height }} resizeMode="contain" accessibilityLabel={`${story.title}, picture ${page + 1}`} />
+          </View>
         ) : (
           <Cover story={story} width={Math.min(width, height * 1.5)} height={Math.min(height, width / 1.5)} radius={0} iconScale={0.3} />
         )}
@@ -98,14 +115,14 @@ export default function BigScreen() {
 
       {showControls ? (
         <Animated.View style={{ position: 'absolute', left: 0, right: 0, top: 0, bottom: 0, opacity: fade }} pointerEvents="box-none">
-          <View style={{ position: 'absolute', top: 0, left: 0, right: 0, padding: 20, flexDirection: 'row', alignItems: 'center', backgroundColor: 'rgba(0,0,0,0.45)' }}>
+          <View style={{ position: 'absolute', top: 0, left: 0, right: 0, paddingTop: insets.top + 8, paddingBottom: 14, paddingLeft: Math.max(insets.left, 16), paddingRight: Math.max(insets.right, 20), flexDirection: 'row', alignItems: 'center', backgroundColor: 'rgba(0,0,0,0.45)' }}>
             <Pressable accessibilityRole="button" accessibilityLabel="Back to phone" onPress={() => { player.pause(); router.back(); }} style={{ flexDirection: 'row', alignItems: 'center', padding: 8 }}>
               <Ionicons name="phone-portrait-outline" size={20} color={INK} />
               <Text style={{ color: INK, fontFamily: F.bold, fontSize: 15, marginLeft: 8 }}>Back to phone</Text>
             </Pressable>
             <Text numberOfLines={1} style={{ flex: 1, color: INK, fontFamily: F.black, fontSize: 18, textAlign: 'right' }}>{title}</Text>
           </View>
-          <View style={{ position: 'absolute', bottom: 0, left: 0, right: 0, paddingHorizontal: 24, paddingBottom: 24, paddingTop: 12, backgroundColor: 'rgba(0,0,0,0.45)', alignItems: 'center' }}>
+          <View style={{ position: 'absolute', bottom: 0, left: 0, right: 0, paddingHorizontal: 24, paddingBottom: Math.max(insets.bottom, 12) + 12, paddingTop: 12, backgroundColor: 'rgba(0,0,0,0.45)', alignItems: 'center' }}>
             {source ? (
               <>
                 <View style={{ width: '100%', maxWidth: 900 }}><Progress current={status.currentTime} duration={status.duration} onSeek={(s) => player.seekTo(s)} /></View>
