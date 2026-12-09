@@ -3,7 +3,8 @@ import { router } from 'expo-router';
 import { LinearGradient } from 'expo-linear-gradient';
 import React, { useState } from 'react';
 import { Image, ScrollView, Text, View, type StyleProp, type ViewStyle, useWindowDimensions } from 'react-native';
-import { bookCoverImage, isPlayable, releaseLabel, storyCoverImage, storyForSong, storyHeroImage } from '@/content/registry';
+import { bookCoverImage, isPlayable, releaseLabel, storyCoverImage, storyForSong, storyFramedImage, storyHeroImage } from '@/content/registry';
+import { useFraming } from '@/state/framing';
 import type { Book, Song, Story } from '@/content/types';
 import { bookArt, storyArt, type Art } from './art';
 import { F, R, Tap, useTheme, type IconName } from './theme';
@@ -11,16 +12,21 @@ import { F, R, Tap, useTheme, type IconName } from './theme';
 const WHITE = '#FFF8EC';
 
 /** Art box: the story's first picture if it has one, otherwise its book's colour and icon. Never moving. */
-export function Cover({ story, art, width, height, radius = R.lg, iconScale = 0.4, children, style, wide }: {
+export function Cover({ story, art, width, height, radius = R.lg, iconScale = 0.4, children, style, wide, focus }: {
+  /** Framing to show instead of the saved one (the framing tool's live preview). */
+  focus?: number;
   story?: Story; art?: Art; wide?: boolean; width: number | `${number}%`; height: number; radius?: number; iconScale?: number; children?: React.ReactNode; style?: StyleProp<ViewStyle>;
 }) {
   // Clean Krea art (no printed book text under the badges); the book's title page only as a fallback.
+  const framed = story ? storyFramedImage(story) : undefined;
   const pic = story ? (storyHeroImage(story) ?? storyCoverImage(story)) : undefined;
   const a = art ?? (story ? storyArt(story) : bookArt(null));
   const iconSize = Math.round(Math.min(typeof width === 'number' ? width : height, height) * iconScale);
   return (
     <View style={[{ width, height, borderRadius: radius, overflow: 'hidden' }, style]}>
-      {pic ? (
+      {framed && story ? (
+        <FramedPicture slug={story.slug} {...framed} focus={focus} />
+      ) : pic ? (
         <Image source={pic} style={{ width: '100%', height: '100%' }} resizeMode="cover" />
       ) : (
         <LinearGradient colors={a.colors} start={{ x: 0.1, y: 0 }} end={{ x: 0.9, y: 1 }} style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
@@ -29,6 +35,27 @@ export function Cover({ story, art, width, height, radius = R.lg, iconScale = 0.
         </LinearGradient>
       )}
       {children ? <View style={{ position: 'absolute', left: 0, right: 0, top: 0, bottom: 0 }}>{children}</View> : null}
+    </View>
+  );
+}
+
+/**
+ * A full-height picture filling its frame, moved up or down to the admin's framing for this story
+ * (0 shows the top of the picture, 1 the bottom). Also used by the framing tool itself.
+ */
+export function FramedPicture({ slug, img, w, h, focus }: { slug: string; img: React.ComponentProps<typeof Image>['source']; w: number; h: number; focus?: number }) {
+  const { focusFor } = useFraming();
+  const [box, setBox] = useState<{ fw: number; fh: number } | null>(null);
+  const y = focus ?? focusFor(slug);
+  let style: object = { width: '100%', height: '100%' };
+  if (box) {
+    const scale = Math.max(box.fw / w, box.fh / h);
+    const rw = w * scale, rh = h * scale;
+    style = { position: 'absolute', width: rw, height: rh, left: (box.fw - rw) / 2, top: -(rh - box.fh) * y };
+  }
+  return (
+    <View style={{ flex: 1 }} onLayout={(e) => setBox({ fw: e.nativeEvent.layout.width, fh: e.nativeEvent.layout.height })}>
+      <Image source={img} style={style} resizeMode="cover" />
     </View>
   );
 }

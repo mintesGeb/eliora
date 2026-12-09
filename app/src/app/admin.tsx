@@ -1,15 +1,17 @@
 import { Ionicons } from '@expo/vector-icons';
-import { Stack } from 'expo-router';
+import { Stack, router } from 'expo-router';
 import React, { useEffect, useMemo, useState } from 'react';
 import { ActivityIndicator, Modal, Pressable, ScrollView, Text, TextInput, View } from 'react-native';
 import { itemKey } from '@/content/releaseControl';
-import { songsForStory, stories } from '@/content/registry';
+import { songsForStory, stories, storyFramedImage } from '@/content/registry';
+import { useFraming } from '@/state/framing';
+import { Cover } from '@/ui/cards';
 import type { Release } from '@/content/types';
 import { useAdmin } from '@/state/admin';
 import { useAuth } from '@/state/auth';
-import { Body, Chip, Display, F, Panel, R, Screen, Small, useTheme } from '@/ui/theme';
+import { Body, Chip, Display, F, Panel, R, Screen, Small, Tap, useTheme } from '@/ui/theme';
 
-type Tab = 'content' | 'parents';
+type Tab = 'content' | 'pictures' | 'parents';
 
 /**
  * Admin: set which stories and songs are out (for every family, no app update needed), and manage
@@ -37,11 +39,45 @@ export default function Admin() {
         <Display>Manage Eliora</Display>
         <View style={{ flexDirection: 'row', marginTop: 14 }}>
           <Chip label="Stories & songs" icon="albums-outline" active={tab === 'content'} onPress={() => setTab('content')} />
+          <Chip label="Pictures" icon="crop-outline" active={tab === 'pictures'} onPress={() => setTab('pictures')} />
           <Chip label="Parents" icon="people-outline" active={tab === 'parents'} onPress={() => setTab('parents')} />
         </View>
-        {tab === 'content' ? <ContentTab /> : <ParentsTab />}
+        {tab === 'content' ? <ContentTab /> : tab === 'pictures' ? <PicturesTab /> : <ParentsTab />}
       </ScrollView>
     </Screen>
+  );
+}
+
+/** Every story's picture as it sits in its frame; tap one to move it up or down. */
+function PicturesTab() {
+  const { c } = useTheme();
+  const fr = useFraming();
+  const [boxW, setBoxW] = useState(0);
+  const cols = boxW >= 620 ? 3 : 2;
+  const cw = Math.floor((boxW - (cols - 1) * 12) / cols);
+  const list = stories.filter((s) => storyFramedImage(s));
+  return (
+    <>
+      <Small style={{ marginTop: 12 }}>
+        Tap a picture to set where it sits in its frame, so faces, hands and the action don't get cut. Changes reach every family within a few minutes.
+      </Small>
+      <View onLayout={(e) => setBoxW(Math.floor(e.nativeEvent.layout.width))} style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12, marginTop: 14 }}>
+        {boxW > 0 && list.map((s) => (
+          <View key={s.id} style={{ width: cw }}>
+          <Tap label={`Frame ${s.title}`} onPress={() => router.push(`/framing/${s.id}`)}>
+            <Cover story={s} width={cw} height={Math.round(cw * 0.64)} radius={R.md}>
+              {fr.framing[s.slug] !== undefined ? (
+                <View style={{ position: 'absolute', top: 6, right: 6, backgroundColor: c.accent, borderRadius: R.pill, paddingHorizontal: 8, paddingVertical: 3 }}>
+                  <Text style={{ color: '#2A1A00', fontFamily: F.black, fontSize: 11 }}>SET</Text>
+                </View>
+              ) : null}
+            </Cover>
+            <Text numberOfLines={1} style={{ color: c.text, fontFamily: F.heavy, fontSize: 14, marginTop: 6 }}>{s.slug.slice(0, 2)}  {s.title}</Text>
+          </Tap>
+          </View>
+        ))}
+      </View>
+    </>
   );
 }
 

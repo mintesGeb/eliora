@@ -1,6 +1,6 @@
 import storiesJson from './generated/stories.json';
 import songsJson from './generated/songs.json';
-import { storyCovers } from './generated/covers';
+import { storyCovers, storyCoversFull } from './generated/covers';
 import { pictureCovers, pictureSets } from './generated/pictures';
 import { bookPages, type BookStoryPages } from './generated/bookPages';
 import { books, packs } from './books';
@@ -89,6 +89,18 @@ export const storyHeroImage = (story: Story): Img | undefined => {
   const cut = storyCovers[story.slug];
   if (cut) return asset(cut) ?? undefined;
   return assetList(bookPagesFor(story)?.spreads)[0] ?? storyCoverImage(story);
+};
+
+/**
+ * The story's picture at full page height, when its hero picture is book art (not a scene set),
+ * so it can be moved up or down in any frame to the admin's chosen framing.
+ */
+export const storyFramedImage = (story: Story): { img: Img; w: number; h: number } | undefined => {
+  const pick = story.pictureSetId ? pictureCovers[story.pictureSetId] ?? SCENE_COVER[story.pictureSetId] : undefined;
+  if (pick !== undefined) return undefined;
+  const f = storyCoversFull[story.slug];
+  const img = f ? asset(f.key) : undefined;
+  return f && img ? { img, w: f.w, h: f.h } : undefined;
 };
 
 /** Portrait cover for cards: the story's title page from the printed book. */

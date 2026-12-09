@@ -12,6 +12,7 @@ import React, { useEffect } from 'react';
 import { View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { AdminProvider, useAdmin } from '@/state/admin';
+import { FramingProvider } from '@/state/framing';
 import { AuthProvider, useAuth } from '@/state/auth';
 import { KidModeProvider, useKidMode } from '@/state/kidMode';
 import { LibraryProvider } from '@/state/library';
@@ -75,6 +76,7 @@ export default function RootLayout() {
       <ThemeProvider>
         <AuthProvider>
         <AdminProvider>
+        <FramingProvider>
           <KidModeProvider>
             <OfflineProvider>
             <LibraryProvider>
@@ -86,6 +88,7 @@ export default function RootLayout() {
             </LibraryProvider>
             </OfflineProvider>
           </KidModeProvider>
+        </FramingProvider>
         </AdminProvider>
         </AuthProvider>
       </ThemeProvider>
