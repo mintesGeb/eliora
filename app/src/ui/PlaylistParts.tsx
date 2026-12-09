@@ -6,16 +6,25 @@ import { KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, Text, Tex
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { getSong, isPlayable } from '@/content/registry';
 import type { Song } from '@/content/types';
+import { useKidMode } from '@/state/kidMode';
 import { usePlaylists, type Playlist } from '@/state/playlists';
 import { F, R, Tap, useTheme } from './theme';
 
-/** The songs of a playlist that can be played now, in its order. */
-export const playlistSongs = (p: Playlist): Song[] =>
-  p.songIds.map((id) => getSong(id)).filter((g): g is Song => !!g && isPlayable(g.release));
+/** The songs of a playlist that can be played now, in its order (in Kid mode, only songs of stories the child may see). */
+export const playlistSongs = (p: Playlist, allowedStory?: (storyId: string) => boolean): Song[] =>
+  p.songIds.map((id) => getSong(id)).filter((g): g is Song => !!g && isPlayable(g.release) && (!allowedStory || allowedStory(g.storyId)));
+
+/** In Kid mode with hand-picked stories, which stories' songs the child may hear; otherwise undefined (all). */
+export function useKidSongFilter(): ((storyId: string) => boolean) | undefined {
+  const kid = useKidMode();
+  if (!kid.enabled || kid.settings.shelf === 'all') return undefined;
+  const picked = new Set(kid.settings.picked);
+  return (storyId) => picked.has(storyId);
+}
 
 /** Square gradient tile for a playlist: icon, name, number of songs. */
 export function PlaylistTile({ list, width = 150 }: { list: Playlist; width?: number }) {
-  const n = playlistSongs(list).length;
+  const n = playlistSongs(list, useKidSongFilter()).length;
   return (
     <Tap onPress={() => router.push(`/playlists/${list.id}`)} label={`${list.name}, ${n} songs`} style={{ width }}>
       <LinearGradient colors={list.colors} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ width, height: width, borderRadius: R.lg, padding: 14, justifyContent: 'space-between' }}>

@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useAudioPlayer, useAudioPlayerStatus, type AudioSource } from 'expo-audio';
 import { Stack, useLocalSearchParams } from 'expo-router';
 import { usePlaylists } from '@/state/playlists';
-import { playlistSongs } from '@/ui/PlaylistParts';
+import { playlistSongs, useKidSongFilter } from '@/ui/PlaylistParts';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { FlatList, ScrollView, Text, useWindowDimensions, View } from 'react-native';
 import { LightsOut } from '@/audio/LightsOut';
@@ -55,8 +55,9 @@ export default function LongListen() {
   const { list: listId } = useLocalSearchParams<{ list?: string }>();
   const pl = usePlaylists();
   const plist = listId ? pl.get(listId) : undefined;
+  const kidFilter = useKidSongFilter();
   const queue = useMemo(
-    () => (plist ? playlistSongs(plist).filter((g) => g.audio).map(songItem) : buildQueue(mode)),
+    () => (plist ? playlistSongs(plist, kidFilter).filter((g) => g.audio).map(songItem) : buildQueue(mode)),
     [mode, plist?.id, plist?.songIds.join(',')],
   );
   const [i, setI] = useState(0);

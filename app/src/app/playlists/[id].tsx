@@ -8,7 +8,8 @@ import { storyForSong } from '@/content/registry';
 import { useReleases } from '@/state/admin';
 import { usePlaylists } from '@/state/playlists';
 import { Cover } from '@/ui/cards';
-import { NameSheet, playlistSongs } from '@/ui/PlaylistParts';
+import { NameSheet, playlistSongs, useKidSongFilter } from '@/ui/PlaylistParts';
+import { useKidMode } from '@/state/kidMode';
 import { Body, F, R, Screen, Small, Tap, useTheme } from '@/ui/theme';
 
 /** One playlist: its songs, Play all, and (for the family's own) rename and delete. */
@@ -21,6 +22,8 @@ export default function PlaylistPage() {
   const list = pl.get(id);
   const [renaming, setRenaming] = useState(false);
   const [confirm, setConfirm] = useState(false);
+  const kid = useKidMode();
+  const kidFilter = useKidSongFilter();
 
   if (!list) {
     return (
@@ -30,8 +33,9 @@ export default function PlaylistPage() {
       </Screen>
     );
   }
-  const items = playlistSongs(list);
-  const canEdit = list.kind !== 'default';
+  const items = playlistSongs(list, kidFilter);
+  // In Kid mode a child can play a playlist but not change it.
+  const canEdit = list.kind !== 'default' && !kid.enabled;
   const withAudio = items.filter((g) => g.audio).length;
 
   return (
@@ -79,7 +83,7 @@ export default function PlaylistPage() {
             );
           })}
 
-          {list.kind !== 'favorites' ? (
+          {list.kind !== 'favorites' && !kid.enabled ? (
             <View style={{ marginTop: 26, flexDirection: 'row', flexWrap: 'wrap', gap: 18 }}>
               {list.kind === 'own' ? (
                 <Tap onPress={() => setRenaming(true)} label="Rename playlist" style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 8 }}>

@@ -3,6 +3,8 @@ import { router, Stack } from 'expo-router';
 import React, { useEffect, useState } from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 import { getBook, isPlayable, songs, stories } from '@/content/registry';
+import { usePlaylists } from '@/state/playlists';
+import { PlaylistTile, playlistSongs, useKidSongFilter } from '@/ui/PlaylistParts';
 import type { Story } from '@/content/types';
 import { useKidMode } from '@/state/kidMode';
 import { useLibrary } from '@/state/library';
@@ -43,6 +45,10 @@ export default function KidHome() {
   const tiles = allowed.map((s) => ({ s, to: kidTarget(s, settings.bookPages) })).filter((t) => t.to) as { s: Story; to: string }[];
   const allowedIds = new Set(allowed.map((s) => s.id));
   const songTiles = songs.filter((g) => allowedIds.has(g.storyId) && isPlayable(g.release) && (g.audio || g.lyrics));
+  // Favorites and playlists, each with at least one song the child may hear.
+  const pl = usePlaylists();
+  const kidFilter = useKidSongFilter();
+  const kidLists = pl.lists.filter((l) => playlistSongs(l, kidFilter).length > 0);
 
   return (
     <Screen>
@@ -98,6 +104,15 @@ export default function KidHome() {
             ))}
           </View>
         )}
+
+        {kidLists.length ? (
+          <>
+            <Text style={{ color: c.text, fontFamily: F.black, fontSize: 24, marginTop: 28, marginBottom: 12, paddingHorizontal: 20 }}>Playlists</Text>
+            <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: 20, gap: 14 }}>
+              {kidLists.map((l) => <PlaylistTile key={l.id} list={l} />)}
+            </ScrollView>
+          </>
+        ) : null}
 
         {songTiles.length ? (
           <>
