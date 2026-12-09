@@ -310,14 +310,19 @@
   "sha256": "b5da5aac69b46ac9b9717a88770ef7c867017834ad454fbf7c7e1491bcd37ef2"
  },
  {
+  "key": "audio/33-palm-sunday/narration.m4a",
+  "bytes": 3209930,
+  "sha256": "b5608a6bc7c93892bf2f355df3a70b5e9049dea2424a920766159e88631407ca"
+ },
+ {
   "key": "audio/33-palm-sunday/song.m4a",
   "bytes": 2507295,
   "sha256": "6ba3d9af81e95dc623040c93d1ced4fbd62ea66fd2bdc3796fc02d909d5accfc"
  },
  {
   "key": "audio/34-four-friends-and-the-roof/narration.m4a",
-  "bytes": 3603807,
-  "sha256": "ac3f49170d48bdee035cc7c2aebcd7e4126c05bf201acb5eaa7a0d1e59549bbd"
+  "bytes": 3821461,
+  "sha256": "1d5649de26175faaf46f1269b3b8099c358d573d8738725f89e4690057704606"
  },
  {
   "key": "audio/34-four-friends-and-the-roof/song.m4a",
@@ -326,8 +331,8 @@
  },
  {
   "key": "audio/35-he-is-alive/narration.m4a",
-  "bytes": 3346766,
-  "sha256": "a6b05282e081f4f24919ab0e3c97608c935a39470e8e51c29dc06959237ce7ff"
+  "bytes": 3627509,
+  "sha256": "82f0eeae3cf945136d0f59e49e88fc1b36a944270b5671d365fb0b7d4657ea7e"
  },
  {
   "key": "audio/35-he-is-alive/song.m4a",
@@ -336,8 +341,8 @@
  },
  {
   "key": "audio/36-jesus-calls-the-fishermen/narration.m4a",
-  "bytes": 3973417,
-  "sha256": "b3bc53203cd63fabf9020d21a7daf200d96103a2e88569ddb7c03585e28dcf68"
+  "bytes": 4165300,
+  "sha256": "734221ed91fc026f113fe03d973042a95af1efa9e1a97d4608a19133938decfb"
  },
  {
   "key": "audio/36-jesus-calls-the-fishermen/song.m4a",
