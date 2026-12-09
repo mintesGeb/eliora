@@ -12,9 +12,14 @@ import { F, R, Tap, useTheme, type IconName } from './theme';
 const WHITE = '#FFF8EC';
 
 /** Art box: the story's first picture if it has one, otherwise its book's colour and icon. Never moving. */
-export function Cover({ story, art, width, height, radius = R.lg, iconScale = 0.4, children, style, wide, focus }: {
+export function Cover({ story, art, width, height, radius = R.lg, iconScale = 0.4, children, style, wide, focus, extendUp = 0 }: {
   /** Framing to show instead of the saved one (the framing tool's live preview). */
   focus?: number;
+  /**
+   * Extra room above the frame (e.g. behind the status bar) where the picture carries on upward,
+   * so it can fade into the top of the screen. The framed part stays exactly where it was.
+   */
+  extendUp?: number;
   story?: Story; art?: Art; wide?: boolean; width: number | `${number}%`; height: number; radius?: number; iconScale?: number; children?: React.ReactNode; style?: StyleProp<ViewStyle>;
 }) {
   // Clean Krea art (no printed book text under the badges); the book's title page only as a fallback.
@@ -22,19 +27,23 @@ export function Cover({ story, art, width, height, radius = R.lg, iconScale = 0.
   const pic = story ? (storyHeroImage(story) ?? storyCoverImage(story)) : undefined;
   const a = art ?? (story ? storyArt(story) : bookArt(null));
   const iconSize = Math.round(Math.min(typeof width === 'number' ? width : height, height) * iconScale);
+  const coverBg = useTheme().c.bg;
   return (
-    <View style={[{ width, height, borderRadius: radius, overflow: 'hidden' }, style]}>
+    <View style={[{ width, height: height + extendUp, borderRadius: radius, overflow: 'hidden' }, style]}>
       {framed && story ? (
-        <FramedPicture slug={story.slug} {...framed} focus={focus} />
+        <FramedPicture slug={story.slug} {...framed} focus={focus} frameH={extendUp ? height : undefined} extendUp={extendUp} />
       ) : pic ? (
-        <Image source={pic} style={{ width: '100%', height: '100%' }} resizeMode="cover" />
+        <>
+          <Image source={pic} style={{ width: '100%', height, marginTop: extendUp }} resizeMode="cover" />
+          {extendUp ? <LinearGradient pointerEvents="none" colors={[coverBg, coverBg + '00']} style={{ position: 'absolute', left: 0, right: 0, top: extendUp - 1, height: 64 }} /> : null}
+        </>
       ) : (
         <LinearGradient colors={a.colors} start={{ x: 0.1, y: 0 }} end={{ x: 0.9, y: 1 }} style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
           <View style={{ position: 'absolute', width: iconSize * 2.2, height: iconSize * 2.2, borderRadius: iconSize * 1.1, backgroundColor: 'rgba(255,255,255,0.08)' }} />
           <Ionicons name={a.icon} size={iconSize} color="rgba(255,248,236,0.88)" />
         </LinearGradient>
       )}
-      {children ? <View style={{ position: 'absolute', left: 0, right: 0, top: 0, bottom: 0 }}>{children}</View> : null}
+      {children ? <View style={{ position: 'absolute', left: 0, right: 0, top: extendUp, bottom: 0 }}>{children}</View> : null}
     </View>
   );
 }
@@ -43,19 +52,28 @@ export function Cover({ story, art, width, height, radius = R.lg, iconScale = 0.
  * A full-height picture filling its frame, moved up or down to the admin's framing for this story
  * (0 shows the top of the picture, 1 the bottom). Also used by the framing tool itself.
  */
-export function FramedPicture({ slug, img, w, h, focus }: { slug: string; img: React.ComponentProps<typeof Image>['source']; w: number; h: number; focus?: number }) {
+export function FramedPicture({ slug, img, w, h, focus, frameH, extendUp = 0 }: { slug: string; img: React.ComponentProps<typeof Image>['source']; w: number; h: number; focus?: number; /** Height of the framed band when the box is taller (extendUp). */ frameH?: number; extendUp?: number }) {
   const { focusFor } = useFraming();
   const [box, setBox] = useState<{ fw: number; fh: number } | null>(null);
   const y = focus ?? focusFor(slug);
+  const { c } = useTheme();
   let style: object = { width: '100%', height: '100%' };
+  let edgeTop: number | null = null;
   if (box) {
-    const scale = Math.max(box.fw / w, box.fh / h);
+    // Size and place the picture for the framed band, then shift it down by the extra room above,
+    // so the band stays put and whatever of the picture lies above it fills that room.
+    const bandH = frameH ?? box.fh;
+    const scale = Math.max(box.fw / w, bandH / h);
     const rw = w * scale, rh = h * scale;
-    style = { position: 'absolute', width: rw, height: rh, left: (box.fw - rw) / 2, top: -(rh - box.fh) * y };
+    const top = extendUp - (rh - bandH) * y;
+    style = { position: 'absolute', width: rw, height: rh, left: (box.fw - rw) / 2, top };
+    // When the picture runs out before the top of the extra room, blend its top edge into the page.
+    if (extendUp && top > 0) edgeTop = top;
   }
   return (
     <View style={{ flex: 1 }} onLayout={(e) => setBox({ fw: e.nativeEvent.layout.width, fh: e.nativeEvent.layout.height })}>
       <Image source={img} style={style} resizeMode="cover" />
+      {edgeTop !== null ? <LinearGradient pointerEvents="none" colors={[c.bg, c.bg + '00']} style={{ position: 'absolute', left: 0, right: 0, top: edgeTop - 1, height: 64 }} /> : null}
     </View>
   );
 }
@@ -162,7 +180,7 @@ export function BookCover({ book, width = 140, onPress }: { book: Book; width?: 
 }
 
 /** Wide hero: big art with title and actions laid over a soft fade. */
-export function HeroCard({ story, label, width, children, edge }: { story: Story; label: string; width: number; children?: React.ReactNode; /** Full width, square corners, fading into the page; text below the picture. */ edge?: boolean }) {
+export function HeroCard({ story, label, width, children, edge, extendUp = 0 }: { story: Story; label: string; width: number; children?: React.ReactNode; /** Full width, square corners, fading into the page; text below the picture. */ edge?: boolean; /** Room above the picture where it carries on upward (see Cover). */ extendUp?: number }) {
   const { c } = useTheme();
   const screenH = useWindowDimensions().height;
   // Tall on phones; on tablets and in landscape keep it to about half the screen.
@@ -173,7 +191,7 @@ export function HeroCard({ story, label, width, children, edge }: { story: Story
     return (
       <View>
         <Tap onPress={() => router.push(`/story/${story.id}`)} label={story.title}>
-          <Cover story={story} wide width={width} height={Math.round(h * 0.82)} radius={0} iconScale={0.28}>
+          <Cover story={story} wide width={width} height={Math.round(h * 0.82)} radius={0} iconScale={0.28} extendUp={extendUp}>
             <LinearGradient colors={['rgba(0,0,0,0)', c.bg]} locations={[0.6, 1]} style={{ flex: 1 }} />
           </Cover>
         </Tap>

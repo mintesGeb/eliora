@@ -46,11 +46,11 @@ export default function Home() {
 
   return (
     <Screen>
-      <ScrollView style={{ marginTop: insets.top }} contentContainerStyle={{ paddingTop: TOP_GAP, paddingBottom: 40, maxWidth: 720, width: '100%', alignSelf: 'center' }}>
+      <ScrollView contentContainerStyle={{ paddingBottom: 40, maxWidth: 720, width: '100%', alignSelf: 'center' }}>
         {/* The picture starts just below the clock and camera, edge to edge across; no app name row above it. */}
-        {!pick ? <View style={{ height: 64 }} /> : null}
+        {!pick ? <View style={{ height: insets.top + TOP_GAP + 64 }} /> : null}
         {pick ? (
-          <HeroCard edge story={pick} label={isEvening() ? "Tonight's story" : "Today's story"} width={Math.min(width, 720)}>
+          <HeroCard edge extendUp={insets.top + TOP_GAP} story={pick} label={isEvening() ? "Tonight's story" : "Today's story"} width={Math.min(width, 720)}>
             <HeroPill primary icon="play" label="Story time" onPress={() => router.push(`/story-time/${pick.id}`)} />
           </HeroCard>
         ) : null}

@@ -1,6 +1,6 @@
 {
  "_about": "Story covers cut from the Krea art in the print books (no new rendering). Each pick is a picture spread of that story in the app's book pages, numbered from 0. Re-run scripts/make_covers.py after changing a pick. 38-42 also use book art (2026-12-07): their episode video scenes were made in ChatGPT and don't match the Krea art.",
- "06-baby-moses": 3,
+ "06-baby-moses": 4,
  "07-jesus-calms-the-storm": 3,
  "08-feeding-the-5000": 3,
  "09-good-samaritan": 3,

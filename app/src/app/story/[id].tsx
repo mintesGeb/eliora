@@ -42,8 +42,8 @@ export default function StoryPage() {
   return (
     <Screen>
       <Stack.Screen options={{ title: '' }} />
-      <ScrollView style={{ marginTop: insets.top }} contentContainerStyle={{ paddingTop: TOP_GAP, paddingBottom: 48, maxWidth: 720, width: '100%', alignSelf: 'center' }}>
-        <Cover story={story} wide width={W} height={Math.round(W * 0.66)} radius={0} iconScale={0.3}>
+      <ScrollView contentContainerStyle={{ paddingBottom: 48, maxWidth: 720, width: '100%', alignSelf: 'center' }}>
+        <Cover story={story} wide width={W} height={Math.round(W * 0.66)} radius={0} iconScale={0.3} extendUp={insets.top + TOP_GAP}>
           <LinearGradient colors={[c.bg + '00', c.bg + '00', c.bg]} locations={[0, 0.55, 1]} style={{ flex: 1 }} />
         </Cover>
 

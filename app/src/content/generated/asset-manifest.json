@@ -3491,8 +3491,8 @@
  },
  {
   "key": "covers/06-baby-moses.jpg",
-  "bytes": 215208,
-  "sha256": "c7bc0d7ca5f4e0316c051b938caffbb509f53028d86975946777b9d809ff96fb"
+  "bytes": 182949,
+  "sha256": "3351bfb3a235e4e06571f9798dfb342e551b8c96ea9a8e065879e545f27910cb"
  },
  {
   "key": "covers/07-jesus-calms-the-storm.jpg",
@@ -3706,8 +3706,8 @@
  },
  {
   "key": "covers-full/06-baby-moses.jpg",
-  "bytes": 214576,
-  "sha256": "f115220da1b0c73fee686df4424763310e5c875600f56497fa2f5bd2d811a5d4"
+  "bytes": 203291,
+  "sha256": "5db5037cea32d666cb7b9bbea5e075ca79c17e4a9848cd732e099628a06de28e"
  },
  {
   "key": "covers-full/07-jesus-calms-the-storm.jpg",
