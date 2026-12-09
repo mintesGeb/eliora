@@ -12,7 +12,7 @@ import { Body, F, Icon, Panel, R, Screen, ScreenTitle, SectionHeader, Small, Tap
 import { useReleases } from '@/state/admin';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { HomeMenuButton } from '@/ui/HomeMenu';
-import { TopFade } from '@/ui/TopFade';
+import { TOP_GAP, TopFade } from '@/ui/TopFade';
 import { SeasonStrip } from '@/ui/SeasonStrip';
 
 
@@ -46,7 +46,7 @@ export default function Home() {
 
   return (
     <Screen>
-      <ScrollView style={{ marginTop: insets.top }} contentContainerStyle={{ paddingBottom: 40, maxWidth: 720, width: '100%', alignSelf: 'center' }}>
+      <ScrollView style={{ marginTop: insets.top }} contentContainerStyle={{ paddingTop: TOP_GAP, paddingBottom: 40, maxWidth: 720, width: '100%', alignSelf: 'center' }}>
         {/* The picture starts just below the clock and camera, edge to edge across; no app name row above it. */}
         {!pick ? <View style={{ height: 64 }} /> : null}
         {pick ? (
