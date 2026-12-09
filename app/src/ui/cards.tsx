@@ -27,15 +27,13 @@ export function Cover({ story, art, width, height, radius = R.lg, iconScale = 0.
   const pic = story ? (storyHeroImage(story) ?? storyCoverImage(story)) : undefined;
   const a = art ?? (story ? storyArt(story) : bookArt(null));
   const iconSize = Math.round(Math.min(typeof width === 'number' ? width : height, height) * iconScale);
-  const coverBg = useTheme().c.bg;
   return (
     <View style={[{ width, height: height + extendUp, borderRadius: radius, overflow: 'hidden' }, style]}>
       {framed && story ? (
         <FramedPicture slug={story.slug} {...framed} focus={focus} frameH={extendUp ? height : undefined} extendUp={extendUp} />
       ) : pic ? (
         <>
-          <Image source={pic} style={{ width: '100%', height, marginTop: extendUp }} resizeMode="cover" />
-          {extendUp ? <LinearGradient pointerEvents="none" colors={[coverBg, coverBg + '00']} style={{ position: 'absolute', left: 0, right: 0, top: extendUp - 1, height: 64 }} /> : null}
+          <Image source={pic} style={{ width: '100%', height: height + extendUp }} resizeMode="cover" />
         </>
       ) : (
         <LinearGradient colors={a.colors} start={{ x: 0.1, y: 0 }} end={{ x: 0.9, y: 1 }} style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
@@ -60,15 +58,18 @@ export function FramedPicture({ slug, img, w, h, focus, frameH, extendUp = 0 }: 
   let style: object = { width: '100%', height: '100%' };
   let edgeTop: number | null = null;
   if (box) {
-    // Size and place the picture for the framed band, then shift it down by the extra room above,
-    // so the band stays put and whatever of the picture lies above it fills that room.
+    // Size and place the picture for the framed band. With extra room above (extendUp), the
+    // picture grows upward from the band's bottom edge until it reaches the top of the room:
+    // the bottom stays put; it uses picture above the band where there is some, and enlarges
+    // a little (trimming the sides) only as much as needed where there isn't.
     const bandH = frameH ?? box.fh;
     const scale = Math.max(box.fw / w, bandH / h);
-    const rw = w * scale, rh = h * scale;
-    const top = extendUp - (rh - bandH) * y;
+    const start = (h * scale - bandH) * y;              // picture above the band, at band scale
+    const k = extendUp ? Math.max(1, (extendUp + bandH) / (start + bandH)) : 1;
+    const rw = w * scale * k, rh = h * scale * k;
+    const top = extendUp + bandH - (start + bandH) * k;
     style = { position: 'absolute', width: rw, height: rh, left: (box.fw - rw) / 2, top };
-    // When the picture runs out before the top of the extra room, blend its top edge into the page.
-    if (extendUp && top > 0) edgeTop = top;
+    if (extendUp && top > 0.5) edgeTop = top;
   }
   return (
     <View style={{ flex: 1 }} onLayout={(e) => setBox({ fw: e.nativeEvent.layout.width, fh: e.nativeEvent.layout.height })}>
@@ -186,16 +187,17 @@ export function HeroCard({ story, label, width, children, edge, extendUp = 0 }: 
   // Tall on phones; on tablets and in landscape keep it to about half the screen.
   const h = Math.round(Math.min(width * 0.78, Math.max(280, screenH * 0.52)));
   if (edge) {
-    // The picture fades into the page; the title and buttons sit on the page under it, so they
-    // read the same in day and night colours whatever the picture looks like.
+    // The picture runs on under the label and title and fades into the page there, so the text
+    // sits on the last of the picture (mostly page colour, so it reads in day and night colours).
+    const OVERLAP = 76;
     return (
       <View>
         <Tap onPress={() => router.push(`/story/${story.id}`)} label={story.title}>
-          <Cover story={story} wide width={width} height={Math.round(h * 0.82)} radius={0} iconScale={0.28} extendUp={extendUp}>
-            <LinearGradient colors={['rgba(0,0,0,0)', c.bg]} locations={[0.6, 1]} style={{ flex: 1 }} />
+          <Cover story={story} wide width={width} height={Math.round(h * 0.82) + OVERLAP} radius={0} iconScale={0.28} extendUp={extendUp}>
+            <LinearGradient colors={[c.bg + '00', c.bg + '00', c.bg + '99', c.bg + 'E6', c.bg]} locations={[0, 0.48, 0.7, 0.84, 1]} style={{ flex: 1 }} />
           </Cover>
         </Tap>
-        <View style={{ paddingHorizontal: 20, marginTop: 4 }}>
+        <View pointerEvents="box-none" style={{ paddingHorizontal: 20, marginTop: 4 - OVERLAP }}>
           <Text style={{ color: c.dim, fontFamily: F.bold, fontSize: 15 }}>{label}</Text>
           <Text numberOfLines={2} style={{ color: c.text, fontFamily: F.black, fontSize: 30, lineHeight: 34, marginTop: 2 }}>{story.title}</Text>
           {story.passage ? <Text style={{ color: c.dim, fontFamily: F.semibold, fontSize: 14, marginTop: 2 }}>{story.passage}</Text> : null}
