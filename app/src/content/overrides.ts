@@ -27,19 +27,19 @@ export const overrides: Record<string, StoryOverride> = {
   // Song 1: words from the Suno song (incoming/songs/01 lyrics.txt); audio still to come.
   '01-david-and-goliath': { narration: 'audio/01-david-and-goliath/narration.m4a', song: 'audio/01-david-and-goliath/song.m4a', songLyrics: ["[Verse 1]\nThere was a giant, tall and strong\nHe shouted loud all day long\nBut David said, \"I will not fear!\nMy God is big, my God is here!\"", "[Chorus]\nLittle stone, big God!\nSwing it round and round!\nLittle stone, big God!\nAnd the giant fell down!", "[Verse 2]\nWhen I feel small and things are scary\nGod is with me, I don't worry\nGod is big, and I am brave!\nGod is big, and I am brave!", "[Chorus]\nLittle stone, big God!\nSwing it round and round!\nLittle stone, big God!\nAnd the giant fell down!", "[Chorus - faster]\nLittle stone, big God!\nSwing it round and round!\nLittle stone, big God!\nAnd the giant fell down!", "[Outro]\nGod is big... and I am brave!"] },
   // Songs 2-14: Suno takes used in the videos (uploaded to incoming/songs, 2026-12-06).
-  '02-noahs-ark': { song: 'audio/02-noahs-ark/song.m4a', songLyrics: ["[Verse 1]\nNoah built a boat so big\nHammer, hammer, bang bang bang!\nGod said, \"Bring the animals in\"\nAnd the animals came...", "[Chorus]\nTwo by two, two by two!\nElephants stomp and the kangaroos too!\nTwo by two, two by two!\nGod keeps His promise to me and you!", "[Verse 2]\nPitter patter came the rain\nThen the sun came out again\nRed and orange, green and blue\nA rainbow promise just for you!", "[Chorus]\nTwo by two, two by two!\nElephants stomp and the kangaroos too!\nTwo by two, two by two!\nGod keeps His promise to me and you!", "[Chorus - faster]\nTwo by two, two by two!\nElephants stomp and the kangaroos too!\nTwo by two, two by two!\nGod keeps His promise to me and you!", "[Outro]\nGod keeps His promises!"] },
+  '02-noahs-ark': { narration: 'audio/02-noahs-ark/narration.m4a', song: 'audio/02-noahs-ark/song.m4a', songLyrics: ["[Verse 1]\nNoah built a boat so big\nHammer, hammer, bang bang bang!\nGod said, \"Bring the animals in\"\nAnd the animals came...", "[Chorus]\nTwo by two, two by two!\nElephants stomp and the kangaroos too!\nTwo by two, two by two!\nGod keeps His promise to me and you!", "[Verse 2]\nPitter patter came the rain\nThen the sun came out again\nRed and orange, green and blue\nA rainbow promise just for you!", "[Chorus]\nTwo by two, two by two!\nElephants stomp and the kangaroos too!\nTwo by two, two by two!\nGod keeps His promise to me and you!", "[Chorus - faster]\nTwo by two, two by two!\nElephants stomp and the kangaroos too!\nTwo by two, two by two!\nGod keeps His promise to me and you!", "[Outro]\nGod keeps His promises!"] },
   '03-daniel': { song: 'audio/03-daniel/song.m4a' },
   '04-jonah': { song: 'audio/04-jonah/song.m4a' },
   '05-creation': { song: 'audio/05-creation/song.m4a' },
   '06-baby-moses': { song: 'audio/06-baby-moses/song.m4a' },
-  '07-jesus-calms-the-storm': { song: 'audio/07-jesus-calms-the-storm/song.m4a' },
-  '08-feeding-the-5000': { song: 'audio/08-feeding-the-5000/song.m4a' },
+  '07-jesus-calms-the-storm': { narration: 'audio/07-jesus-calms-the-storm/narration.m4a', song: 'audio/07-jesus-calms-the-storm/song.m4a' },
+  '08-feeding-the-5000': { narration: 'audio/08-feeding-the-5000/narration.m4a', song: 'audio/08-feeding-the-5000/song.m4a' },
   '09-good-samaritan': { song: 'audio/09-good-samaritan/song.m4a' },
-  '10-zacchaeus': { song: 'audio/10-zacchaeus/song.m4a' },
-  '11-joseph-and-his-coat': { song: 'audio/11-joseph-and-his-coat/song.m4a' },
-  '12-ruth-and-naomi': { song: 'audio/12-ruth-and-naomi/song.m4a' },
+  '10-zacchaeus': { narration: 'audio/10-zacchaeus/narration.m4a', song: 'audio/10-zacchaeus/song.m4a' },
+  '11-joseph-and-his-coat': { narration: 'audio/11-joseph-and-his-coat/narration.m4a', song: 'audio/11-joseph-and-his-coat/song.m4a' },
+  '12-ruth-and-naomi': { narration: 'audio/12-ruth-and-naomi/narration.m4a', song: 'audio/12-ruth-and-naomi/song.m4a' },
   '13-gideon': { song: 'audio/13-gideon/song.m4a' },
-  '14-elijah-and-the-ravens': { song: 'audio/14-elijah-and-the-ravens/song.m4a' },
+  '14-elijah-and-the-ravens': { narration: 'audio/14-elijah-and-the-ravens/narration.m4a', song: 'audio/14-elijah-and-the-ravens/song.m4a' },
 
   // Song titles missing from episodes.json: the titles printed in the picture books (MG, 2026-12-05).
   // 18: the YouTube chat guessed 'Jesus Has a Lap for You' (unconfirmed); keep the book title.
