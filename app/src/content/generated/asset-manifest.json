@@ -210,6 +210,16 @@
   "sha256": "fa57f5ba94bc989347a0286e92ef2b5ea2e821ebc0c18391bc3a33365192bae5"
  },
  {
+  "key": "audio/22-jesus-walks-on-water/narration.m4a",
+  "bytes": 3667129,
+  "sha256": "295c5c8a4d00babdecc1050271c0aef5d943495c324886bc7866a618806ccdac"
+ },
+ {
+  "key": "audio/22-jesus-walks-on-water/song.m4a",
+  "bytes": 1915660,
+  "sha256": "0af98c2bd5d7e41f7eb20ac0e47859d43474495309d7d81bf2b6d611ceca5e7d"
+ },
+ {
   "key": "audio/23-birth-of-jesus/narration.m4a",
   "bytes": 4430135,
   "sha256": "e992aac13c27481f930022318dcc8ac0f30515e58dc70897c87d639cfb6e4f5e"
@@ -408,6 +418,46 @@
   "key": "audio/42-sower-and-seeds/song.m4a",
   "bytes": 2247860,
   "sha256": "a4c83d832fd1a5723d2d1ee4f24675887e8b90e247fe84d478e08cee13a2193e"
+ },
+ {
+  "key": "audio/43-wise-and-foolish-builders/narration.m4a",
+  "bytes": 3138834,
+  "sha256": "a0eeca561651730e277db07e57e5872d9e0f5a73dfde92484fb620ecbc781108"
+ },
+ {
+  "key": "audio/43-wise-and-foolish-builders/song.m4a",
+  "bytes": 2183268,
+  "sha256": "778febd833bfd0222094f112648f15273cf5b16b92544a34a1bc782c6a1fb720"
+ },
+ {
+  "key": "audio/44-lost-coin/narration.m4a",
+  "bytes": 2987784,
+  "sha256": "3a831ee2c47d119ed4bfeb041f05b368214383c82a583da739053526024aa645"
+ },
+ {
+  "key": "audio/44-lost-coin/song.m4a",
+  "bytes": 1885017,
+  "sha256": "ef7e9e0e75169068089bbef29f4100824260f653d2d882c0290abe60e10991d2"
+ },
+ {
+  "key": "audio/45-woman-touched-cloak/narration.m4a",
+  "bytes": 2764177,
+  "sha256": "6e28d149a6ef29308ddcf6b2d054d1650db1dda20dc6f39e16cf91c8586cb72c"
+ },
+ {
+  "key": "audio/45-woman-touched-cloak/song.m4a",
+  "bytes": 2328201,
+  "sha256": "43ab225d9f3f284eb6b9a2fe70a2f88841eb73512debc372cc9f51dc04295bbe"
+ },
+ {
+  "key": "audio/46-widows-two-coins/narration.m4a",
+  "bytes": 2237940,
+  "sha256": "64f4e442b2a0418cf44d58106010b3d3f8a57b80999b09c470287abad7b4c5d5"
+ },
+ {
+  "key": "audio/46-widows-two-coins/song.m4a",
+  "bytes": 2476885,
+  "sha256": "cf53088855638c14b7069c02c04bc6a9286fbfafb31d757df9a0f5e425995b7f"
  },
  {
   "key": "audio/47-jesus-gives-his-life/narration.m4a",
