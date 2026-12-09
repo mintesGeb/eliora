@@ -11,7 +11,7 @@ name: Eliora app assets → R2
 on:
   push:
     branches: [eliora-storybook-app]
-    paths: ['app/assets/audio/**', 'app/assets/pictures/**', 'app/assets/books/**', 'app/assets/covers/**', 'app/assets/covers-full/**', '.github/workflows/eliora-app-assets.yml']
+    paths: ['app/assets/audio/**', 'app/assets/pictures/**', 'app/assets/books/**', 'app/assets/covers/**', 'app/assets/covers-full/**', 'app/assets/clean/**', '.github/workflows/eliora-app-assets.yml']
   workflow_dispatch:
 
 jobs:
@@ -32,7 +32,7 @@ jobs:
       - name: Upload new and changed files
         if: env.R2_ACCOUNT_ID != '' && env.R2_BUCKET != ''
         run: |
-          for dir in audio pictures books covers covers-full; do
+          for dir in audio pictures books covers covers-full clean; do
             [ -d "app/assets/$dir" ] || continue
             aws s3 sync "app/assets/$dir" "s3://$R2_BUCKET/$dir" \
               --endpoint-url "https://$R2_ACCOUNT_ID.r2.cloudflarestorage.com" \

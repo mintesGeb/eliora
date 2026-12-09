@@ -1,6 +1,7 @@
 import storiesJson from './generated/stories.json';
 import songsJson from './generated/songs.json';
 import { storyCovers, storyCoversFull } from './generated/covers';
+import { cleanSpreads } from './generated/cleanSpreads';
 import { pictureCovers, pictureSets } from './generated/pictures';
 import { bookPages, type BookStoryPages } from './generated/bookPages';
 import { books, packs } from './books';
@@ -69,7 +70,17 @@ export const picturesFor = (storyId: string): Img[] => {
   const s = getStory(storyId);
   if (!s) return [];
   if (s.pictureSetId && pictureSets[s.pictureSetId]?.length) return assetList(pictureSets[s.pictureSetId]);
-  return assetList(bookPagesFor(s)?.spreads);
+  // Book pages, without the printed text where a clean copy exists.
+  return assetList(bookPagesFor(s)?.spreads?.map((k) => cleanSpreads[k] ?? k));
+};
+
+/**
+ * True when a story's player pictures are its book pages (a fallback: there's no scene set made
+ * for it). Those get a slow pan and zoom so they don't sit still for minutes.
+ */
+export const picturesAreBookArt = (storyId: string): boolean => {
+  const s = getStory(storyId);
+  return !!s && !(s.pictureSetId && pictureSets[s.pictureSetId]?.length) && !!bookPagesFor(s)?.spreads?.length;
 };
 
 /**

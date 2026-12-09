@@ -2120,6 +2120,1211 @@
   "sha256": "421c5558bc53c42a95ad8b6d1b744a78baa8a3eaf98f1fd5788715b6366a1214"
  },
  {
+  "key": "clean/book-brave-hearts/s1-p1.jpg",
+  "bytes": 81182,
+  "sha256": "6bd711f42a3af5751412b067b1a2de066cf1fe0b7daf3edcb1010e8707fde38a"
+ },
+ {
+  "key": "clean/book-brave-hearts/s1-p2.jpg",
+  "bytes": 112729,
+  "sha256": "5b172abe9dd92ff02a15f31cd6dbeeda6e0b1241dc24b20502b96d3d61f3865d"
+ },
+ {
+  "key": "clean/book-brave-hearts/s1-p3.jpg",
+  "bytes": 108953,
+  "sha256": "717f0b74582a57ddc9f4823815656511e294a0acada3331ca0c22c2bdbe78a71"
+ },
+ {
+  "key": "clean/book-brave-hearts/s1-p4.jpg",
+  "bytes": 127825,
+  "sha256": "040c3dbab287dea679f89296fa1d27d62640cc11117f003c30fbc62a36e87eb9"
+ },
+ {
+  "key": "clean/book-brave-hearts/s1-p5.jpg",
+  "bytes": 100047,
+  "sha256": "c2b1e6186a6be70409da794683e7cd18401522585e73e00c95b47ba61b208f24"
+ },
+ {
+  "key": "clean/book-brave-hearts/s2-p1.jpg",
+  "bytes": 105936,
+  "sha256": "8a3f7b18717f8c544e06948f8d779369ca44eb970c0774225e5abcf89680a594"
+ },
+ {
+  "key": "clean/book-brave-hearts/s2-p2.jpg",
+  "bytes": 121255,
+  "sha256": "4dce86cdddd154040aaeac34aaf79990c6202ca1f69273af884fde4d84b69795"
+ },
+ {
+  "key": "clean/book-brave-hearts/s2-p3.jpg",
+  "bytes": 100058,
+  "sha256": "72f8754e64f6f10140d5c7558898d4f50ee95423ecf595be45d4ad9afd37a13c"
+ },
+ {
+  "key": "clean/book-brave-hearts/s2-p4.jpg",
+  "bytes": 120676,
+  "sha256": "8ab57b807821f108f3cc4ea6aa46aa0bdb7bbfc721720e04bf2ad77758539a61"
+ },
+ {
+  "key": "clean/book-brave-hearts/s2-p5.jpg",
+  "bytes": 120041,
+  "sha256": "cad5087e219ea5a4fcc65c72532a59f762c84f6a3d3e93553f67e1545d28e9f8"
+ },
+ {
+  "key": "clean/book-brave-hearts/s3-p1.jpg",
+  "bytes": 130395,
+  "sha256": "3b69abc418ad6ff46f5f90a1608cc246e5f59807207c69b89e3aacc48511e36c"
+ },
+ {
+  "key": "clean/book-brave-hearts/s3-p2.jpg",
+  "bytes": 115722,
+  "sha256": "1c80a82da82176ee4f2bf347bc20a9821da669f21cdfe634695901713a428949"
+ },
+ {
+  "key": "clean/book-brave-hearts/s3-p3.jpg",
+  "bytes": 101661,
+  "sha256": "a1fa9a17a2f2bbe3e69a0446247b73525362c7472537ccbb731ed12ed72b7061"
+ },
+ {
+  "key": "clean/book-brave-hearts/s3-p4.jpg",
+  "bytes": 106967,
+  "sha256": "94162eeebf7587538d7b6c93542a79f12df85258d068f24b1fef8bd4eb9198c5"
+ },
+ {
+  "key": "clean/book-brave-hearts/s3-p5.jpg",
+  "bytes": 89449,
+  "sha256": "0c7633c3b2182fb329209f48e780b499c317a74ddd3ba683d364310a16ed57f4"
+ },
+ {
+  "key": "clean/book-brave-hearts/s4-p1.jpg",
+  "bytes": 113969,
+  "sha256": "95ef904d3f54e1a8cb59f1ad4ab5e034e6304fd8f8b704d2ccf22c43ff9ae388"
+ },
+ {
+  "key": "clean/book-brave-hearts/s4-p2.jpg",
+  "bytes": 104665,
+  "sha256": "a8d8fd8c42e79ec9c93665a912c5c8ffcf1b549e6bee3b80b65b7d469468362d"
+ },
+ {
+  "key": "clean/book-brave-hearts/s4-p3.jpg",
+  "bytes": 116462,
+  "sha256": "d05de615b2b41ddc8432b1ea6518dd59826f3ca8725acff09f899b86577e6224"
+ },
+ {
+  "key": "clean/book-brave-hearts/s4-p4.jpg",
+  "bytes": 111645,
+  "sha256": "8d96469c02d52723e821beb0aafed9e0d2d3dda4f9206dcc96b97da7cb572a14"
+ },
+ {
+  "key": "clean/book-brave-hearts/s4-p5.jpg",
+  "bytes": 106670,
+  "sha256": "2aa37011cd642d76a0964c65ac3360d41a0cd39b661db2646dba1f83e12608a5"
+ },
+ {
+  "key": "clean/book-god-leads-his-people/s1-p1.jpg",
+  "bytes": 128473,
+  "sha256": "8c7e6d89441069e9a2a38c7ef6981516fd7fa971c4ddf06238d06fea27619140"
+ },
+ {
+  "key": "clean/book-god-leads-his-people/s1-p2.jpg",
+  "bytes": 102440,
+  "sha256": "e87bb7498e82f47ac55d3efb8e0efc70af228b850fb182c08c63715af168e640"
+ },
+ {
+  "key": "clean/book-god-leads-his-people/s1-p3.jpg",
+  "bytes": 84824,
+  "sha256": "a99babedfcb93ef88d714b024820268d35067178bcb74121ccbbb7a1a7b8bc04"
+ },
+ {
+  "key": "clean/book-god-leads-his-people/s1-p4.jpg",
+  "bytes": 98704,
+  "sha256": "13de43a689a56b533eb9706b290aa7f8d1dfb41dcc7a87c81598b529239f635c"
+ },
+ {
+  "key": "clean/book-god-leads-his-people/s1-p5.jpg",
+  "bytes": 85536,
+  "sha256": "bad929a53fbbc6f00ea6950ab6f2ec34646d973bca6bd5c66a2b93d85c295170"
+ },
+ {
+  "key": "clean/book-god-leads-his-people/s2-p1.jpg",
+  "bytes": 110125,
+  "sha256": "e16f5424a8cf37a30c314bd46bf8f453bfe965026d60a4a9b6d3aff7dd4d429c"
+ },
+ {
+  "key": "clean/book-god-leads-his-people/s2-p2.jpg",
+  "bytes": 89901,
+  "sha256": "a6971560768546ebfabe8b34c2dbf399a58faf699f972e9860a933a089ebfbbb"
+ },
+ {
+  "key": "clean/book-god-leads-his-people/s2-p3.jpg",
+  "bytes": 97118,
+  "sha256": "a19cbbdf22e5640b84936dbc7954758b40b847179d10b19c460ba545a43e05d6"
+ },
+ {
+  "key": "clean/book-god-leads-his-people/s2-p4.jpg",
+  "bytes": 113711,
+  "sha256": "04061eccca3f353ae613c4a55651babc330e9d2eac0b94adfdf87ede593d14d8"
+ },
+ {
+  "key": "clean/book-god-leads-his-people/s2-p5.jpg",
+  "bytes": 90848,
+  "sha256": "849a9b023fd881ed1243a11487649fb07f96d81f10d826ab6818d2a9768bdea5"
+ },
+ {
+  "key": "clean/book-god-leads-his-people/s3-p1.jpg",
+  "bytes": 116044,
+  "sha256": "fe714227d60273e4442ce9331b534f7c797cd0fb5bff5d6fb60dc088a9f3f4d9"
+ },
+ {
+  "key": "clean/book-god-leads-his-people/s3-p2.jpg",
+  "bytes": 83158,
+  "sha256": "131d455da196050fab48928e023c241b3d5e604c1d2ed4b676885c6cd9ac741f"
+ },
+ {
+  "key": "clean/book-god-leads-his-people/s3-p3.jpg",
+  "bytes": 75680,
+  "sha256": "4a7bb1f3a8ff93cf0c06a34526a5eb93543e375a16fef6c14e53e85d827e8c1b"
+ },
+ {
+  "key": "clean/book-god-leads-his-people/s3-p4.jpg",
+  "bytes": 147315,
+  "sha256": "fe269655f5a612d83a29ef08b6f1d140f9ffe565d5cb03afdaf2ad728313037a"
+ },
+ {
+  "key": "clean/book-god-leads-his-people/s3-p5.jpg",
+  "bytes": 95434,
+  "sha256": "0db8f38b3c54b91744af74f359251abf90578e85e9834cbacfae9eb52c8a24a0"
+ },
+ {
+  "key": "clean/book-god-leads-his-people/s4-p1.jpg",
+  "bytes": 119050,
+  "sha256": "0bb720425cca807c64264c8344feb2ec51f9170cfab3ace9fe9d3ce0c3e1bf3a"
+ },
+ {
+  "key": "clean/book-god-leads-his-people/s4-p2.jpg",
+  "bytes": 85384,
+  "sha256": "f355b8f6963ba866948a89e6acb65e89489b212cc8edea8f3775a75c24183ef7"
+ },
+ {
+  "key": "clean/book-god-leads-his-people/s4-p3.jpg",
+  "bytes": 148372,
+  "sha256": "cc22a46ede8ed0fa6ca2316bdf208e3381ec9e2d554e9d98136f5f592939b55a"
+ },
+ {
+  "key": "clean/book-god-leads-his-people/s4-p4.jpg",
+  "bytes": 91839,
+  "sha256": "20cf5d4c5e216d0635dfea89b5942a09a769481a42384139a5a10fd4618c4e36"
+ },
+ {
+  "key": "clean/book-god-leads-his-people/s4-p5.jpg",
+  "bytes": 115849,
+  "sha256": "121610f5f58e939428cde95980050de1cc93ba74188e89562e5fc55427be4de7"
+ },
+ {
+  "key": "clean/book-god-never-gives-up/s1-p1.jpg",
+  "bytes": 76297,
+  "sha256": "b17afedb27f2686b7c0302b982320603d63252343b8a70549741a8a6e595f5e9"
+ },
+ {
+  "key": "clean/book-god-never-gives-up/s1-p2.jpg",
+  "bytes": 83342,
+  "sha256": "7d6646e3d5f29fda0b73577d92cb5bd0d762a98c3dd6326e5ac112b3309f00fd"
+ },
+ {
+  "key": "clean/book-god-never-gives-up/s1-p3.jpg",
+  "bytes": 119893,
+  "sha256": "85e4f7ebf6673c765da9c84ba1681adaacdd6d705d2a1d8e06ce78da66090a99"
+ },
+ {
+  "key": "clean/book-god-never-gives-up/s1-p4.jpg",
+  "bytes": 128864,
+  "sha256": "e5bc01998265b3ea317b578a24272abcaf56ce3946c45f5fe0606d601df00443"
+ },
+ {
+  "key": "clean/book-god-never-gives-up/s1-p5.jpg",
+  "bytes": 89848,
+  "sha256": "d58dd27d7153ef212f7fd2d0829c2aad164c1a0b591dc403b30c6c6f990b3e9d"
+ },
+ {
+  "key": "clean/book-god-never-gives-up/s2-p1.jpg",
+  "bytes": 128453,
+  "sha256": "0d3cd83361ca20583af2227afa4dc023eec27c6ab52c009d5ebc420d93eb10ec"
+ },
+ {
+  "key": "clean/book-god-never-gives-up/s2-p2.jpg",
+  "bytes": 121524,
+  "sha256": "f40efde8d61a23497ab318d5e34907170efe3289f4efd2d0b0f88d13cd89e1dc"
+ },
+ {
+  "key": "clean/book-god-never-gives-up/s2-p3.jpg",
+  "bytes": 82296,
+  "sha256": "db8e43875b66a2548721592ac098f17094aa11ed5246e568b501f7a55b074b47"
+ },
+ {
+  "key": "clean/book-god-never-gives-up/s2-p4.jpg",
+  "bytes": 92044,
+  "sha256": "8eb0f884db6138004a358fb7d756eb5e2a76f398f1be5e2c86608d36a4744d91"
+ },
+ {
+  "key": "clean/book-god-never-gives-up/s2-p5.jpg",
+  "bytes": 105501,
+  "sha256": "45fa390c101cb49370b07e186397903738d0b154f331a93a9624aa86a88cef6c"
+ },
+ {
+  "key": "clean/book-god-never-gives-up/s3-p1.jpg",
+  "bytes": 116840,
+  "sha256": "0e13d857effd89f4e10fc22e6e5539865f16fbb5142651999b8127a2787970a2"
+ },
+ {
+  "key": "clean/book-god-never-gives-up/s3-p2.jpg",
+  "bytes": 125007,
+  "sha256": "0b224148cfe913962da9d2f194fb53411670602d797205ec8beaed982097cd39"
+ },
+ {
+  "key": "clean/book-god-never-gives-up/s3-p3.jpg",
+  "bytes": 91137,
+  "sha256": "0baf22f0f319530dd9a7bfd92d6387c8acb284b9a93ae106c44ef24b647b7266"
+ },
+ {
+  "key": "clean/book-god-never-gives-up/s3-p4.jpg",
+  "bytes": 94944,
+  "sha256": "94c8988bb372e0230e5af6904b5c6f8f5b46938945beddda0b61464c859f9ae1"
+ },
+ {
+  "key": "clean/book-god-never-gives-up/s3-p5.jpg",
+  "bytes": 108947,
+  "sha256": "03c29071ce32988d0bad6d5495d59e10a7d9be1e8b4e6c677d02ddd7b7219c38"
+ },
+ {
+  "key": "clean/book-god-never-gives-up/s4-p1.jpg",
+  "bytes": 102298,
+  "sha256": "9234a855cbddfef796afb02b578f7507baec758551b3769db2e5b4916ac7eafb"
+ },
+ {
+  "key": "clean/book-god-never-gives-up/s4-p2.jpg",
+  "bytes": 105224,
+  "sha256": "cb56a2fbf29514bcc78e2493f34e00eeaf46b824423198744bd313355cd10f7d"
+ },
+ {
+  "key": "clean/book-god-never-gives-up/s4-p3.jpg",
+  "bytes": 113568,
+  "sha256": "b684f5f919ffd9184023651e924f85294cab1a36b0c2a967c0706295264024b7"
+ },
+ {
+  "key": "clean/book-god-never-gives-up/s4-p4.jpg",
+  "bytes": 122369,
+  "sha256": "298f6f06361aaa3b3ff6807db10a29c7c1d9c5b61115c6cd62e5e5246c3c7749"
+ },
+ {
+  "key": "clean/book-god-never-gives-up/s4-p5.jpg",
+  "bytes": 108591,
+  "sha256": "d7782fc8d3c16ec441eb1bb7d2d7ac9bdc323e5ed4d27db8cab62394673e0daf"
+ },
+ {
+  "key": "clean/book-god-s-great-love/s1-p1.jpg",
+  "bytes": 85955,
+  "sha256": "5a0c49241a41151ad14da077f6d9a1b4fe8c0b51dee003771444e17b8c58cf63"
+ },
+ {
+  "key": "clean/book-god-s-great-love/s1-p2.jpg",
+  "bytes": 101095,
+  "sha256": "d092557efe949063e8622514883e6b55a4335c86988ed0a7f1a62e1843f9b868"
+ },
+ {
+  "key": "clean/book-god-s-great-love/s1-p3.jpg",
+  "bytes": 100487,
+  "sha256": "e6e5576198d2b8b9280a997dcec6e0371db20df0797056e6ad33ffae3ee5c4a2"
+ },
+ {
+  "key": "clean/book-god-s-great-love/s1-p4.jpg",
+  "bytes": 102950,
+  "sha256": "68ea64dff015019eaf4cde3fe7f2060ca62106054704e36e86a6c801cb8ad507"
+ },
+ {
+  "key": "clean/book-god-s-great-love/s1-p5.jpg",
+  "bytes": 100265,
+  "sha256": "f275019d92c65a979eb71adb3e9688ce63119af6252186e803ea137c47eeddc4"
+ },
+ {
+  "key": "clean/book-god-s-great-love/s1-p6.jpg",
+  "bytes": 101766,
+  "sha256": "c80e1143d3d36cad12dd314726cd05a0ffaf1b390ee17ddac06ccefbaa8fc048"
+ },
+ {
+  "key": "clean/book-god-s-great-love/s2-p1.jpg",
+  "bytes": 98900,
+  "sha256": "b3944dc47aae49202946c516c0c31225af39090557060e805d38ee607b5bc623"
+ },
+ {
+  "key": "clean/book-god-s-great-love/s2-p2.jpg",
+  "bytes": 74015,
+  "sha256": "e66da4eb15323a20e18c0d716c2bd41d6295c66194e534b3bf711df64d445252"
+ },
+ {
+  "key": "clean/book-god-s-great-love/s2-p3.jpg",
+  "bytes": 80213,
+  "sha256": "69f1ccf34146f90f84438eaf2bc9ca9526cdbf1e8f28f98d754a1f981fa9b81a"
+ },
+ {
+  "key": "clean/book-god-s-great-love/s2-p4.jpg",
+  "bytes": 92217,
+  "sha256": "071435da966f046948393dca85e2b844d9795f3c84f4a55724d0ef3a05a43bd3"
+ },
+ {
+  "key": "clean/book-god-s-great-love/s2-p5.jpg",
+  "bytes": 90868,
+  "sha256": "c0416d12d26245fc01a6b3ef61417cd9115656ae1048dec2e03a61e7194e7126"
+ },
+ {
+  "key": "clean/book-god-s-great-love/s3-p1.jpg",
+  "bytes": 132882,
+  "sha256": "9b413fe9f78bb56ee5abc70a96ed44526464a44daf439c0fe4ba290af7416158"
+ },
+ {
+  "key": "clean/book-god-s-great-love/s3-p2.jpg",
+  "bytes": 139091,
+  "sha256": "86f56bf2d28776f60b062faf75b1039f15d49d3fb0da6aa0ce1ff50a626e3b9f"
+ },
+ {
+  "key": "clean/book-god-s-great-love/s3-p3.jpg",
+  "bytes": 85580,
+  "sha256": "05a410e4a83cf80b6daf66ee9cc6dcf08b981427ad0ec3554a74735627240270"
+ },
+ {
+  "key": "clean/book-god-s-great-love/s3-p4.jpg",
+  "bytes": 75436,
+  "sha256": "d42aa81c9c7c05c6d13bad150a1ac075e54ae2f22c62ef5cc0e492dedee60fb9"
+ },
+ {
+  "key": "clean/book-god-s-great-love/s3-p5.jpg",
+  "bytes": 133323,
+  "sha256": "65136fd4eaf8913c0fef3bbb91ad67240e304cad048df9270f131c68744d34e1"
+ },
+ {
+  "key": "clean/book-god-s-great-love/s4-p1.jpg",
+  "bytes": 158869,
+  "sha256": "4e37a37c97f8f6797143293917918cff2cf6c244e2e450321a7c9506047b73d9"
+ },
+ {
+  "key": "clean/book-god-s-great-love/s4-p2.jpg",
+  "bytes": 119375,
+  "sha256": "346f37354980936e528a5f7a3d9205831c598b807600d3ecf08574ade4254576"
+ },
+ {
+  "key": "clean/book-god-s-great-love/s4-p3.jpg",
+  "bytes": 149575,
+  "sha256": "44ae76e633fed0a7b9e63e5e5d8d5a7d53f7fa5bb637e0f2545ab55e993f9fca"
+ },
+ {
+  "key": "clean/book-god-s-great-love/s4-p4.jpg",
+  "bytes": 122148,
+  "sha256": "713e8fb7b0fc1767737f5380cccbdafe7c6f9d7a4dc5ed2abeb01c3863e12674"
+ },
+ {
+  "key": "clean/book-god-s-great-love/s4-p5.jpg",
+  "bytes": 143578,
+  "sha256": "40a6930b6bcd6283872bccc168d4dedbfed8c5c17e318e05597f29d712d9a334"
+ },
+ {
+  "key": "clean/book-he-is-alive/s1-p1.jpg",
+  "bytes": 135817,
+  "sha256": "0175262ce3f40903272f59d784b9e12a6a0e7bdad8c09e2e5baf7f785ae3b1e7"
+ },
+ {
+  "key": "clean/book-he-is-alive/s1-p2.jpg",
+  "bytes": 146716,
+  "sha256": "e8fee827525d51a42c0227ad6236032c664d1dd0cce776a3dba548a9812b0d31"
+ },
+ {
+  "key": "clean/book-he-is-alive/s1-p3.jpg",
+  "bytes": 156794,
+  "sha256": "830adc01bf94ec555701c67b9243006e75a826b24b832ff74820f7fa09f98cad"
+ },
+ {
+  "key": "clean/book-he-is-alive/s1-p4.jpg",
+  "bytes": 123609,
+  "sha256": "c8ea39b10bbe4fcff97de6ea966918d79d93a36f8ad80cc3bd991fd84e0535b9"
+ },
+ {
+  "key": "clean/book-he-is-alive/s1-p5.jpg",
+  "bytes": 130314,
+  "sha256": "0198fe18ac6b3f1c4c1cff5ced3eb6964e3c8569118f493eb363b258a2fa8125"
+ },
+ {
+  "key": "clean/book-he-is-alive/s2-p1.jpg",
+  "bytes": 76897,
+  "sha256": "2486c3839284d6e603b3188d7f06769e7de7c489838ff8e2fc10d22e0138ec79"
+ },
+ {
+  "key": "clean/book-he-is-alive/s2-p2.jpg",
+  "bytes": 82237,
+  "sha256": "c6dcb9c4ab57cfba8f89a911e2188f37adc250db5f09adc0c99e672460eb948d"
+ },
+ {
+  "key": "clean/book-he-is-alive/s2-p3.jpg",
+  "bytes": 90323,
+  "sha256": "50889c5d90d8a3dae6d2d221a91cb3cd18475c061d92d3bf6bb5db66d4f5101d"
+ },
+ {
+  "key": "clean/book-he-is-alive/s2-p4.jpg",
+  "bytes": 137702,
+  "sha256": "c19323ed66a8d39bae55ce5ca1e022f1608e5719790e19fb7c27fca51f9d7687"
+ },
+ {
+  "key": "clean/book-he-is-alive/s2-p5.jpg",
+  "bytes": 103488,
+  "sha256": "6a6017a5bd76b402cca9c7a7a07103bc5d4f9f42457beef831564ed6abe62ce0"
+ },
+ {
+  "key": "clean/book-he-is-alive/s3-p1.jpg",
+  "bytes": 138991,
+  "sha256": "7eb7dfa1137fc4dfb09d653dc148bec675659db2065d6b7aee2f6752699c5909"
+ },
+ {
+  "key": "clean/book-he-is-alive/s3-p2.jpg",
+  "bytes": 123998,
+  "sha256": "997aec29486baf8120f547e0086f52f88473b590036f2e2994e5127c970b4d73"
+ },
+ {
+  "key": "clean/book-he-is-alive/s3-p3.jpg",
+  "bytes": 39734,
+  "sha256": "dcc566b37e89ddb59a995473190c1969cd3a62029a1dcd1e99710a9dae21b6b3"
+ },
+ {
+  "key": "clean/book-he-is-alive/s3-p4.jpg",
+  "bytes": 129785,
+  "sha256": "0dc9415523647462c4c92888497cc247ac1af9fcf85a76e7bb203bee17656663"
+ },
+ {
+  "key": "clean/book-he-is-alive/s3-p5.jpg",
+  "bytes": 94206,
+  "sha256": "e7c72126a16bab9d3abf313683d77329fc00601bd84b4f3fa76bba467f8ad79f"
+ },
+ {
+  "key": "clean/book-he-is-alive/s4-p1.jpg",
+  "bytes": 106360,
+  "sha256": "eefa3ede84376127db57923fe8ffb08a578220d75427b2901c8fad1db6ae2655"
+ },
+ {
+  "key": "clean/book-he-is-alive/s4-p2.jpg",
+  "bytes": 135173,
+  "sha256": "a394d099b33c0114997bff67d2375a4238746b85e3c50cdde773e86248f6fc76"
+ },
+ {
+  "key": "clean/book-he-is-alive/s4-p3.jpg",
+  "bytes": 121096,
+  "sha256": "2bc98fa75fb77b22615b38cc2186aac748330a44c382f69f7ca59f646ae98e98"
+ },
+ {
+  "key": "clean/book-he-is-alive/s4-p4.jpg",
+  "bytes": 108590,
+  "sha256": "3f2ff594a9b9d7ad5b8d34ca717147a47cc57195918f156d6947391beb3d17b5"
+ },
+ {
+  "key": "clean/book-he-is-alive/s4-p5.jpg",
+  "bytes": 83647,
+  "sha256": "68a2946d702059666a7942c7c36c3bca38827b1924705aa4563084b078c4b17a"
+ },
+ {
+  "key": "clean/book-hearts-that-love-jesus/s1-p1.jpg",
+  "bytes": 110816,
+  "sha256": "257dc549003e49b7ee024bbcdcf34757919ce6f03d8f581f9b6c18a1d1bc2199"
+ },
+ {
+  "key": "clean/book-hearts-that-love-jesus/s1-p2.jpg",
+  "bytes": 130396,
+  "sha256": "095411982cfeafab4ee20647c152880f041395e2e7761fcb6b2150c1738d8fac"
+ },
+ {
+  "key": "clean/book-hearts-that-love-jesus/s1-p3.jpg",
+  "bytes": 118130,
+  "sha256": "75ba9d34295a5a49f4eb66aeabb989e59308ced9d983df54ada5e2ef6eca7b49"
+ },
+ {
+  "key": "clean/book-hearts-that-love-jesus/s1-p4.jpg",
+  "bytes": 132361,
+  "sha256": "43f0bc1cbbc0262f9d3955c47a082b894a13e109dcab1ae0b2fd4685a142675c"
+ },
+ {
+  "key": "clean/book-hearts-that-love-jesus/s1-p5.jpg",
+  "bytes": 133793,
+  "sha256": "78b04abd60e4dea8699998a3226f508393d376b3913fd3261c61af85b228ce9e"
+ },
+ {
+  "key": "clean/book-hearts-that-love-jesus/s2-p1.jpg",
+  "bytes": 115854,
+  "sha256": "15316600436c20f4d956e443e629291faa577d364e24166b8caec868f929934f"
+ },
+ {
+  "key": "clean/book-hearts-that-love-jesus/s2-p2.jpg",
+  "bytes": 124792,
+  "sha256": "c77020f140129440c1cbd43eee96e67b76819b61c59e1ae8f13c022bfcd527e8"
+ },
+ {
+  "key": "clean/book-hearts-that-love-jesus/s2-p3.jpg",
+  "bytes": 120317,
+  "sha256": "b3e2751648a0161aeb66e2e4ef923cdf85d9bc4a7b039255d99499b49d740e97"
+ },
+ {
+  "key": "clean/book-hearts-that-love-jesus/s2-p4.jpg",
+  "bytes": 100475,
+  "sha256": "1333bee90a5571b414727161908c941b0e895a4f7256dacfad846b82b1dad0dd"
+ },
+ {
+  "key": "clean/book-hearts-that-love-jesus/s2-p5.jpg",
+  "bytes": 107371,
+  "sha256": "fe7c9b73fe59b35d5ac1de4a821d8f9989e3c0c7e1f504a6afa2f69e96efa975"
+ },
+ {
+  "key": "clean/book-hearts-that-love-jesus/s3-p1.jpg",
+  "bytes": 68717,
+  "sha256": "f3d78e867c86f68f5c34f1d8f83bf484ee38c377f1655013422007535eafbfd0"
+ },
+ {
+  "key": "clean/book-hearts-that-love-jesus/s3-p2.jpg",
+  "bytes": 119142,
+  "sha256": "2fda381828f9322908eef8d362ceaea97fe75235f207a7478e316e5d92c02474"
+ },
+ {
+  "key": "clean/book-hearts-that-love-jesus/s3-p3.jpg",
+  "bytes": 106840,
+  "sha256": "db5a78cb2c34694bb723afce3254e96e923e8587248c45ea3ceb09446e98253b"
+ },
+ {
+  "key": "clean/book-hearts-that-love-jesus/s3-p4.jpg",
+  "bytes": 111079,
+  "sha256": "c0f1d34335ecd8f442c8501a313841ff5a1afcd5bf3b928d1583fde34b0c6a30"
+ },
+ {
+  "key": "clean/book-hearts-that-love-jesus/s3-p5.jpg",
+  "bytes": 103359,
+  "sha256": "1ac4460ece3827936fcf65a1f2e540294e0e14cdf3fd1f2fbbc1c51753204725"
+ },
+ {
+  "key": "clean/book-hearts-that-love-jesus/s4-p1.jpg",
+  "bytes": 97347,
+  "sha256": "32e5c5d45c5d5617e35969ea368ce95ee42a415d2c5b2859ddd4ab9aacc24370"
+ },
+ {
+  "key": "clean/book-hearts-that-love-jesus/s4-p2.jpg",
+  "bytes": 136362,
+  "sha256": "75aa0e4c230911bc5c02f0d2681d687c5ca7a64c6bc9baa467a7aa92125f0acc"
+ },
+ {
+  "key": "clean/book-hearts-that-love-jesus/s4-p3.jpg",
+  "bytes": 93010,
+  "sha256": "e007e69088f308562f947371ec9b205ebc72e9b5a849a841ff1bf8659a6553a4"
+ },
+ {
+  "key": "clean/book-hearts-that-love-jesus/s4-p4.jpg",
+  "bytes": 115000,
+  "sha256": "bcf16bfb41b04824772d6f1a8216a59468fb89b435e99fa49ee9cd76db047e92"
+ },
+ {
+  "key": "clean/book-hearts-that-love-jesus/s4-p5.jpg",
+  "bytes": 83891,
+  "sha256": "5cef6d9ccd4972e2273cf4851217e4aed82fde6d617eb1b421530cf7946dc2f6"
+ },
+ {
+  "key": "clean/book-in-the-beginning/s1-p1.jpg",
+  "bytes": 40308,
+  "sha256": "a59dcf81b24b07cf49d8b1e65442816289ac61b19dddd7b1d2de880a4efb47a1"
+ },
+ {
+  "key": "clean/book-in-the-beginning/s1-p2.jpg",
+  "bytes": 142009,
+  "sha256": "0031db9b68e4ba8bb80218ddbcb19a31fc23c1846fa77d51293b939f5ed38ebc"
+ },
+ {
+  "key": "clean/book-in-the-beginning/s1-p3.jpg",
+  "bytes": 68026,
+  "sha256": "f6ba0f66995f8bd1b2a2203f134b245f67afa520c8a496a408ee3c2f7218fe8a"
+ },
+ {
+  "key": "clean/book-in-the-beginning/s1-p4.jpg",
+  "bytes": 111235,
+  "sha256": "94a378ac7f7c8a2bffbd004561272cc7ae738a4cecbb39765fdb52f2479598de"
+ },
+ {
+  "key": "clean/book-in-the-beginning/s1-p5.jpg",
+  "bytes": 137980,
+  "sha256": "7b03aa3c2bbc05835aa8c6792bb1521d6d47e874eea715d3c1031512b62df1bd"
+ },
+ {
+  "key": "clean/book-in-the-beginning/s2-p1.jpg",
+  "bytes": 48356,
+  "sha256": "0ff8d2a11fad746171cde9715e34e3c8a6108bf1b52190c7b25eaa783fb7c4ee"
+ },
+ {
+  "key": "clean/book-in-the-beginning/s2-p2.jpg",
+  "bytes": 100705,
+  "sha256": "617e0562b13ad719155e2ebd0f60502fb3e1eb618fe298ed080443d64476faa7"
+ },
+ {
+  "key": "clean/book-in-the-beginning/s2-p3.jpg",
+  "bytes": 120173,
+  "sha256": "5164c63b04089c48070fc4fe0684aa55094e9848563bdf4328c9124560dbfa33"
+ },
+ {
+  "key": "clean/book-in-the-beginning/s2-p4.jpg",
+  "bytes": 80040,
+  "sha256": "c42cd1e7e636441bce8024ac89778cae5d38e68b07133da1d6cdd4d425529d77"
+ },
+ {
+  "key": "clean/book-in-the-beginning/s2-p5.jpg",
+  "bytes": 117950,
+  "sha256": "b035fe4025efb4fe10cb052189756b2fe9a247481592bdd2b234e224c6e76c2e"
+ },
+ {
+  "key": "clean/book-in-the-beginning/s3-p1.jpg",
+  "bytes": 135164,
+  "sha256": "823e6c7aaa10175e90ce1196f9a86810a86c1bed9d731fe3948c1ee4b39ef51b"
+ },
+ {
+  "key": "clean/book-in-the-beginning/s3-p2.jpg",
+  "bytes": 89282,
+  "sha256": "931a34f293f1ef990d4b7397dfca61be1ac466360f5d0181c72b5d692810fd4a"
+ },
+ {
+  "key": "clean/book-in-the-beginning/s3-p3.jpg",
+  "bytes": 128760,
+  "sha256": "971ef427631bf9bda0c8431ce8ea6ed8ee039149a4f3c790d8f660195e5452da"
+ },
+ {
+  "key": "clean/book-in-the-beginning/s3-p4.jpg",
+  "bytes": 83774,
+  "sha256": "802922561c83c4a857357753c6c5947a0ed495a8e1d6e540a7f6fc1b8bfbf4d5"
+ },
+ {
+  "key": "clean/book-in-the-beginning/s3-p5.jpg",
+  "bytes": 72080,
+  "sha256": "c2013459d3e35df61e58d886527fda5acf0ffb364c548bbe15449744cbfa1cfa"
+ },
+ {
+  "key": "clean/book-in-the-beginning/s4-p1.jpg",
+  "bytes": 78099,
+  "sha256": "811cc9f583af62f0b6ad34324a320399c5d157c1b81a4bded8fbcdd451314a23"
+ },
+ {
+  "key": "clean/book-in-the-beginning/s4-p2.jpg",
+  "bytes": 115025,
+  "sha256": "74a24b950056a8e4e05934012e295c3df6f1eba1d1ba3607193668e93f6c3814"
+ },
+ {
+  "key": "clean/book-in-the-beginning/s4-p3.jpg",
+  "bytes": 149940,
+  "sha256": "edeedc94126092999504798fdec8c94aff0c6ceb0b97e729020214766b055f2d"
+ },
+ {
+  "key": "clean/book-in-the-beginning/s4-p4.jpg",
+  "bytes": 115130,
+  "sha256": "b59cc9d5f19b58726e76729bc71341d815ba04f976b14b1ff4fa9eab1a2485be"
+ },
+ {
+  "key": "clean/book-in-the-beginning/s4-p5.jpg",
+  "bytes": 101850,
+  "sha256": "a2f1b93d2d21de8080c6f5b5dfb98bfbf4ead1b39fa657dfe658aa7d1d513b03"
+ },
+ {
+  "key": "clean/book-jesus-and-his-friends/s1-p1.jpg",
+  "bytes": 85829,
+  "sha256": "22d2e94047a3d712149d3f0c3fce7cc7ce0b48cedf4436a6600b015786a62091"
+ },
+ {
+  "key": "clean/book-jesus-and-his-friends/s1-p2.jpg",
+  "bytes": 140546,
+  "sha256": "f9e15314a2c930545890c0df549c049319157543d6bcf3f698e9189ebd645a47"
+ },
+ {
+  "key": "clean/book-jesus-and-his-friends/s1-p3.jpg",
+  "bytes": 160654,
+  "sha256": "a98837f414ef42eb93ad6b7c6c771f081a0271301d4cf8d98df68c3a1c7cb728"
+ },
+ {
+  "key": "clean/book-jesus-and-his-friends/s1-p4.jpg",
+  "bytes": 97942,
+  "sha256": "a6aea92cfa80c7fd4ce2ceac466b778e4c36c1f1b54d3d96d46f8c7a99e03613"
+ },
+ {
+  "key": "clean/book-jesus-and-his-friends/s1-p5.jpg",
+  "bytes": 118726,
+  "sha256": "4bc32f1f605c769ecd31a28c8333f9a39364015587b483ff46173db91e258285"
+ },
+ {
+  "key": "clean/book-jesus-and-his-friends/s2-p1.jpg",
+  "bytes": 106919,
+  "sha256": "426ff4c7659d192e0654533b683788c6b1bd49ce1e3d33576d2d2f7768ec7e5f"
+ },
+ {
+  "key": "clean/book-jesus-and-his-friends/s2-p2.jpg",
+  "bytes": 97260,
+  "sha256": "5ee5c88d55c3f2f8bf4827f633526be5d838e0d3c5fd07a2a8fd1ab3eaba6ac3"
+ },
+ {
+  "key": "clean/book-jesus-and-his-friends/s2-p3.jpg",
+  "bytes": 92523,
+  "sha256": "facd666cff0a9462223680c039170271e8da2c422328c8b0ca08e280f841122c"
+ },
+ {
+  "key": "clean/book-jesus-and-his-friends/s2-p4.jpg",
+  "bytes": 90365,
+  "sha256": "34c2305adf1f3a44a8cd1c2eea9712f3bf23267eabbd2b5dacbb8b1948cb9fa3"
+ },
+ {
+  "key": "clean/book-jesus-and-his-friends/s2-p5.jpg",
+  "bytes": 105403,
+  "sha256": "096d34c913c3a11c6419533e7cfc3127425a47af1a673495e7a11b1a263f70bb"
+ },
+ {
+  "key": "clean/book-jesus-and-his-friends/s3-p1.jpg",
+  "bytes": 88556,
+  "sha256": "6f34828ec3716864f6b8a2448dcafe9cea32b9a208052d38d85fb8dd60c73e58"
+ },
+ {
+  "key": "clean/book-jesus-and-his-friends/s3-p2.jpg",
+  "bytes": 131265,
+  "sha256": "4591e4341e2ff9e86385c82418c2c800d1bdfcb05511dedf7a5f0b4c61d56ec0"
+ },
+ {
+  "key": "clean/book-jesus-and-his-friends/s3-p3.jpg",
+  "bytes": 131360,
+  "sha256": "a2cdc9f7d3c43fd6334c7cbd9a930f39458f25e3be2dd86f0eed98a9ce96d8d7"
+ },
+ {
+  "key": "clean/book-jesus-and-his-friends/s3-p4.jpg",
+  "bytes": 88474,
+  "sha256": "3e15bee91365cb1c67300a447af212b517afa3f2b38a76d7f9f46f2e6fffdede"
+ },
+ {
+  "key": "clean/book-jesus-and-his-friends/s3-p5.jpg",
+  "bytes": 62070,
+  "sha256": "b0f55ff7522fd7a93e5f9d0dbc5061dd5a01296b4196e7745539c613fbce946b"
+ },
+ {
+  "key": "clean/book-jesus-and-his-friends/s4-p1.jpg",
+  "bytes": 89409,
+  "sha256": "fda3293748ffae728bee38967d58d5c96c0e017fc0ebb922d118ecfa747d1a60"
+ },
+ {
+  "key": "clean/book-jesus-and-his-friends/s4-p2.jpg",
+  "bytes": 99280,
+  "sha256": "70cf5f8ac90a5d5949c80a4ffafd8d12b3c554307b29d307d914c3abfa25683a"
+ },
+ {
+  "key": "clean/book-jesus-and-his-friends/s4-p3.jpg",
+  "bytes": 80298,
+  "sha256": "ed7c771a18fc0d072daa6b8d0f6280d98533caec8d8e46950fcce80af4f4cda8"
+ },
+ {
+  "key": "clean/book-jesus-and-his-friends/s4-p4.jpg",
+  "bytes": 104504,
+  "sha256": "975958abbecbde441dc7c5425afb47df54f4cdb44ace5dcc39621a8e92aec848"
+ },
+ {
+  "key": "clean/book-jesus-and-his-friends/s4-p5.jpg",
+  "bytes": 75989,
+  "sha256": "c977b3d61bb043d7ce14f968ce29cbeb4ebb6eb262c4967d9befe44011123168"
+ },
+ {
+  "key": "clean/book-jesus-grows-up/s1-p1.jpg",
+  "bytes": 83808,
+  "sha256": "3ab25e9ef351d198d6d45d68e469fd785077694193939ef21762aef9dfd30303"
+ },
+ {
+  "key": "clean/book-jesus-grows-up/s1-p2.jpg",
+  "bytes": 85041,
+  "sha256": "527693e027810cc366d793bd52d1d326dfbc367ebab649a0cc9de7ad20b3c782"
+ },
+ {
+  "key": "clean/book-jesus-grows-up/s1-p3.jpg",
+  "bytes": 124785,
+  "sha256": "086410991ac3a0290f2e79e59c592ed40db3b93dbfe2ed68c60842cd24250637"
+ },
+ {
+  "key": "clean/book-jesus-grows-up/s1-p4.jpg",
+  "bytes": 120270,
+  "sha256": "58a4b3c00735ce7510c28600dd82de57cdd386e3fed218b163608c640578875a"
+ },
+ {
+  "key": "clean/book-jesus-grows-up/s1-p5.jpg",
+  "bytes": 148626,
+  "sha256": "206be23947ef9b4cda3b3dbf2c61791a453556a52de7a44f52d38dc188ddda92"
+ },
+ {
+  "key": "clean/book-jesus-grows-up/s2-p1.jpg",
+  "bytes": 116141,
+  "sha256": "373d6bf2a2a42d6fcabdeeb65a81285b3d995b9d3c0378fa680e09566ede89be"
+ },
+ {
+  "key": "clean/book-jesus-grows-up/s2-p2.jpg",
+  "bytes": 78597,
+  "sha256": "c81bb98720b8ff85c2f73fe6eaaf73ae33883f9b39e25a1a621b4de8ca0a5c57"
+ },
+ {
+  "key": "clean/book-jesus-grows-up/s2-p3.jpg",
+  "bytes": 78245,
+  "sha256": "93a629a836c571b2024568bcf47a447bf11004aa979935ec008f497fc6e8e0c2"
+ },
+ {
+  "key": "clean/book-jesus-grows-up/s2-p4.jpg",
+  "bytes": 77636,
+  "sha256": "e926a406b6d9ea49e1f2bc1ebc09da5fcebe3628434699505629f910aa3f6920"
+ },
+ {
+  "key": "clean/book-jesus-grows-up/s2-p5.jpg",
+  "bytes": 127052,
+  "sha256": "234b229df7c0f82ee25345ceb9468911e4bd1c12e75f3828f346dc059042a797"
+ },
+ {
+  "key": "clean/book-jesus-grows-up/s3-p1.jpg",
+  "bytes": 89010,
+  "sha256": "d7a8e24926e30ca53c330a0b3c1865e6332b8dc371848e7b4a097ce14cafd6eb"
+ },
+ {
+  "key": "clean/book-jesus-grows-up/s3-p2.jpg",
+  "bytes": 137931,
+  "sha256": "067cf7270f212d3e2c142aca336aab9c212c701832768071494529790f4fe8c3"
+ },
+ {
+  "key": "clean/book-jesus-grows-up/s3-p3.jpg",
+  "bytes": 105199,
+  "sha256": "cd4199230e1c6c7dcc93886f0726e275df63e27fa4e22a439807cceb23908b24"
+ },
+ {
+  "key": "clean/book-jesus-grows-up/s3-p4.jpg",
+  "bytes": 115744,
+  "sha256": "98e23c6ccdf064392915a09d44ce6eba9261298e82ddb6bdd01d6a8cb680d3ac"
+ },
+ {
+  "key": "clean/book-jesus-grows-up/s3-p5.jpg",
+  "bytes": 100456,
+  "sha256": "95019359ecdc3528823b1dfa1b7351055bccf080fd928e4affd8e40a99214fa1"
+ },
+ {
+  "key": "clean/book-jesus-grows-up/s4-p1.jpg",
+  "bytes": 116857,
+  "sha256": "4ace09c5a5a533e2aea5be8bfb9580bef5f9bf224be12248b44a32a3dab88d1f"
+ },
+ {
+  "key": "clean/book-jesus-grows-up/s4-p2.jpg",
+  "bytes": 112870,
+  "sha256": "62abffad5025c3ed251a84633e73a7390746ee372dee3c1a4efdfa07de1df9e3"
+ },
+ {
+  "key": "clean/book-jesus-grows-up/s4-p3.jpg",
+  "bytes": 133039,
+  "sha256": "408d9387b60c58ef145b88577d30b376235877d504f3aa2af80e5df8534eb5c0"
+ },
+ {
+  "key": "clean/book-jesus-grows-up/s4-p4.jpg",
+  "bytes": 92414,
+  "sha256": "d9eb2eccb52dc4e5256de1e78636d11fcd82deba724ca45a451976253ad50e88"
+ },
+ {
+  "key": "clean/book-jesus-grows-up/s4-p5.jpg",
+  "bytes": 107474,
+  "sha256": "daa297e72a049530c0807b18e7e25ee78891665999eaf3b550452a22f2c2512b"
+ },
+ {
+  "key": "clean/book-jesus-helps-and-heals/s1-p1.jpg",
+  "bytes": 112875,
+  "sha256": "e22207f3ee014849f3cb14357c42016588e747846442372ac25dc5f0ad9581d0"
+ },
+ {
+  "key": "clean/book-jesus-helps-and-heals/s1-p2.jpg",
+  "bytes": 87733,
+  "sha256": "e1efd808a6ccba729e4b87140befc3f8b2d086d60625e71079be1930828eef22"
+ },
+ {
+  "key": "clean/book-jesus-helps-and-heals/s1-p3.jpg",
+  "bytes": 100339,
+  "sha256": "a4e11887d8653519598c72aada16c8585c00e0cf77349d5469c3c16adb58b93a"
+ },
+ {
+  "key": "clean/book-jesus-helps-and-heals/s1-p4.jpg",
+  "bytes": 98616,
+  "sha256": "8defdf0c2321f6b4df02e8cbcdedfe69bc35c7ab203367f3553f139bb8b427fe"
+ },
+ {
+  "key": "clean/book-jesus-helps-and-heals/s1-p5.jpg",
+  "bytes": 111141,
+  "sha256": "c945ee2e3b8eaae824925ff4c2a893bd26f0b64b2337e92cc84b314910ab0b0e"
+ },
+ {
+  "key": "clean/book-jesus-helps-and-heals/s2-p1.jpg",
+  "bytes": 90689,
+  "sha256": "35559c89521a33d89713951110119e3baae01cc14e63420619e939562d3808fd"
+ },
+ {
+  "key": "clean/book-jesus-helps-and-heals/s2-p2.jpg",
+  "bytes": 139637,
+  "sha256": "50940f0ed4b909f72abe2a86d979aa409d6831812d3048113e1a6f2b796e2a58"
+ },
+ {
+  "key": "clean/book-jesus-helps-and-heals/s2-p3.jpg",
+  "bytes": 112742,
+  "sha256": "19e14c5f5cff31147930ba9c23d833d2133bcb84712f67aee966cd021dad6b5f"
+ },
+ {
+  "key": "clean/book-jesus-helps-and-heals/s2-p4.jpg",
+  "bytes": 102123,
+  "sha256": "6ce40cddce2dd10f56c1e1054475ad1f7f8bfa1600f18fe5cfbc986ec8bf1538"
+ },
+ {
+  "key": "clean/book-jesus-helps-and-heals/s2-p5.jpg",
+  "bytes": 88976,
+  "sha256": "59ba159163b5a7e4f8a45ee8c61040480dbe8ef23bdedb6a5523e746364d06aa"
+ },
+ {
+  "key": "clean/book-jesus-helps-and-heals/s3-p1.jpg",
+  "bytes": 116652,
+  "sha256": "ea563d30016aa8e93e9487c9b31b6100eee1de6793ab397579b695d6abd86a57"
+ },
+ {
+  "key": "clean/book-jesus-helps-and-heals/s3-p2.jpg",
+  "bytes": 102986,
+  "sha256": "ad39954997786962349c0ad9316950d8bd73bda54a026c697401949584fd96c6"
+ },
+ {
+  "key": "clean/book-jesus-helps-and-heals/s3-p3.jpg",
+  "bytes": 82115,
+  "sha256": "41d3b1923fd25e037fe5c032c6f3ae99abf92c5005fa50b2d0e82137dfcbf0d7"
+ },
+ {
+  "key": "clean/book-jesus-helps-and-heals/s3-p4.jpg",
+  "bytes": 75041,
+  "sha256": "a433989e1fac1f59896d8f9b071c5a66c50805de1d8caee1ab45ce79048b7426"
+ },
+ {
+  "key": "clean/book-jesus-helps-and-heals/s3-p5.jpg",
+  "bytes": 89165,
+  "sha256": "668b9df7bbdd20d819ed77b28534c491ecab47877d626eb23eb7683d7f96470d"
+ },
+ {
+  "key": "clean/book-jesus-helps-and-heals/s4-p1.jpg",
+  "bytes": 87560,
+  "sha256": "28e3c4e31db5e72b79e08f7c4311c98d54e9ffcc68484071cee6e9ec92edd0ad"
+ },
+ {
+  "key": "clean/book-jesus-helps-and-heals/s4-p2.jpg",
+  "bytes": 115883,
+  "sha256": "482f6e5ba860c0abd6ba9064f1f2d5fe4c9b3a6f233c1473c62eef6c6573aded"
+ },
+ {
+  "key": "clean/book-jesus-helps-and-heals/s4-p3.jpg",
+  "bytes": 107464,
+  "sha256": "d28b06f6337fcb2c4f839dacdfde999df2c851377f2ef8af9deef000a981a205"
+ },
+ {
+  "key": "clean/book-jesus-helps-and-heals/s4-p4.jpg",
+  "bytes": 89906,
+  "sha256": "ab4b5a021022efde9b2d3b38c2ed1e06fa64e068629f0adbc8323104bf7a2add"
+ },
+ {
+  "key": "clean/book-jesus-helps-and-heals/s4-p5.jpg",
+  "bytes": 98613,
+  "sha256": "5ab475c182001c4c0fe6900d1d37c36380d7911ba7e166c1b542d21eca47835f"
+ },
+ {
+  "key": "clean/book-jesus-teaches-us/s1-p1.jpg",
+  "bytes": 149904,
+  "sha256": "042cfa18cbc313e8ddb3d729ff568efa88f7ca9d8a2057ce712343b19b1e60f3"
+ },
+ {
+  "key": "clean/book-jesus-teaches-us/s1-p2.jpg",
+  "bytes": 111314,
+  "sha256": "8e9b93134d8856d6c630c6ded1fb52188f9260149c09ba1e26565a167362371d"
+ },
+ {
+  "key": "clean/book-jesus-teaches-us/s1-p3.jpg",
+  "bytes": 175438,
+  "sha256": "c56d186781bcea77e7a71dc17e59515b9206ed914869dd3e7d22e050e904314a"
+ },
+ {
+  "key": "clean/book-jesus-teaches-us/s1-p4.jpg",
+  "bytes": 126232,
+  "sha256": "7f1a6049012436a29221dfe01a0a8e3e887133fd37b37a7d02accb6fd0edd37e"
+ },
+ {
+  "key": "clean/book-jesus-teaches-us/s1-p5.jpg",
+  "bytes": 93090,
+  "sha256": "78acb3cd06fa06de82b15a15f3698be902a9e2705705beff2ea85c463d49c870"
+ },
+ {
+  "key": "clean/book-jesus-teaches-us/s2-p1.jpg",
+  "bytes": 105247,
+  "sha256": "c4dde533aedac440fc1aea1247948c7b003164089314f40851ad10a12881d330"
+ },
+ {
+  "key": "clean/book-jesus-teaches-us/s2-p2.jpg",
+  "bytes": 101528,
+  "sha256": "ca07dc95f39110f09d26d397bb6f922ae92099026bda65535d75d35013dda403"
+ },
+ {
+  "key": "clean/book-jesus-teaches-us/s2-p3.jpg",
+  "bytes": 123503,
+  "sha256": "c371f5dd564799062bad5e010adbd11e78612724c04268c4cb66ec0d7efc2f09"
+ },
+ {
+  "key": "clean/book-jesus-teaches-us/s2-p4.jpg",
+  "bytes": 143546,
+  "sha256": "b1cb4324eb8126025bdccbec8b241591a2b5cfe619671818a4bb662e45493e6d"
+ },
+ {
+  "key": "clean/book-jesus-teaches-us/s2-p5.jpg",
+  "bytes": 110940,
+  "sha256": "7c20b64753ae9e7e20fc2738fa716571a4df2fb77641c74de7cee212e2a5bad0"
+ },
+ {
+  "key": "clean/book-jesus-teaches-us/s3-p1.jpg",
+  "bytes": 85490,
+  "sha256": "24745973b7159d29af98a34ded857496281ba8fdc0b5a4b317f8e84ea1161b3c"
+ },
+ {
+  "key": "clean/book-jesus-teaches-us/s3-p2.jpg",
+  "bytes": 67085,
+  "sha256": "083194abf846f8719eb76faaee1838d2db07670fb67acfffb57206646cd88765"
+ },
+ {
+  "key": "clean/book-jesus-teaches-us/s3-p3.jpg",
+  "bytes": 85093,
+  "sha256": "83ffe4a751360424b21f31ddfc5e1b19eb565645c6349652947cd07a731a831c"
+ },
+ {
+  "key": "clean/book-jesus-teaches-us/s3-p4.jpg",
+  "bytes": 94377,
+  "sha256": "797a17f26b789a808762594afe9df16742fca95c445fd2159e9c01d7a1787f7f"
+ },
+ {
+  "key": "clean/book-jesus-teaches-us/s3-p5.jpg",
+  "bytes": 122528,
+  "sha256": "86feacc5a8f05200ab9abff45513289ea8fc2800d100e6814547443bd42c337a"
+ },
+ {
+  "key": "clean/book-jesus-teaches-us/s4-p1.jpg",
+  "bytes": 101054,
+  "sha256": "b02b111ccf7a60310fe26aa95d370c737142fbe07d05a937bd6fe6087eb5905a"
+ },
+ {
+  "key": "clean/book-jesus-teaches-us/s4-p2.jpg",
+  "bytes": 102332,
+  "sha256": "5cada5b9a9eb70f5757f86c722447294e53966106c1ca64c9f0187363cfb720b"
+ },
+ {
+  "key": "clean/book-jesus-teaches-us/s4-p3.jpg",
+  "bytes": 116126,
+  "sha256": "4f65ba56276eb399d252e14f7dbf7761edc39e4c867cddd32a9f045bd65e5777"
+ },
+ {
+  "key": "clean/book-jesus-teaches-us/s4-p4.jpg",
+  "bytes": 163995,
+  "sha256": "30159940525aa75228d627f41488474a8c1d968c6ab77f34fe4ab3657f116c9d"
+ },
+ {
+  "key": "clean/book-jesus-teaches-us/s4-p5.jpg",
+  "bytes": 137806,
+  "sha256": "31573cf5a48e217e7a4be2c8c584199532bc6277a61e0e77edd6fdba7cbc5883"
+ },
+ {
+  "key": "clean/book-the-first-christmas/s1-p1.jpg",
+  "bytes": 76625,
+  "sha256": "86ad0c8753df9e706644089a74c69333e2f328cbbe93e6d6c86649f55d327984"
+ },
+ {
+  "key": "clean/book-the-first-christmas/s1-p2.jpg",
+  "bytes": 90137,
+  "sha256": "5b6ad46783f50e47486ca58eac40d1c9c0eae860088d5c7e6f77f293f605e47f"
+ },
+ {
+  "key": "clean/book-the-first-christmas/s1-p3.jpg",
+  "bytes": 81950,
+  "sha256": "3ccad73349999cfb14f7863ccd5b12b5f78dfe45df78e2579cb0e4b578121e1c"
+ },
+ {
+  "key": "clean/book-the-first-christmas/s1-p4.jpg",
+  "bytes": 84689,
+  "sha256": "88cd8243bfae62aafee12aa4e0888e10b00b2d9ef2dd2a6fd2bc3c0fcb960de3"
+ },
+ {
+  "key": "clean/book-the-first-christmas/s1-p5.jpg",
+  "bytes": 141264,
+  "sha256": "6ea7b0ab60ad6024ed9eed58afcdfa9d2f6105b33e58144f1456aa1e37db226f"
+ },
+ {
+  "key": "clean/book-the-first-christmas/s2-p1.jpg",
+  "bytes": 101780,
+  "sha256": "9bf4ebd5cb197eef0ecb878074560b22c68b4c5352e71764c1dcb862fa8ac39d"
+ },
+ {
+  "key": "clean/book-the-first-christmas/s2-p2.jpg",
+  "bytes": 120784,
+  "sha256": "af12ec2d4c1143c9a1d1a62c188a44c2c827ab24b32ca6c03410765ac10d459f"
+ },
+ {
+  "key": "clean/book-the-first-christmas/s2-p3.jpg",
+  "bytes": 116559,
+  "sha256": "5f5fa388923224d59fe1614d33f72b52a3597356c9ddcb609e0a24779c18840c"
+ },
+ {
+  "key": "clean/book-the-first-christmas/s2-p4.jpg",
+  "bytes": 111754,
+  "sha256": "9571d404fc7d6ea3414212c2644c859c84b9dd576a95e1e455471f881a2cd00f"
+ },
+ {
+  "key": "clean/book-the-first-christmas/s2-p5.jpg",
+  "bytes": 102486,
+  "sha256": "41e3e5822c5a55c762ec229bc8d0aa6c97f1f6de9b2bd7b9ee9dd9382771b661"
+ },
+ {
+  "key": "clean/book-the-first-christmas/s3-p1.jpg",
+  "bytes": 92034,
+  "sha256": "7f4901ff5c806f3bf13440f6e1b9975b8e619ca69b793687bb0cbaa538eb7517"
+ },
+ {
+  "key": "clean/book-the-first-christmas/s3-p2.jpg",
+  "bytes": 110082,
+  "sha256": "234652ca6d3ba89d6b7381a6782f90d804572d9d76ccc1643df8a011c65218fd"
+ },
+ {
+  "key": "clean/book-the-first-christmas/s3-p3.jpg",
+  "bytes": 146896,
+  "sha256": "065d7459c7c60f272a713b0219fbc2d6d23afc203a218bf8bf8c07479a590887"
+ },
+ {
+  "key": "clean/book-the-first-christmas/s3-p4.jpg",
+  "bytes": 124183,
+  "sha256": "b3ffda5b6414bbe01546181e852f95f3d3fbf0c770a9ca9b927e166e354f1009"
+ },
+ {
+  "key": "clean/book-the-first-christmas/s3-p5.jpg",
+  "bytes": 116196,
+  "sha256": "8327143f4e4bb085ba210314195088f6c505a9e62f7b268d1c438863687dee29"
+ },
+ {
+  "key": "clean/book-the-first-christmas/s4-p1.jpg",
+  "bytes": 110456,
+  "sha256": "9725527c4880dca3ff88d900bdeebcec2cfe3838de449c75ff460c0f83b58812"
+ },
+ {
+  "key": "clean/book-the-first-christmas/s4-p2.jpg",
+  "bytes": 100067,
+  "sha256": "1f69cce57e4367b3d0579292d82d4dc865dc7acf97da45e833118cfa124d4fcf"
+ },
+ {
+  "key": "clean/book-the-first-christmas/s4-p3.jpg",
+  "bytes": 144960,
+  "sha256": "9ab416896f2b0262135363373083e8d66d64d0fa2e94fb3b885a20d81342da1b"
+ },
+ {
+  "key": "clean/book-the-first-christmas/s4-p4.jpg",
+  "bytes": 127812,
+  "sha256": "21ef13a0456de57ebc28428edaca94ffd60f1bafa39f5ecaa0ecc9f4c79458a1"
+ },
+ {
+  "key": "clean/book-the-first-christmas/s4-p5.jpg",
+  "bytes": 110728,
+  "sha256": "97b48f13e01c5ec8cbed9561fe1aa0248db829967bb3df559c1d5264ed4d9bbc"
+ },
+ {
   "key": "covers/06-baby-moses.jpg",
   "bytes": 215208,
   "sha256": "c7bc0d7ca5f4e0316c051b938caffbb509f53028d86975946777b9d809ff96fb"

@@ -4,7 +4,8 @@ import { router, Stack, useLocalSearchParams } from 'expo-router';
 import React, { useEffect, useRef, useState } from 'react';
 import { Animated, Image, Platform, Pressable, Text, useWindowDimensions, View } from 'react-native';
 import { configureAudio, Progress } from '@/audio/PicturePlayer';
-import { getStory, isPlayable, picturesFor, songsForStory } from '@/content/registry';
+import { getStory, isPlayable, picturesAreBookArt, picturesFor, songsForStory } from '@/content/registry';
+import { driftTransform, useDrift } from '@/audio/PictureFrame';
 import { sampleLimit } from '@/content/types';
 import { useKidMode } from '@/state/kidMode';
 import { useParentCheck } from '@/ui/ParentCheck';
@@ -49,6 +50,7 @@ export default function BigScreen() {
     pictures.forEach((p) => { const uri = (p as { uri?: string })?.uri; if (uri && /^https?:/.test(uri)) Image.prefetch(uri).catch(() => {}); });
   }, [story?.id]);
   const [shown, setShown] = useState(0); // last picture that finished loading
+  const moving = !!story && picturesAreBookArt(story.id);
   const wake = () => {
     setShowControls(true);
     Animated.timing(fade, { toValue: 1, duration: 200, useNativeDriver: Platform.OS !== 'web' }).start();
@@ -74,6 +76,14 @@ export default function BigScreen() {
     return () => window.removeEventListener('keydown', onKey);
   }, [source, pictures.length]);
 
+  // With a recording the pictures follow the audio; without one, the grown-up turns them.
+  const page = !source
+    ? Math.min(manual, Math.max(0, pictures.length - 1))
+    : pictures.length && status.duration > 0
+      ? Math.min(pictures.length - 1, Math.floor((status.currentTime / status.duration) * pictures.length))
+      : 0;
+  const drift = useDrift(moving, page);
+
   if (!story || !isPlayable(story.release)) {
     return (
       <View style={{ flex: 1, backgroundColor: '#000', alignItems: 'center', justifyContent: 'center' }}>
@@ -83,12 +93,6 @@ export default function BigScreen() {
     );
   }
 
-  // With a recording the pictures follow the audio; without one, the grown-up turns them.
-  const page = !source
-    ? Math.min(manual, Math.max(0, pictures.length - 1))
-    : pictures.length && status.duration > 0
-      ? Math.min(pictures.length - 1, Math.floor((status.currentTime / status.duration) * pictures.length))
-      : 0;
   const toggle = () => {
     if (!source) return;
     if (status.playing) player.pause();
@@ -106,7 +110,7 @@ export default function BigScreen() {
           <View style={{ width, height }}>
             {/* The picture already on screen stays underneath until the next one has loaded. */}
             {shown !== page && pictures[shown] ? <Image source={pictures[shown]} style={{ position: 'absolute', width, height }} resizeMode="contain" /> : null}
-            <Image key={page} source={pictures[page]} onLoad={() => setShown(page)} style={{ position: 'absolute', width, height }} resizeMode="contain" accessibilityLabel={`${story.title}, picture ${page + 1}`} />
+            <Animated.Image key={page} source={pictures[page]} onLoad={() => setShown(page)} style={{ position: 'absolute', width, height, transform: moving ? driftTransform(drift, page, width) : [] }} resizeMode="contain" accessibilityLabel={`${story.title}, picture ${page + 1}`} />
           </View>
         ) : (
           <Cover story={story} width={Math.min(width, height * 1.5)} height={Math.min(height, width / 1.5)} radius={0} iconScale={0.3} />

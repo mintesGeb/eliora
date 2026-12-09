@@ -1,7 +1,8 @@
 import React, { useEffect, useRef } from 'react';
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
-import { Animated, Image, Platform, Text, View } from 'react-native';
+import { Animated, Easing, Platform, Text, View } from 'react-native';
+import { picturesAreBookArt } from '@/content/registry';
 import { useListenMode } from '@/state/listenMode';
 import type { Story } from '@/content/types';
 import type { Img } from '@/content/assets';
@@ -9,7 +10,8 @@ import { Cover } from '@/ui/cards';
 import { F, R, useTheme } from '@/ui/theme';
 
 /**
- * One still picture at a time with a gentle fade between pages. No motion inside a picture.
+ * One picture at a time with a gentle fade between pages. Pictures from a scene set stay still;
+ * book pages (the fallback) drift slowly, zooming and panning a little, alternating direction.
  * Stories without pictures yet show their book's cover art instead. In Listen mode it shows a
  * calm, still card instead of the pictures.
  */
@@ -21,6 +23,8 @@ export function PictureFrame({ pictures, index, width, story, edge }: { pictures
     fade.setValue(0.3);
     Animated.timing(fade, { toValue: 1, duration: 500, useNativeDriver: Platform.OS !== 'web' }).start();
   }, [index]);
+  const moving = !!story && picturesAreBookArt(story.id);
+  const drift = useDrift(moving, index);
 
   const listen = useListenMode();
   const radius = edge ? 0 : R.xl;
@@ -48,8 +52,32 @@ export function PictureFrame({ pictures, index, width, story, edge }: { pictures
   }
   return (
     <Animated.View style={[frame, { opacity: fade }]}>
-      <Image source={pictures[index]} style={{ width, height, borderRadius: radius }} resizeMode="cover" accessibilityIgnoresInvertColors />
+      <View style={{ width, height, borderRadius: radius, overflow: 'hidden' }}>
+        <Animated.Image source={pictures[index]} style={{ width, height, transform: moving ? driftTransform(drift, index, width) : [] }} resizeMode="cover" accessibilityIgnoresInvertColors />
+      </View>
       {fadeOut}
     </Animated.View>
   );
+}
+
+/** 0 -> 1 over a long, gentle stretch each time the picture changes (only when moving). */
+export function useDrift(moving: boolean, index: number) {
+  const t = useRef(new Animated.Value(0)).current;
+  useEffect(() => {
+    if (!moving) return;
+    t.setValue(0);
+    const a = Animated.timing(t, { toValue: 1, duration: 22000, easing: Easing.inOut(Easing.sin), useNativeDriver: Platform.OS !== 'web' });
+    a.start();
+    return () => a.stop();
+  }, [moving, index]);
+  return t;
+}
+
+/** Slow zoom and pan; even pictures zoom in drifting left, odd ones zoom out drifting right. */
+export function driftTransform(t: Animated.Value, index: number, width: number) {
+  const zoomIn = index % 2 === 0;
+  const scale = t.interpolate({ inputRange: [0, 1], outputRange: zoomIn ? [1.04, 1.14] : [1.14, 1.04] });
+  const shift = width * 0.035;
+  const translateX = t.interpolate({ inputRange: [0, 1], outputRange: zoomIn ? [shift, -shift] : [-shift, shift] });
+  return [{ scale }, { translateX }];
 }
