@@ -35,14 +35,14 @@ Status: **logged** → **building** → **done**. Show him a preview before publ
 
 ## 2. Gold strip on the selected tab (logged 2026-12-09)
 
-**Status:** built, previewed (`preview-tab-indicator.png`), waiting for MG's OK to publish.
+**Status:** done (2026-12-09).
 - A short gold strip on the tab bar's top edge, as wide as the selected tab, that slides to the new tab when tabs change. Same idea as the Rooted app's green one.
 
 ---
 
 ## 3. Song favorites and playlists (logged 2026-12-09)
 
-**Status:** logged
+**Status:** done (2026-12-09). Open question: should playlists show in Kid mode?
 
 **What MG asked for**
 - Songs get hard to find as the list grows. Each family needs its own place for them.
