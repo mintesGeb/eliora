@@ -89,6 +89,11 @@ export const overrides: Record<string, StoryOverride> = {
     song: 'audio/41-jesus-washes-feet/song.m4a',
     release: { state: 'available' }, // playable for testing before YouTube release (MG, 2026-12-05)
   },
+  '22-jesus-walks-on-water': { narration: 'audio/22-jesus-walks-on-water/narration.m4a', song: 'audio/22-jesus-walks-on-water/song.m4a' },
+  '43-wise-and-foolish-builders': { narration: 'audio/43-wise-and-foolish-builders/narration.m4a', song: 'audio/43-wise-and-foolish-builders/song.m4a' },
+  '44-lost-coin': { narration: 'audio/44-lost-coin/narration.m4a', song: 'audio/44-lost-coin/song.m4a' },
+  '45-woman-touched-cloak': { narration: 'audio/45-woman-touched-cloak/narration.m4a', song: 'audio/45-woman-touched-cloak/song.m4a' },
+  '46-widows-two-coins': { narration: 'audio/46-widows-two-coins/narration.m4a', song: 'audio/46-widows-two-coins/song.m4a' },
   '42-sower-and-seeds': {
     narration: 'audio/42-sower-and-seeds/narration.m4a',
     song: 'audio/42-sower-and-seeds/song.m4a',
