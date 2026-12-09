@@ -15,6 +15,8 @@ type Api = Data & {
   toggleFavorite: (storyId: string) => void;
   /** Saved spot in a recording, if it's worth resuming (not at the very start or end). */
   resumeAt: (id: string) => number | null;
+  /** How long the recording was when the position was saved (to ignore positions from an older, different-length recording). */
+  savedLength: (id: string) => number | null;
   savePosition: (id: string, t: number, d: number) => void;
   clearPosition: (id: string) => void;
   /** Listen mode for parents (see useListenMode). */
@@ -55,6 +57,7 @@ export function LibraryProvider({ children }: { children: React.ReactNode }) {
       const p = data.positions[id];
       return p && p.t > 10 && p.t < p.d - 15 ? p.t : null;
     },
+    savedLength: (id) => data.positions[id]?.d ?? null,
     savePosition: (id, t, d) => {
       const cur = latest.current;
       write({ ...cur, positions: { ...cur.positions, [id]: { t, d, at: new Date().toISOString() } } });

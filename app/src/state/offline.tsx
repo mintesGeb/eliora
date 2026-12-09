@@ -1,4 +1,5 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { audioBytes } from '@/content/generated/audioBytes';
 import { Directory, File, Paths } from 'expo-file-system';
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import { Platform } from 'react-native';
@@ -51,9 +52,17 @@ export function OfflineProvider({ children }: { children: React.ReactNode }) {
       .then((v) => {
         if (!v) return;
         const d: Index = JSON.parse(v);
-        // Use only files that are really still on the phone.
+        // Use only files that are really still on the phone, and still the current recording:
+        // a recording replaced under the same name (a new narration) has a different size, so the
+        // old copy is deleted and the story streams the new one until it's saved again.
         for (const [key, f] of Object.entries(d.files)) {
-          try { if (new File(f.uri).exists) setLocal(key, f.uri); else delete d.files[key]; } catch { delete d.files[key]; }
+          const want = audioBytes[key];
+          const stale = want !== undefined && f.bytes > 0 && f.bytes !== want;
+          try {
+            const file = new File(f.uri);
+            if (file.exists && !stale) setLocal(key, f.uri);
+            else { if (file.exists) file.delete(); delete d.files[key]; }
+          } catch { delete d.files[key]; }
         }
         setIndex(d);
       })

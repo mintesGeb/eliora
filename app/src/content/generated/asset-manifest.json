@@ -1,8 +1,28 @@
 [
  {
+  "key": "audio/01-david-and-goliath/narration.m4a",
+  "bytes": 4073595,
+  "sha256": "d5e4388841ab7b96e17d6964524f2db84d8d2b5f6f164c0d4ad21e358484866c"
+ },
+ {
+  "key": "audio/01-david-and-goliath/song.m4a",
+  "bytes": 1300303,
+  "sha256": "a189ab3e24f238705706fa7607e1ce54e02f32513f49732414459a00d5409b7b"
+ },
+ {
+  "key": "audio/02-noahs-ark/narration.m4a",
+  "bytes": 5376680,
+  "sha256": "0316b11724f9dffa53df005b114938fb2e91297f192e732a7567c7cb13be7701"
+ },
+ {
   "key": "audio/02-noahs-ark/song.m4a",
   "bytes": 1346477,
   "sha256": "f34544986baf09e90161f05e4aefc0f33272f62f94356d7f0ec1a3d7bd918c02"
+ },
+ {
+  "key": "audio/03-daniel/narration.m4a",
+  "bytes": 3484843,
+  "sha256": "a1331be7983d30d4153aefdf8ae8a202c387bdf2fffe53f59e6febcf58cdc580"
  },
  {
   "key": "audio/03-daniel/song.m4a",
@@ -10,9 +30,19 @@
   "sha256": "3441dc0e1f5948d6b61a5ac256268f89dbc6ce7d1d9c1724a6aab17b046ce288"
  },
  {
+  "key": "audio/04-jonah/narration.m4a",
+  "bytes": 3930554,
+  "sha256": "3244d17fbcae744cc58c0091598aaf2f6398b12d54221a6f5efe6a8467ebf56d"
+ },
+ {
   "key": "audio/04-jonah/song.m4a",
   "bytes": 1628352,
   "sha256": "0b25034ec028bb84a2a4c450b587fcc84a3c16698c335dc6565cb727f83c86ed"
+ },
+ {
+  "key": "audio/05-creation/narration.m4a",
+  "bytes": 3189051,
+  "sha256": "dbd76adbe73b2da2eae0a5ee27f025b9c831a1401a82f053f74442b09b70e16c"
  },
  {
   "key": "audio/05-creation/song.m4a",
@@ -20,14 +50,29 @@
   "sha256": "5cfa1d6ee7035efb80ce5c374171b560e349f66a8ebb581418c79396d200410a"
  },
  {
+  "key": "audio/06-baby-moses/narration.m4a",
+  "bytes": 3182229,
+  "sha256": "946e030832263d0e654f7372a53797212b6bf14ba37299a64cfc2b57e17bcea8"
+ },
+ {
   "key": "audio/06-baby-moses/song.m4a",
   "bytes": 1638830,
   "sha256": "e2ee0c7841f03797c95177b7483968886dbc79b5346ad1f4718af367631662db"
  },
  {
+  "key": "audio/07-jesus-calms-the-storm/narration.m4a",
+  "bytes": 3191735,
+  "sha256": "5cadb231409e47beb9b6ee10ee672da0bb653838aca1dc840cd21576a49c86b3"
+ },
+ {
   "key": "audio/07-jesus-calms-the-storm/song.m4a",
   "bytes": 1681367,
   "sha256": "7bd791f151a1b226f3d87e047d7143f9da80190e03fbd863e58c02f3129a9564"
+ },
+ {
+  "key": "audio/08-feeding-the-5000/narration.m4a",
+  "bytes": 2973596,
+  "sha256": "16c78b3db9918518133ebda774e2b2afec3d762bea28b19a7fd2a2f44ef06fc7"
  },
  {
   "key": "audio/08-feeding-the-5000/song.m4a",
@@ -40,9 +85,19 @@
   "sha256": "41f333670f2ff428d7e4337770f7c780dee91bd78eb4dbe815fc59083264b5cf"
  },
  {
+  "key": "audio/10-zacchaeus/narration.m4a",
+  "bytes": 3620556,
+  "sha256": "ba439dd84ce3fd3857fed9f269b0925ca5e45e8925d5ae210f4fdb3d4783a8ae"
+ },
+ {
   "key": "audio/10-zacchaeus/song.m4a",
   "bytes": 1818239,
   "sha256": "e7314b2671a69287a284eaa9447fad4d4e9d99f018209a0ad85eebb2ea43adac"
+ },
+ {
+  "key": "audio/11-joseph-and-his-coat/narration.m4a",
+  "bytes": 3646910,
+  "sha256": "454a1c956edc03780d823bd92dc2c366892e8a52d7c4dedd6506af26ccc56d89"
  },
  {
   "key": "audio/11-joseph-and-his-coat/song.m4a",
@@ -50,9 +105,19 @@
   "sha256": "af70a18d4e10b79413ea6cf118080cfad330a171df2087d443d642f1d56b68ba"
  },
  {
+  "key": "audio/12-ruth-and-naomi/narration.m4a",
+  "bytes": 4198127,
+  "sha256": "95e7e9e20adef9e7b99975590610e9a284fb4acd125800894aa637aceb95b76b"
+ },
+ {
   "key": "audio/12-ruth-and-naomi/song.m4a",
   "bytes": 1985047,
   "sha256": "ed619df0a2cc11ec630b97d6f2a55babbbff9d6148aa949439bf9eedb92ae679"
+ },
+ {
+  "key": "audio/13-gideon/narration.m4a",
+  "bytes": 4681162,
+  "sha256": "d6b06f43b09d88f97232125191090ddd9d148dad1ab11f099724dbbf9edd3637"
  },
  {
   "key": "audio/13-gideon/song.m4a",
@@ -60,9 +125,19 @@
   "sha256": "30d4074b186adc478c4bb3ff6a3f18984541c9092036adb615a6a3dac449741a"
  },
  {
+  "key": "audio/14-elijah-and-the-ravens/narration.m4a",
+  "bytes": 3796296,
+  "sha256": "be0a760035878d834bb6878b54c4cbe3c0dc3f03a98a28263b036a7b392fd86b"
+ },
+ {
   "key": "audio/14-elijah-and-the-ravens/song.m4a",
   "bytes": 1184442,
   "sha256": "5d851ee3625145c11f79106953d66938a4b5a52216a829b7adc71fda32d30c6b"
+ },
+ {
+  "key": "audio/15-queen-esther/narration.m4a",
+  "bytes": 5180113,
+  "sha256": "4c5f81ca5c997d4fc9462c43eab3b5873fada0afd39f0eee8848bb3d8b746675"
  },
  {
   "key": "audio/15-queen-esther/song.m4a",
@@ -70,9 +145,19 @@
   "sha256": "832d759a6a47b4add46dfcd916ba1c63683b1109161acf26b3ab4366baaaf4e9"
  },
  {
+  "key": "audio/16-the-lost-sheep/narration.m4a",
+  "bytes": 4060609,
+  "sha256": "cc83a4fd34a5f80b7030290a6e59d2406ef29e85ffa4e6c2e43fcdd7f6652ad2"
+ },
+ {
   "key": "audio/16-the-lost-sheep/song.m4a",
   "bytes": 1695178,
   "sha256": "cd0f22881662be849360de210746f97d1dc7b187f53b51e166177e9c9aec4125"
+ },
+ {
+  "key": "audio/17-the-prodigal-son/narration.m4a",
+  "bytes": 3454922,
+  "sha256": "f382b38b041154b1f82b0f97cbcef487c60762e1971401c3ff09c3ad8b297e00"
  },
  {
   "key": "audio/17-the-prodigal-son/song.m4a",
@@ -80,9 +165,19 @@
   "sha256": "cf99b29b6a36173301e0d72a35b2bf9abd04cabce46df0e4fd8aff1886f8ab21"
  },
  {
+  "key": "audio/18-jesus-blesses-the-children/narration.m4a",
+  "bytes": 2987646,
+  "sha256": "3fb385c8bc722d83b8ee9701ea7a18738ffec6061fe9dd86774751aaa819650c"
+ },
+ {
   "key": "audio/18-jesus-blesses-the-children/song.m4a",
   "bytes": 1313997,
   "sha256": "cc5a51ec7284971a876fef984fe54fe6088ef175803a03087ba8851f47abb2db"
+ },
+ {
+  "key": "audio/19-pauls-shipwreck/narration.m4a",
+  "bytes": 4582708,
+  "sha256": "fd6a64981a93c80549f085a7f03378ce43de7b334721a9d33cbcdffe39b3f0b8"
  },
  {
   "key": "audio/19-pauls-shipwreck/song.m4a",
@@ -90,9 +185,19 @@
   "sha256": "186916175158a30e348a346e4b38a85a7479a15ce29e07cf15e3b6dc36fbe79c"
  },
  {
+  "key": "audio/20-blind-bartimaeus/narration.m4a",
+  "bytes": 3553594,
+  "sha256": "641051b22de0941f11bb670d41934315879ed5156bd65aeafa29002e06b1ae6e"
+ },
+ {
   "key": "audio/20-blind-bartimaeus/song.m4a",
   "bytes": 2126808,
   "sha256": "168949b03eaafb1ae96c4b741647034ef4b926a0d319cb7596e7044c1753f05f"
+ },
+ {
+  "key": "audio/21-ten-thankful-friends/narration.m4a",
+  "bytes": 3050639,
+  "sha256": "283f8704ea560718deb4955353762d47ff2b142fdf80cd8d9f2b19c3db586f38"
  },
  {
   "key": "audio/21-ten-thankful-friends/song.m4a",
@@ -101,8 +206,8 @@
  },
  {
   "key": "audio/23-birth-of-jesus/narration.m4a",
-  "bytes": 4824579,
-  "sha256": "c2a802e4b7643551999c46b96feaf496cfcb65f1d1ba657e48353dc27ce96253"
+  "bytes": 4430135,
+  "sha256": "e992aac13c27481f930022318dcc8ac0f30515e58dc70897c87d639cfb6e4f5e"
  },
  {
   "key": "audio/23-birth-of-jesus/song.m4a",
@@ -111,8 +216,8 @@
  },
  {
   "key": "audio/24-miriams-thank-you-dance/narration.m4a",
-  "bytes": 4575921,
-  "sha256": "4f988c3b29d974c66d13730cfca0a099b0159a68109f0e983a1b7d1d545e7292"
+  "bytes": 3740855,
+  "sha256": "b4e1c8740526e21b2115ee9fb687ca0c507d550b3e0f9584e7bdc7cf9696ee2e"
  },
  {
   "key": "audio/24-miriams-thank-you-dance/song.m4a",
@@ -121,8 +226,8 @@
  },
  {
   "key": "audio/25-an-angel-visits-mary/narration.m4a",
-  "bytes": 4898111,
-  "sha256": "e1592f3418fe87a2641989116daa299ae489b5813f02ae7dc7a191a8401dd905"
+  "bytes": 4017112,
+  "sha256": "841af883307d383e968caa132b8211036f30031fa6e7ace5a7a293918b3e9666"
  },
  {
   "key": "audio/25-an-angel-visits-mary/song.m4a",
@@ -131,8 +236,8 @@
  },
  {
   "key": "audio/26-wise-men-follow-the-star/narration.m4a",
-  "bytes": 4172494,
-  "sha256": "ce50440640f564ea2b38fc564ed5ccb1a6ba852018b5d67fae117fe555c49553"
+  "bytes": 3749031,
+  "sha256": "99fea6590d8ffb449057f0fa26161a29e9c5cef8b4d8b47a0420073f5bc53186"
  },
  {
   "key": "audio/26-wise-men-follow-the-star/song.m4a",
@@ -151,8 +256,8 @@
  },
  {
   "key": "audio/28-joshua-and-jericho/narration.m4a",
-  "bytes": 4094607,
-  "sha256": "95fa12cb8beddec8605f79faa7de00a90783294f75976a7dd9cd2006e3ddb304"
+  "bytes": 3429681,
+  "sha256": "7b6ffc4927b2419ba3e595c992542dbd60ed397fbed71acc66a6f4c296beeeb9"
  },
  {
   "key": "audio/28-joshua-and-jericho/song.m4a",
@@ -161,8 +266,8 @@
  },
  {
   "key": "audio/29-moses-and-the-burning-bush/narration.m4a",
-  "bytes": 4420013,
-  "sha256": "a4cfc73aa96f1ec5e430f201da520193c3b5698da8e2758c5fecfcfa223ef93f"
+  "bytes": 3658862,
+  "sha256": "3b39140fc0646d0508e027b74e5b929f6f845ac8dc4f7edcb6523d0f3a339dfc"
  },
  {
   "key": "audio/29-moses-and-the-burning-bush/song.m4a",
@@ -171,8 +276,8 @@
  },
  {
   "key": "audio/30-gods-best-gift/narration.m4a",
-  "bytes": 4210638,
-  "sha256": "4d87fc74893ffbc6cb2e004fa08b3f736b388819fbfae3b82d5060dc167c7231"
+  "bytes": 3195685,
+  "sha256": "fd13c27110b6c18c73efbff22c4f0b3f051d82dcccc404e000f15e9f202883cc"
  },
  {
   "key": "audio/30-gods-best-gift/song.m4a",
@@ -181,8 +286,8 @@
  },
  {
   "key": "audio/31-zechariah-elizabeth-and-john/narration.m4a",
-  "bytes": 4478875,
-  "sha256": "890561c22e5635ca9bf332270213a028348bc737bf9f3245781afe812db44da4"
+  "bytes": 3851545,
+  "sha256": "f3cb54fdb4d284f74797dde01fb45db7df40dc48b8f98c4dbac4e3af489535a5"
  },
  {
   "key": "audio/31-zechariah-elizabeth-and-john/song.m4a",
@@ -191,8 +296,8 @@
  },
  {
   "key": "audio/32-josephs-dream/narration.m4a",
-  "bytes": 4440626,
-  "sha256": "f2133994672f87345b25b3e9085bfd0db6fe202abcd7c91832ceddfeb44fb774"
+  "bytes": 3442410,
+  "sha256": "e7f888e2231344b0a706e32f8456e491457479d86bdb32ce2f141bf08d802b8e"
  },
  {
   "key": "audio/32-josephs-dream/song.m4a",
@@ -206,8 +311,8 @@
  },
  {
   "key": "audio/34-four-friends-and-the-roof/narration.m4a",
-  "bytes": 4511896,
-  "sha256": "f0b2eac695cab80f682e14f0c2cf4049e6b4332f2228d021e40b705dc8807888"
+  "bytes": 3603807,
+  "sha256": "ac3f49170d48bdee035cc7c2aebcd7e4126c05bf201acb5eaa7a0d1e59549bbd"
  },
  {
   "key": "audio/34-four-friends-and-the-roof/song.m4a",
@@ -216,8 +321,8 @@
  },
  {
   "key": "audio/35-he-is-alive/narration.m4a",
-  "bytes": 4452377,
-  "sha256": "d82496b8ad7d4c4533742f926ba6cf94113545145d6e1e961dd75909974ad67c"
+  "bytes": 3346766,
+  "sha256": "a6b05282e081f4f24919ab0e3c97608c935a39470e8e51c29dc06959237ce7ff"
  },
  {
   "key": "audio/35-he-is-alive/song.m4a",
@@ -226,8 +331,8 @@
  },
  {
   "key": "audio/36-jesus-calls-the-fishermen/narration.m4a",
-  "bytes": 4658715,
-  "sha256": "f2ff611a98cc16212367e7950cb53961261881efad87fab4c9e6c3e28ec2bb96"
+  "bytes": 3973417,
+  "sha256": "b3bc53203cd63fabf9020d21a7daf200d96103a2e88569ddb7c03585e28dcf68"
  },
  {
   "key": "audio/36-jesus-calls-the-fishermen/song.m4a",

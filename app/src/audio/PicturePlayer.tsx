@@ -124,8 +124,12 @@ export function PicturePlayer({ source, pictures, story, title, subtitle, onFini
   }, [player, source, title]);
   useEffect(() => { if (status.didJustFinish) onFinish?.(); }, [status.didJustFinish]);
   const lib = useLibrary();
-  const [resumeFrom] = useState(() => (resumeId ? lib.resumeAt(resumeId) : null));
-  const [offerResume, setOfferResume] = useState(resumeFrom !== null);
+  const [saved] = useState(() => (resumeId ? { t: lib.resumeAt(resumeId), d: lib.savedLength(resumeId) } : null));
+  // Offer to continue only once the length is known and matches the one the place was saved
+  // against: a recording replaced by a shorter or longer one makes the old place meaningless.
+  const sameRecording = !!saved?.d && status.duration > 0 && Math.abs(saved.d - status.duration) < 3;
+  const resumeFrom = saved?.t != null && sameRecording ? saved.t : null;
+  const [offerResume, setOfferResume] = useState(saved?.t != null);
   const lastSaved = useRef(0);
   useEffect(() => {
     if (!resumeId || !source || !status.duration) return;
