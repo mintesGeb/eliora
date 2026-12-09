@@ -47,6 +47,8 @@ pages_cache = {}
 made = {}
 with tempfile.TemporaryDirectory() as tmp:
     for slug, n in sorted(picks.items()):
+        # A pick is a spread number, or [spread, how far down to set the crop: 0 = top of page, 1 = bottom].
+        n, anchor = (n if isinstance(n, list) else [n, 0])
         key, spreads = story_of[slug_title[slug]]
         spread = Image.open(ROOT / "assets" / spreads[n]).convert("RGB")
         if key not in pages_cache:
@@ -68,7 +70,7 @@ with tempfile.TemporaryDirectory() as tmp:
         side = "L" if pale(full.crop((FW // 2, 0, FW, FH))) > pale(full.crop((0, 0, FW // 2, FH))) else "R"
         w = int(FW * 0.58); h = int(w / ASPECT)
         x0 = 0 if side == "L" else FW - w
-        y0 = 0  # top of the page: keeps heads and raised hands whole
+        y0 = int((FH - h) * anchor)  # top of the page by default: keeps heads and raised hands whole
         cover = full.crop((x0, y0, x0 + w, y0 + h)).resize((COVER_W, int(COVER_W / ASPECT)), Image.LANCZOS)
         cover.save(OUT / f"{slug}.jpg", quality=86, optimize=True)
         made[slug] = f"covers/{slug}.jpg"
