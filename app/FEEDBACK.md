@@ -68,3 +68,12 @@ Status: **logged** → **building** → **done**. Show him a preview before publ
 - Admin, maybe later: let MG edit what's in the ready-made playlists from the app instead of in code.
 
 ---
+
+## 4. Book pictures in the players (logged 2026-12-09)
+
+**Status:** fallback done (2026-12-09).
+- Stories without their own scene pictures now use the book pages' own pictures from the print PDFs, without the printed text, drifting slowly (pan and zoom).
+- The soft pale wash on the text side and, on some pages, a faint blank "Let's talk" box are part of those pictures and stay.
+- **Still wanted:** the original full Krea renders. When MG supplies them for a story, use them instead, and they stay still (no pan or zoom). The Krea connector can't reach his generation history.
+
+---
