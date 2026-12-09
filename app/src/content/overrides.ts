@@ -63,7 +63,7 @@ export const overrides: Record<string, StoryOverride> = {
   '30-gods-best-gift': { narration: 'audio/30-gods-best-gift/narration.m4a', song: 'audio/30-gods-best-gift/song.m4a', songRelease: { state: 'available' } },
   '31-zechariah-elizabeth-and-john': { narration: 'audio/31-zechariah-elizabeth-and-john/narration.m4a', song: 'audio/31-zechariah-elizabeth-and-john/song.m4a', songRelease: { state: 'available' } },
   '32-josephs-dream': { narration: 'audio/32-josephs-dream/narration.m4a', song: 'audio/32-josephs-dream/song.m4a', songRelease: { state: 'available' } },
-  '33-palm-sunday': { song: 'audio/33-palm-sunday/song.m4a', songRelease: { state: 'available' } },
+  '33-palm-sunday': { narration: 'audio/33-palm-sunday/narration.m4a', song: 'audio/33-palm-sunday/song.m4a', songRelease: { state: 'available' } },
   '34-four-friends-and-the-roof': { narration: 'audio/34-four-friends-and-the-roof/narration.m4a', song: 'audio/34-four-friends-and-the-roof/song.m4a', songRelease: { state: 'available' } },
   '35-he-is-alive': { narration: 'audio/35-he-is-alive/narration.m4a', song: 'audio/35-he-is-alive/song.m4a', songRelease: { state: 'available' } },
   '36-jesus-calls-the-fishermen': { narration: 'audio/36-jesus-calls-the-fishermen/narration.m4a', song: 'audio/36-jesus-calls-the-fishermen/song.m4a', songRelease: { state: 'available' } },
