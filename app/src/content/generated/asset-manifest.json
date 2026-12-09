@@ -80,6 +80,11 @@
   "sha256": "0a49d56917fd0dce2d7923c38211af6b0d5c307c5ca064210f553a04bac380cf"
  },
  {
+  "key": "audio/09-good-samaritan/narration.m4a",
+  "bytes": 3875793,
+  "sha256": "0975ae4597e88529dd1f6e29902ad1e5e3f4809d2d770e8578ebc73ae3919500"
+ },
+ {
   "key": "audio/09-good-samaritan/song.m4a",
   "bytes": 1652659,
   "sha256": "41f333670f2ff428d7e4337770f7c780dee91bd78eb4dbe815fc59083264b5cf"

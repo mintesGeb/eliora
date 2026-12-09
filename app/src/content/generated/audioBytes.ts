@@ -16,6 +16,7 @@ export const audioBytes: Record<string, number> = {
   'audio/07-jesus-calms-the-storm/song.m4a': 1681367,
   'audio/08-feeding-the-5000/narration.m4a': 2973596,
   'audio/08-feeding-the-5000/song.m4a': 1602341,
+  'audio/09-good-samaritan/narration.m4a': 3875793,
   'audio/09-good-samaritan/song.m4a': 1652659,
   'audio/10-zacchaeus/narration.m4a': 3620556,
   'audio/10-zacchaeus/song.m4a': 1818239,
