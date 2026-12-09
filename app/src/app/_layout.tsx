@@ -13,6 +13,7 @@ import { View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { AdminProvider, useAdmin } from '@/state/admin';
 import { FramingProvider } from '@/state/framing';
+import { PlaylistsProvider } from '@/state/playlists';
 import { AuthProvider, useAuth } from '@/state/auth';
 import { KidModeProvider, useKidMode } from '@/state/kidMode';
 import { LibraryProvider } from '@/state/library';
@@ -80,11 +81,13 @@ export default function RootLayout() {
           <KidModeProvider>
             <OfflineProvider>
             <LibraryProvider>
+            <PlaylistsProvider>
             <SharedRecordProvider>
               <ParentCheckProvider>
                 <Inner />
               </ParentCheckProvider>
             </SharedRecordProvider>
+            </PlaylistsProvider>
             </LibraryProvider>
             </OfflineProvider>
           </KidModeProvider>

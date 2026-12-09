@@ -1,6 +1,8 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useAudioPlayer, useAudioPlayerStatus, type AudioSource } from 'expo-audio';
-import { Stack } from 'expo-router';
+import { Stack, useLocalSearchParams } from 'expo-router';
+import { usePlaylists } from '@/state/playlists';
+import { playlistSongs } from '@/ui/PlaylistParts';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { FlatList, ScrollView, Text, useWindowDimensions, View } from 'react-native';
 import { LightsOut } from '@/audio/LightsOut';
@@ -19,6 +21,8 @@ import { useReleases } from '@/state/admin';
 type Item = { key: string; kind: 'story' | 'song'; title: string; storyId: string; audio: AudioRef; sample: number | null; lyrics?: string[] | null };
 type Mode = 'songs' | 'stories';
 const STOP_OPTIONS = [0, 20, 40, 60]; // minutes; 0 = play the whole list
+
+const songItem = (g: (typeof songs)[number]): Item => ({ key: g.id, kind: 'song', title: g.title, storyId: g.storyId, audio: g.audio ?? null, sample: sampleLimit(g.release), lyrics: g.lyrics });
 
 function buildQueue(mode: Mode): Item[] {
   if (mode === 'songs') {
@@ -47,7 +51,14 @@ export default function LongListen() {
   const { c } = useTheme();
   const { width } = useWindowDimensions();
   const [mode, setMode] = useState<Mode>('songs');
-  const queue = useMemo(() => buildQueue(mode), [mode]);
+  // Opened from a playlist (?list=id): play just that playlist's songs, in its order.
+  const { list: listId } = useLocalSearchParams<{ list?: string }>();
+  const pl = usePlaylists();
+  const plist = listId ? pl.get(listId) : undefined;
+  const queue = useMemo(
+    () => (plist ? playlistSongs(plist).filter((g) => g.audio).map(songItem) : buildQueue(mode)),
+    [mode, plist?.id, plist?.songIds.join(',')],
+  );
   const [i, setI] = useState(0);
   const [loop, setLoop] = useState(false);
   const [stopAfter, setStopAfter] = useState(0);
@@ -110,11 +121,15 @@ export default function LongListen() {
 
   const header = (
     <View style={{ alignItems: 'center' }}>
-      <Text style={{ color: c.accent, fontFamily: F.black, fontSize: 12, letterSpacing: 1.2 }}>LONG LISTEN</Text>
-      <View style={{ flexDirection: 'row', marginTop: 12, marginBottom: 16 }}>
-        <Chip label="Songs only" icon="musical-notes" active={mode === 'songs'} onPress={() => setMode('songs')} />
-        <Chip label="Stories + songs" icon="book" active={mode === 'stories'} onPress={() => setMode('stories')} />
-      </View>
+      <Text style={{ color: c.accent, fontFamily: F.black, fontSize: 12, letterSpacing: 1.2 }}>{plist ? 'PLAYLIST' : 'LONG LISTEN'}</Text>
+      {plist ? (
+        <Text style={{ color: c.text, fontFamily: F.black, fontSize: 22, marginTop: 6, marginBottom: 16 }}>{plist.name}</Text>
+      ) : (
+        <View style={{ flexDirection: 'row', marginTop: 12, marginBottom: 16 }}>
+          <Chip label="Songs only" icon="musical-notes" active={mode === 'songs'} onPress={() => setMode('songs')} />
+          <Chip label="Stories + songs" icon="book" active={mode === 'stories'} onPress={() => setMode('stories')} />
+        </View>
+      )}
       {current ? (
         <>
           <PictureFrame pictures={(() => { const st = getStory(current.storyId); const h = st && storyHeroImage(st); return h ? [h] : []; })()} index={0} width={Math.min(width, 640) - 40} story={getStory(current.storyId)} />
