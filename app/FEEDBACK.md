@@ -32,3 +32,39 @@ Status: **logged** → **building** → **done**. Show him a preview before publ
 - Kid mode: check what the menu should offer there. Most likely only the passcode exit, with no admin or account.
 
 ---
+
+## 2. Gold strip on the selected tab (logged 2026-12-09)
+
+**Status:** built, previewed (`preview-tab-indicator.png`), waiting for MG's OK to publish.
+- A short gold strip on the tab bar's top edge, as wide as the selected tab, that slides to the new tab when tabs change. Same idea as the Rooted app's green one.
+
+---
+
+## 3. Song favorites and playlists (logged 2026-12-09)
+
+**Status:** logged
+
+**What MG asked for**
+- Songs get hard to find as the list grows. Each family needs its own place for them.
+- **Favorites for songs:** a heart on every song, same as on stories. Favorites is always one of the playlists.
+- **Ready-made playlists** for everyone, about 4. Examples: Christmas songs, Jesus stories, Old Testament.
+- **Families' own playlists:** make a playlist, add a song to it ("Add to playlist"), and remove playlists, including the ready-made ones they don't want.
+
+**Notes for building**
+- What exists today:
+  - `src/app/playlist.tsx` plays everything in a row (all songs, or stories with their songs). Extend that player so it plays any playlist.
+  - Favorites are stories only (`library.tsx` → `favorites`). Add song favorites alongside.
+- Proposed ready-made set, to confirm with MG:
+  - Favorites (always there, can't be deleted).
+  - Christmas & Advent.
+  - Songs about Jesus.
+  - Old Testament heroes.
+  - Bedtime & calm (gentle songs). Could swap with another if he prefers.
+- Removing a ready-made playlist only hides it for that family. Offer "Bring back ready-made playlists" in case they change their mind.
+- Where the playlists live:
+  - Saved on the phone first, then synced to the parent's account (Supabase, like Kid mode settings) so they follow the family to a new phone.
+  - That needs one more SQL table. Show it to MG before he runs it.
+- Songs page: playlists shown as a row of tiles at the top. Tap one to see its songs, then Play all.
+- Admin, maybe later: let MG edit what's in the ready-made playlists from the app instead of in code.
+
+---
