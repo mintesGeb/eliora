@@ -11,7 +11,7 @@ import { HeroCard, HeroPill, Shelf } from '@/ui/cards';
 import { Body, F, Icon, Panel, R, Screen, ScreenTitle, SectionHeader, Small, Tap, useTheme } from '@/ui/theme';
 import { useReleases } from '@/state/admin';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { HomeMenuButton } from '@/ui/HomeMenu';
+import { TopActions } from '@/ui/TopActions';
 import { TOP_GAP, TopFade } from '@/ui/TopFade';
 import { SeasonStrip } from '@/ui/SeasonStrip';
 
@@ -101,7 +101,7 @@ export default function Home() {
         </View>
       </ScrollView>
       <TopFade />
-      <View style={{ position: 'absolute', top: insets.top + 12, right: 16 }}><HomeMenuButton /></View>
+      <TopActions top={insets.top + 12} />
     </Screen>
   );
 }

@@ -1,4 +1,5 @@
 import { router } from 'expo-router';
+import { TopActions } from '@/ui/TopActions';
 import React from 'react';
 import { Image, Pressable, ScrollView, Text, useWindowDimensions, View } from 'react-native';
 import { PRINT_FORMAT } from '@/content/books';
@@ -89,6 +90,7 @@ export default function Books() {
           );
         })}
       </ScrollView>
+      <TopActions />
     </Screen>
   );
 }

@@ -1,5 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
+import { TopActions } from '@/ui/TopActions';
 import React, { useState } from 'react';
 import { ScrollView, Text, useWindowDimensions, View } from 'react-native';
 import { charactersPhrase } from '@/content/characters';
@@ -68,6 +69,7 @@ export default function Shop() {
           <Small>New things are on the way. Every purchase opens outside the app after a grown-up check.</Small>
         </View>
       </ScrollView>
+      <TopActions />
     </Screen>
   );
 }

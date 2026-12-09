@@ -3,6 +3,7 @@ import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { TOP_GAP, TopFade } from '@/ui/TopFade';
+import { roundButton } from '@/ui/HomeMenu';
 import React from 'react';
 import { Pressable, ScrollView, Text, useWindowDimensions, View } from 'react-native';
 import { getBook, getStory, isPlayable, releaseLabel, songsForStory } from '@/content/registry';
@@ -40,12 +41,7 @@ export default function StoryPage() {
 
   return (
     <Screen>
-      <Stack.Screen options={{ title: '', headerRight: () => (
-        <Tap label={lib.isFavorite(story.id) ? 'Remove from favorites' : 'Add to favorites'} onPress={() => lib.toggleFavorite(story.id)}
-          style={{ width: 42, height: 42, borderRadius: 21, backgroundColor: 'rgba(8,10,30,0.45)', alignItems: 'center', justifyContent: 'center' }}>
-          <Ionicons name={lib.isFavorite(story.id) ? 'heart' : 'heart-outline'} size={22} color={lib.isFavorite(story.id) ? '#FF7A8A' : '#FFF8EC'} />
-        </Tap>
-      ) }} />
+      <Stack.Screen options={{ title: '' }} />
       <ScrollView style={{ marginTop: insets.top }} contentContainerStyle={{ paddingTop: TOP_GAP, paddingBottom: 48, maxWidth: 720, width: '100%', alignSelf: 'center' }}>
         <Cover story={story} wide width={W} height={Math.round(W * 0.66)} radius={0} iconScale={0.3}>
           <LinearGradient colors={[c.bg + '00', c.bg + '00', c.bg]} locations={[0, 0.55, 1]} style={{ flex: 1 }} />
@@ -117,6 +113,12 @@ export default function StoryPage() {
         </View>
       </ScrollView>
       <TopFade />
+      {/* Favorite: mirrors the back button (same height, same distance from its edge), outside the system header. */}
+      <View style={{ position: 'absolute', top: insets.top - 4, right: 18 }}>
+        <Tap label={lib.isFavorite(story.id) ? 'Remove from favorites' : 'Add to favorites'} onPress={() => lib.toggleFavorite(story.id)} style={[roundButton(c), { width: 40, height: 40, borderRadius: 20 }]}>
+          <Ionicons name={lib.isFavorite(story.id) ? 'heart' : 'heart-outline'} size={22} color={c.text} />
+        </Tap>
+      </View>
     </Screen>
   );
 }

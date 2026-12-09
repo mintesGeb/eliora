@@ -5,6 +5,8 @@ import { ActivityIndicator, Modal, Pressable, ScrollView, Text, TextInput, View 
 import { itemKey } from '@/content/releaseControl';
 import { songsForStory, stories, storyFramedImage } from '@/content/registry';
 import { useFraming } from '@/state/framing';
+import { textMatches } from '@/content/search';
+import { SearchField } from '@/ui/SearchField';
 import { Cover } from '@/ui/cards';
 import type { Release } from '@/content/types';
 import { useAdmin } from '@/state/admin';
@@ -55,12 +57,14 @@ function PicturesTab() {
   const [boxW, setBoxW] = useState(0);
   const cols = boxW >= 620 ? 3 : 2;
   const cw = Math.floor((boxW - (cols - 1) * 12) / cols);
-  const list = stories.filter((s) => storyFramedImage(s));
+  const [q, setQ] = useState('');
+  const list = stories.filter((s) => storyFramedImage(s) && textMatches(`${s.slug} ${s.title}`, q));
   return (
     <>
       <Small style={{ marginTop: 12 }}>
-        Tap a picture to set where it sits in its frame, so faces, hands and the action don't get cut. Changes reach every family within a few minutes.
+        Tap a picture to set where it sits in its frame. Changes reach every family within a few minutes.
       </Small>
+      <SearchField value={q} onChange={setQ} placeholder="Search stories" style={{ marginTop: 14 }} />
       <View onLayout={(e) => setBoxW(Math.floor(e.nativeEvent.layout.width))} style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12, marginTop: 14 }}>
         {boxW > 0 && list.map((s) => (
           <View key={s.id} style={{ width: cw }}>
@@ -85,15 +89,14 @@ function ContentTab() {
   const { c } = useTheme();
   const admin = useAdmin();
   const [q, setQ] = useState('');
-  const list = useMemo(() => stories.filter((s) => !q || `${s.slug} ${s.title}`.toLowerCase().includes(q.toLowerCase())), [q]);
+  const list = useMemo(() => stories.filter((s) => textMatches(`${s.slug} ${s.title} ${songsForStory(s).map((g) => g.title).join(' ')}`, q)), [q]);
 
   return (
     <>
       <Small style={{ marginTop: 12 }}>
         Changes reach every family within a few minutes, or the next time they open the app. "Set here" items show Reset to go back to the app's own setting.
       </Small>
-      <TextInput value={q} onChangeText={setQ} placeholder="Search stories" placeholderTextColor={c.faint}
-        style={{ marginTop: 14, height: 46, borderRadius: R.md, borderWidth: 1, borderColor: c.border, backgroundColor: c.card, color: c.text, fontFamily: F.bold, fontSize: 16, paddingHorizontal: 14 }} />
+      <SearchField value={q} onChange={setQ} placeholder="Search stories and songs" style={{ marginTop: 14 }} />
       {list.map((s) => {
         const song = songsForStory(s)[0];
         return (

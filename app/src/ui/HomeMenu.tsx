@@ -11,12 +11,19 @@ import { F, R, Tap, useTheme, type IconName } from './theme';
  * One menu button for everything that isn't content: Kid mode, account, admin, day/night.
  * Opens a sheet from the bottom, where the thumb already is.
  */
+/** The round button style shared by the top-bar buttons (menu, search, favorite). */
+export const roundButton = (c: { card: string; border: string }) => ({
+  width: 44, height: 44, borderRadius: 22, backgroundColor: c.card, borderWidth: 1, borderColor: c.border,
+  alignItems: 'center' as const, justifyContent: 'center' as const,
+  shadowColor: '#000', shadowOpacity: 0.12, shadowRadius: 8, shadowOffset: { width: 0, height: 2 }, elevation: 3,
+});
+
 export function HomeMenuButton({ style }: { style?: object }) {
   const { c } = useTheme();
   const [open, setOpen] = useState(false);
   return (
     <>
-      <Tap onPress={() => setOpen(true)} label="Menu" style={[{ width: 44, height: 44, borderRadius: 22, backgroundColor: c.card, borderWidth: 1, borderColor: c.border, alignItems: 'center', justifyContent: 'center', shadowColor: '#000', shadowOpacity: 0.12, shadowRadius: 8, shadowOffset: { width: 0, height: 2 }, elevation: 3 }, style]}>
+      <Tap onPress={() => setOpen(true)} label="Menu" style={[roundButton(c), style]}>
         <Ionicons name="menu" size={22} color={c.text} />
       </Tap>
       <HomeMenu open={open} onClose={() => setOpen(false)} />

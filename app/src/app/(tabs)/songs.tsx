@@ -1,6 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { LinearGradient } from 'expo-linear-gradient';
+import { TopActions } from '@/ui/TopActions';
 import React, { useState } from 'react';
 import { ScrollView, Text, useWindowDimensions, View } from 'react-native';
 import { isPlayable, songs } from '@/content/registry';
@@ -46,6 +47,7 @@ export default function Songs() {
 
         <Grid>{(w) => list.map((g) => <SongTile key={g.id} song={g} width={w} />)}</Grid>
       </ScrollView>
+      <TopActions />
     </Screen>
   );
 }

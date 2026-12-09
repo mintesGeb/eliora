@@ -65,14 +65,21 @@ export function FramingProvider({ children }: { children: React.ReactNode }) {
     focusFor: (slug) => framing[slug] ?? defaultFocus(slug),
     setFraming: async (slug, y) => {
       const focus_y = Math.round(Math.min(1, Math.max(0, y)) * 1000) / 1000;
+      const before = framing[slug];
       setMap((m) => ({ ...m, [slug]: focus_y })); // show it straight away; the database confirms
       const { error } = await supabase().from('cover_framing').upsert({ story_id: slug, focus_y, updated_at: new Date().toISOString() });
-      return afterWrite(error);
+      const msg = await afterWrite(error);
+      // Not saved: put back what was there, so the screen doesn't claim it was set.
+      if (msg) setMap((m) => { const n = { ...m }; if (before === undefined) delete n[slug]; else n[slug] = before; return n; });
+      return msg;
     },
     resetFraming: async (slug) => {
+      const before = framing[slug];
       setMap((m) => { const n = { ...m }; delete n[slug]; return n; });
       const { error } = await supabase().from('cover_framing').delete().eq('story_id', slug);
-      return afterWrite(error);
+      const msg = await afterWrite(error);
+      if (msg && before !== undefined) setMap((m) => ({ ...m, [slug]: before }));
+      return msg;
     },
   };
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
