@@ -68,7 +68,7 @@ with tempfile.TemporaryDirectory() as tmp:
         side = "L" if pale(full.crop((FW // 2, 0, FW, FH))) > pale(full.crop((0, 0, FW // 2, FH))) else "R"
         w = int(FW * 0.58); h = int(w / ASPECT)
         x0 = 0 if side == "L" else FW - w
-        y0 = max(0, min(FH - h, int(FH * 0.42 - h / 2)))
+        y0 = 0  # top of the page: keeps heads and raised hands whole
         cover = full.crop((x0, y0, x0 + w, y0 + h)).resize((COVER_W, int(COVER_W / ASPECT)), Image.LANCZOS)
         cover.save(OUT / f"{slug}.jpg", quality=86, optimize=True)
         made[slug] = f"covers/{slug}.jpg"
