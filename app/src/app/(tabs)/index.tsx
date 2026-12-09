@@ -1,4 +1,3 @@
-import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import React, { useMemo } from 'react';
@@ -13,6 +12,7 @@ import { Body, F, Icon, Panel, R, Screen, ScreenTitle, SectionHeader, Small, Tap
 import { useReleases } from '@/state/admin';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { HomeMenuButton } from '@/ui/HomeMenu';
+import { TopFade } from '@/ui/TopFade';
 import { SeasonStrip } from '@/ui/SeasonStrip';
 
 
@@ -100,10 +100,7 @@ export default function Home() {
           <StreakBlocks days={lib.days} today={localDay()} width={Math.min(width, 720) - 40} />
         </View>
       </ScrollView>
-      {/* The clock, battery and camera keep a plain strip of page colour; nothing scrolls under them. */}
-      <View pointerEvents="none" style={{ position: 'absolute', left: 0, right: 0, top: 0, height: insets.top, backgroundColor: c.bg }} />
-      {/* ...and the picture fades up into that strip instead of meeting it at a hard line. */}
-      <LinearGradient pointerEvents="none" colors={[c.bg, c.bg + 'C0', c.bg + '00']} locations={[0, 0.35, 1]} style={{ position: 'absolute', left: 0, right: 0, top: insets.top, height: 70 }} />
+      <TopFade />
       <View style={{ position: 'absolute', top: insets.top + 12, right: 16 }}><HomeMenuButton /></View>
     </Screen>
   );

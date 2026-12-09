@@ -1,6 +1,8 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { LinearGradient } from 'expo-linear-gradient';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { TopFade } from '@/ui/TopFade';
 import React from 'react';
 import { Pressable, ScrollView, Text, useWindowDimensions, View } from 'react-native';
 import { getBook, getStory, isPlayable, releaseLabel, songsForStory } from '@/content/registry';
@@ -25,6 +27,7 @@ export default function StoryPage() {
   const { openOutside } = useParentCheck();
   const { width } = useWindowDimensions();
   const { c } = useTheme();
+  const insets = useSafeAreaInsets();
   const lib = useLibrary();
   if (!story) return <Screen><P>Story not found.</P></Screen>;
 
@@ -43,9 +46,9 @@ export default function StoryPage() {
           <Ionicons name={lib.isFavorite(story.id) ? 'heart' : 'heart-outline'} size={22} color={lib.isFavorite(story.id) ? '#FF7A8A' : '#FFF8EC'} />
         </Tap>
       ) }} />
-      <ScrollView contentContainerStyle={{ paddingBottom: 48, maxWidth: 720, width: '100%', alignSelf: 'center' }}>
+      <ScrollView style={{ marginTop: insets.top }} contentContainerStyle={{ paddingBottom: 48, maxWidth: 720, width: '100%', alignSelf: 'center' }}>
         <Cover story={story} wide width={W} height={Math.round(W * 0.66)} radius={0} iconScale={0.3}>
-          <LinearGradient colors={['rgba(14,18,48,0.35)', 'rgba(14,18,48,0)', c.bg]} locations={[0, 0.35, 1]} style={{ flex: 1 }} />
+          <LinearGradient colors={[c.bg + '00', c.bg + '00', c.bg]} locations={[0, 0.55, 1]} style={{ flex: 1 }} />
         </Cover>
 
         <View style={{ paddingHorizontal: 20, marginTop: -56 }}>
@@ -113,6 +116,7 @@ export default function StoryPage() {
           )}
         </View>
       </ScrollView>
+      <TopFade />
     </Screen>
   );
 }
