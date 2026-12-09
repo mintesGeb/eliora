@@ -91,9 +91,9 @@ Status: **logged** → **building** → **done**. Show him a preview before publ
 
 | # | Story | Where | Problem |
 |---|---|---|---|
-| 1 | Baby Moses | cover (book page, cover pick 3) | Pharaoh's daughter has an extra foot in a gold sandal, folded back on the step to the left of her dress. Her two front feet are correct. Mask only the extra foot (covers-full approx. x 180-350, y 930-1065 of 1200x1354). |
-| 2 | The Good Samaritan | cover (book page, cover pick 3) | The wounded man has an extra hand resting on his knee, at the lower right next to the donkey. His bandaged arm and its hand are correct. Mask only the extra hand (covers-full approx. x 1050-1180, y 920-1060). |
+| 1 | Baby Moses | cover (book page 4 of the story, In the Beginning s4-p3) | Pharaoh's daughter has an extra leg folded back on the step. Removing it leaves her half-sitting, so her lower body needs re-posing (sitting on the step properly), not just a deletion. Free option for the app: use page 2 or 5 as the cover instead. The print book still needs the fix. |
+| 2 | The Good Samaritan | cover (book page, cover pick 3) | The wounded man has an extra limb in the middle: an arm across his lap under the bandaged arm. Correct ones: his right arm, bandaged and held by the old man, and his left hand on his knee (my first mask was wrong). Mask v2 is in `picture-fixes-v2.jpg`, waiting for MG to confirm. |
 
-Masks drawn: `picture-fixes-masks.jpg`. Use a masked edit only: nothing outside the mask may change.
+Masks: `picture-fixes-v2.jpg` (v1 was wrong for the Samaritan). Use a masked edit only: nothing outside the mask may change.
 
 ---
