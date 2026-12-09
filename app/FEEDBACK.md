@@ -91,7 +91,9 @@ Status: **logged** → **building** → **done**. Show him a preview before publ
 
 | # | Story | Where | Problem |
 |---|---|---|---|
-| 1 | Baby Moses | the cover picture | The woman looking at the baby has an extra leg folded backwards |
-| 2 | The Good Samaritan | page to confirm | The wounded man has a third hand |
+| 1 | Baby Moses | cover (book page, cover pick 3) | Pharaoh's daughter has an extra foot in a gold sandal, folded back on the step to the left of her dress. Her two front feet are correct. Mask only the extra foot (covers-full approx. x 180-350, y 930-1065 of 1200x1354). |
+| 2 | The Good Samaritan | cover (book page, cover pick 3) | The wounded man has an extra hand resting on his knee, at the lower right next to the donkey. His bandaged arm and its hand are correct. Mask only the extra hand (covers-full approx. x 1050-1180, y 920-1060). |
+
+Masks drawn: `picture-fixes-masks.jpg`. Use a masked edit only: nothing outside the mask may change.
 
 ---
