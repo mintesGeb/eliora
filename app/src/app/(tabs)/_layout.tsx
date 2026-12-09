@@ -1,8 +1,8 @@
 import { Ionicons } from '@expo/vector-icons';
 import type { BottomTabBarProps } from 'expo-router/js-tabs';
 import { router, Tabs } from 'expo-router';
-import React from 'react';
-import { Text, View } from 'react-native';
+import React, { useEffect, useRef, useState } from 'react';
+import { Animated, Platform, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { F, Tap, useTheme, type IconName } from '@/ui/theme';
 
@@ -21,8 +21,23 @@ const ICONS: Record<string, [IconName, IconName]> = {
 function TabBar({ state, descriptors }: BottomTabBarProps) {
   const { c } = useTheme();
   const insets = useSafeAreaInsets();
+  // A gold strip on the bar's top edge, as wide as one tab, that slides to the selected tab.
+  const [barW, setBarW] = useState(0);
+  const n = state.routes.length;
+  const tabW = barW > 0 ? (barW - 12) / n : 0;
+  const x = useRef(new Animated.Value(0)).current;
+  const placed = useRef(false);
+  useEffect(() => {
+    if (!tabW) return;
+    const to = 6 + state.index * tabW;
+    if (!placed.current) { x.setValue(to); placed.current = true; return; }
+    Animated.spring(x, { toValue: to, useNativeDriver: Platform.OS !== 'web', speed: 18, bounciness: 4 }).start();
+  }, [state.index, tabW]);
   return (
-    <View style={{ flexDirection: 'row', backgroundColor: c.card, borderTopWidth: 1, borderTopColor: c.border, paddingTop: 8, paddingBottom: Math.max(insets.bottom, 10), paddingHorizontal: 6 }}>
+    <View onLayout={(e) => setBarW(e.nativeEvent.layout.width)} style={{ flexDirection: 'row', backgroundColor: c.card, borderTopWidth: 1, borderTopColor: c.border, paddingTop: 8, paddingBottom: Math.max(insets.bottom, 10), paddingHorizontal: 6 }}>
+      {tabW ? (
+        <Animated.View pointerEvents="none" style={{ position: 'absolute', top: -1, left: 0, width: tabW, height: 3, borderRadius: 2, backgroundColor: c.accent, transform: [{ translateX: x }] }} />
+      ) : null}
       {state.routes.map((route, index) => {
         const focused = state.index === index;
         const title = descriptors[route.key].options.title ?? route.name;
