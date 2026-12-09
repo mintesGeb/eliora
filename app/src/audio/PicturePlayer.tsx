@@ -1,4 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
+import { useOnlyOnePlaying } from '@/audio/nowPlaying';
 import { setAudioModeAsync, useAudioPlayer, useAudioPlayerStatus, type AudioPlayer, type AudioSource } from 'expo-audio';
 import React, { useEffect, useRef, useState } from 'react';
 import { Pressable, Text, View, useWindowDimensions } from 'react-native';
@@ -113,6 +114,7 @@ export function PicturePlayer({ source, pictures, story, title, subtitle, onFini
   const { c } = useTheme();
   const player = useAudioPlayer((source ?? null) as AudioSource);
   const status = useAudioPlayerStatus(player);
+  useOnlyOnePlaying(player, status.playing);
   const sleep = useSleepTimer(() => fadeOutAndPause(player));
   const { width } = useWindowDimensions();
   const W = Math.min(width, 560) - 40;

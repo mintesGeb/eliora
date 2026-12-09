@@ -1,4 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
+import { useOnlyOnePlaying } from '@/audio/nowPlaying';
 import { useAudioPlayer, useAudioPlayerStatus, type AudioSource } from 'expo-audio';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import React, { useEffect, useRef, useState } from 'react';
@@ -38,6 +39,7 @@ export default function BigScreen() {
   const kid = useKidMode();
   const player = useAudioPlayer((source ?? null) as AudioSource);
   const status = useAudioPlayerStatus(player);
+  useOnlyOnePlaying(player, status.playing);
   const [help, setHelp] = useState(true);
   const [manual, setManual] = useState(0); // picture shown when there is no recording
   const [showControls, setShowControls] = useState(true);

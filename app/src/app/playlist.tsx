@@ -1,4 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
+import { useOnlyOnePlaying } from '@/audio/nowPlaying';
 import { useAudioPlayer, useAudioPlayerStatus, type AudioSource } from 'expo-audio';
 import { Stack, useLocalSearchParams } from 'expo-router';
 import { usePlaylists } from '@/state/playlists';
@@ -71,6 +72,7 @@ export default function LongListen() {
   const current = queue[Math.min(i, queue.length - 1)];
   const player = useAudioPlayer((current?.audio ?? null) as AudioSource);
   const status = useAudioPlayerStatus(player);
+  useOnlyOnePlaying(player, status.playing);
   const [, tick] = useState(0);
 
   useEffect(() => { configureAudio(); }, []);
