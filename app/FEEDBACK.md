@@ -77,3 +77,21 @@ Status: **logged** → **building** → **done**. Show him a preview before publ
 - **Still wanted:** the original full Krea renders. When MG supplies them for a story, use them instead, and they stay still (no pan or zoom). The Krea connector can't reach his generation history.
 
 ---
+
+## 5. Picture fixes: AI mistakes in Krea art (started 2026-12-09)
+
+**Status:** collecting. MG reports them; when he says go, batch them.
+
+**How to fix:** precise edit of only the faulty part (e.g. Ideogram 4.6 Precise via the Krea connector), not a re-render.
+1. Start from the full-resolution picture in the print PDF.
+2. Quote the cost with preflight and get MG's OK before spending any credits.
+3. Send MG a before and after to approve.
+4. Swap the approved picture into assets/covers, covers-full and clean.
+5. Hand the fixed picture to the other agent to rebuild the print PDFs.
+
+| # | Story | Where | Problem |
+|---|---|---|---|
+| 1 | Baby Moses | the cover picture | The woman looking at the baby has an extra leg folded backwards |
+| 2 | The Good Samaritan | page to confirm | The wounded man has a third hand |
+
+---
