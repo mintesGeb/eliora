@@ -34,7 +34,7 @@ export const overrides: Record<string, StoryOverride> = {
   '06-baby-moses': { narration: 'audio/06-baby-moses/narration.m4a', song: 'audio/06-baby-moses/song.m4a' },
   '07-jesus-calms-the-storm': { narration: 'audio/07-jesus-calms-the-storm/narration.m4a', song: 'audio/07-jesus-calms-the-storm/song.m4a' },
   '08-feeding-the-5000': { narration: 'audio/08-feeding-the-5000/narration.m4a', song: 'audio/08-feeding-the-5000/song.m4a' },
-  '09-good-samaritan': { song: 'audio/09-good-samaritan/song.m4a' },
+  '09-good-samaritan': { narration: 'audio/09-good-samaritan/narration.m4a', song: 'audio/09-good-samaritan/song.m4a' },
   '10-zacchaeus': { narration: 'audio/10-zacchaeus/narration.m4a', song: 'audio/10-zacchaeus/song.m4a' },
   '11-joseph-and-his-coat': { narration: 'audio/11-joseph-and-his-coat/narration.m4a', song: 'audio/11-joseph-and-his-coat/song.m4a' },
   '12-ruth-and-naomi': { narration: 'audio/12-ruth-and-naomi/narration.m4a', song: 'audio/12-ruth-and-naomi/song.m4a' },
