@@ -20,7 +20,7 @@ Status: **logged** → **building** → **done**. Show him a preview before publ
   - Stories.
   - Books (packs).
   - Admin → **Pictures**: no search today. Stories & songs has its own search box; replace that with the shared component so both tabs match.
-  - **Home:** MG says Home should have it too, as a search across *everything* (stories, songs, books) — "it should be up level".
+  - **App level:** search is one app-wide feature, not just a filter for each page. From any page, including Home, it searches *everything* (stories, songs, books). On a list page it can also narrow that page's list. MG: "it should be app level".
 - **Open questions for MG** (ask when building):
   - On Home, should results show in place or open a results page?
   - What should search match: titles and Bible passages only, or also characters and song lyrics?
