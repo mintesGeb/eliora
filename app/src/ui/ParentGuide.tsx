@@ -1,3 +1,4 @@
+import { useKidMode } from '@/state/kidMode';
 import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
 import { router } from 'expo-router';
@@ -12,6 +13,7 @@ import { F, Heading, R, Small, useTheme, type IconName } from './theme';
  */
 export function ParentGuide({ story }: { story: Story }) {
   const { c } = useTheme();
+  const kid = useKidMode();
   const g = story.guide;
   const memory = g?.memoryLine ?? story.memoryLine;
   if (!g && !memory) return null;
@@ -38,6 +40,16 @@ export function ParentGuide({ story }: { story: Story }) {
     <View style={{ backgroundColor: c.card, borderColor: c.border, borderWidth: 1, borderRadius: R.xl, padding: 20, marginTop: 24 }}>
       <Heading>After the story</Heading>
       <Small style={{ marginTop: 2 }}>Five quiet minutes together</Small>
+      {story.passage && !kid.enabled ? (
+        <Step icon="book" title="Read it in the Bible">
+          <Pressable accessibilityRole="button" accessibilityLabel={`Read ${story.passage} in the Bible`} onPress={() => router.push(`/bible/${story.id}`)}
+            style={{ flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-start', paddingVertical: 8, paddingHorizontal: 14, borderRadius: R.pill, backgroundColor: c.accentSoft }}>
+            <Ionicons name="book-outline" size={16} color={c.accent} />
+            <Text style={{ color: c.accent, fontFamily: F.heavy, fontSize: 15, marginLeft: 6 }}>{story.passage}</Text>
+            <Ionicons name="chevron-forward" size={15} color={c.accent} style={{ marginLeft: 4 }} />
+          </Pressable>
+        </Step>
+      ) : null}
       {memory ? (
         <Step icon="sparkles" title="Say it together">
           <Text style={{ color: c.text, fontFamily: F.black, fontSize: 20, lineHeight: 27 }}>“{memory}”</Text>

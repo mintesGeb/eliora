@@ -49,7 +49,11 @@ export default function StoryPage() {
 
         <View style={{ paddingHorizontal: 20, marginTop: -56 }}>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
-            {story.passage ? <Badge icon="book-outline" text={story.passage} /> : null}
+            {story.passage ? (
+              <Tap label={`Read ${story.passage} in the Bible`} onPress={() => router.push(`/bible/${story.id}`)}>
+                <Badge icon="book-outline" text={story.passage} />
+              </Tap>
+            ) : null}
             {!playable ? <Badge icon="lock-closed" text={releaseLabel(story.release) ?? 'Coming soon'} /> : null}
           </View>
           <Display style={{ marginTop: 10 }}>{story.title}</Display>
