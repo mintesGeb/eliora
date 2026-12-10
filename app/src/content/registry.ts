@@ -2,6 +2,7 @@ import storiesJson from './generated/stories.json';
 import songsJson from './generated/songs.json';
 import { storyCovers, storyCoversFull } from './generated/covers';
 import { cleanSpreads } from './generated/cleanSpreads';
+import { storyTimeline } from './generated/storyTimeline';
 import { pictureCovers, pictureSets } from './generated/pictures';
 import { bookPages, type BookStoryPages } from './generated/bookPages';
 import { books, packs } from './books';
@@ -69,7 +70,7 @@ export function bookPagesFor(story: Story): BookStoryPages | null {
 export const picturesFor = (storyId: string): Img[] => {
   const s = getStory(storyId);
   if (!s) return [];
-  if (s.pictureSetId && pictureSets[s.pictureSetId]?.length) return assetList(pictureSets[s.pictureSetId]);
+  if (hasSceneSet(s)) return assetList(pictureSets[s.pictureSetId!]);
   // Book pages, without the printed text where a clean copy exists.
   return assetList(bookPagesFor(s)?.spreads?.map((k) => cleanSpreads[k] ?? k));
 };
@@ -80,8 +81,43 @@ export const picturesFor = (storyId: string): Img[] => {
  */
 export const picturesAreBookArt = (storyId: string): boolean => {
   const s = getStory(storyId);
-  return !!s && !(s.pictureSetId && pictureSets[s.pictureSetId]?.length) && !!bookPagesFor(s)?.spreads?.length;
+  return !!s && !hasSceneSet(s) && !!bookPagesFor(s)?.spreads?.length;
 };
+
+/** A real scene set (a picture for each part of the story), not just a title picture or two. */
+const hasSceneSet = (s: Story) => !!s.pictureSetId && (pictureSets[s.pictureSetId]?.length ?? 0) >= 6;
+
+/** Porch pictures (Grandpa Sol, Zara, Eli and Pip, from the scene sets) for the talk before and after the story. */
+const PORCH_WELCOME = ['pictures/01-david-and-goliath/01.jpg', 'pictures/03-daniel/01.jpg', 'pictures/05-creation/01.jpg'];
+const PORCH_GOODNIGHT = ['pictures/01-david-and-goliath/24.jpg', 'pictures/03-daniel/24.jpg', 'pictures/05-creation/24.jpg'];
+
+/**
+ * Pictures for Grandpa's narration, and which one shows at a given point (0..1 of the recording).
+ * With book pages, the porch shows while Grandpa talks with the kids first, the pages only while
+ * the Bible story is told, and the porch again when he turns back to the kids. Scene sets
+ * already follow the episode, so they're spread evenly as before.
+ */
+export function narrationPictures(storyId: string): { pictures: Img[]; pageAt: (share: number) => number } {
+  const s = getStory(storyId);
+  const pages = picturesFor(storyId);
+  const even = (n: number) => (share: number) => Math.max(0, Math.min(n - 1, Math.floor(share * n)));
+  const t = s ? storyTimeline[s.slug] : undefined;
+  if (!s || !t || !picturesAreBookArt(storyId) || !pages.length) return { pictures: pages, pageAt: even(pages.length) };
+  const k = (s.n ?? 0) % PORCH_WELCOME.length;
+  const welcome = asset(PORCH_WELCOME[k]);
+  const goodnight = t.backToKids < 0.995 ? asset(PORCH_GOODNIGHT[k]) : null;
+  const pictures = [...(welcome ? [welcome] : []), ...pages, ...(goodnight ? [goodnight] : [])];
+  const first = welcome ? 1 : 0;
+  return {
+    pictures,
+    pageAt: (share) => {
+      if (welcome && share < t.storyStarts) return 0;
+      if (goodnight && share >= t.backToKids) return pictures.length - 1;
+      const f = (share - t.storyStarts) / Math.max(0.01, t.backToKids - t.storyStarts);
+      return first + Math.max(0, Math.min(pages.length - 1, Math.floor(f * pages.length)));
+    },
+  };
+}
 
 /**
  * Wide cover (Tonight hero, story page): a Krea scene from the Bible story itself, never the
@@ -120,9 +156,10 @@ export const storyCoverImage = (story: Story): Img | undefined => asset(bookPage
 /** Every file a story needs to play with no connection: pictures, narration, song, title page. */
 export function storyAssetKeys(story: Story): string[] {
   const o = overrides[story.slug] ?? {};
-  const set = story.pictureSetId ? pictureSets[story.pictureSetId] ?? [] : [];
+  const set = hasSceneSet(story) ? pictureSets[story.pictureSetId!] ?? [] : [];
   const pages = bookPagesFor(story);
-  const keys = [o.narration, o.song, ...set, ...(set.length ? [] : pages?.spreads ?? []), pages?.titlePage];
+  const clean = (pages?.spreads ?? []).map((k) => cleanSpreads[k] ?? k);
+  const keys = [o.narration, o.song, ...set, ...(set.length ? [] : clean), ...(set.length ? [] : [...PORCH_WELCOME, ...PORCH_GOODNIGHT]), pages?.titlePage];
   return [...new Set(keys.filter((k): k is string => !!k))];
 }
 

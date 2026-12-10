@@ -5,7 +5,7 @@ import { Pressable, ScrollView, Text, useWindowDimensions, View } from 'react-na
 import { LyricsSection } from '@/audio/Lyrics';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { PicturePlayer } from '@/audio/PicturePlayer';
-import { getBook, getStory, isPlayable, picturesFor, songsForStory } from '@/content/registry';
+import { getBook, getStory, isPlayable, narrationPictures, picturesFor, songsForStory } from '@/content/registry';
 import { sampleLimit } from '@/content/types';
 import { useKidMode } from '@/state/kidMode';
 import { useSharedRecord } from '@/state/sharedRecord';
@@ -54,6 +54,7 @@ export default function StoryTime() {
   if (!story || !isPlayable(story.release)) return <Screen style={{ padding: 16 }}><P>This story is on its way.</P></Screen>;
   const bookIndex = story.bookId ? getBook(story.bookId)?.storyIds.indexOf(story.id) ?? -1 : -1;
   const pictures = picturesFor(story.id);
+  const told = narrationPictures(story.id);
 
   if (step === 'end') {
     return (
@@ -113,7 +114,8 @@ export default function StoryTime() {
               edge
               autoPlay
               source={story.narration ?? null}
-              pictures={pictures}
+              pictures={story.narration ? told.pictures : pictures}
+              pageAt={story.narration ? told.pageAt : undefined}
               story={story}
               sampleSeconds={sampleLimit(story.release)}
               title={story.title}

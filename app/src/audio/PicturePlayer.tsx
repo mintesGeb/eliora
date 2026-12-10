@@ -91,7 +91,9 @@ export function SleepChip({ mins, onPress, inline }: { mins: number; onPress: ()
  * Audio + still pictures. Pictures change like turning pages, spread evenly across
  * the audio. Never video, never animation (design principle 0b).
  */
-export function PicturePlayer({ source, pictures, story, title, subtitle, onFinish, onStart, missingAudioNote, sampleSeconds, autoPlay, resumeId, onProgress, edge }: {
+export function PicturePlayer({ source, pictures, story, title, subtitle, onFinish, onStart, missingAudioNote, sampleSeconds, autoPlay, resumeId, onProgress, edge, pageAt }: {
+  /** Which picture shows at a point (0..1) of the recording; default spreads them evenly. */
+  pageAt?: (share: number) => number;
   source: AudioRef;
   pictures: Img[];
   story?: Story;
@@ -158,7 +160,7 @@ export function PicturePlayer({ source, pictures, story, title, subtitle, onFini
   }, [status.currentTime]);
 
   const page = pictures.length && status.duration > 0
-    ? Math.min(pictures.length - 1, Math.floor((status.currentTime / status.duration) * pictures.length))
+    ? (pageAt ? pageAt(status.currentTime / status.duration) : Math.min(pictures.length - 1, Math.floor((status.currentTime / status.duration) * pictures.length)))
     : 0;
 
   const toggle = () => {

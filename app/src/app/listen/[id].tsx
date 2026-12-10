@@ -2,7 +2,7 @@ import { router, Stack, useLocalSearchParams } from 'expo-router';
 import React, { useState } from 'react';
 import { ScrollView, View } from 'react-native';
 import { PicturePlayer } from '@/audio/PicturePlayer';
-import { getStory, isPlayable, picturesFor, songsForStory } from '@/content/registry';
+import { getStory, isPlayable, narrationPictures, songsForStory } from '@/content/registry';
 import { sampleLimit } from '@/content/types';
 import { useSharedRecord } from '@/state/sharedRecord';
 import { ParentGuide } from '@/ui/ParentGuide';
@@ -25,7 +25,8 @@ export default function Listen() {
       <ScrollView contentContainerStyle={{ paddingHorizontal: 20, paddingTop: 96, paddingBottom: 48, maxWidth: 640, width: '100%', alignSelf: 'center' }}>
         <PicturePlayer
           source={story.narration ?? null}
-          pictures={picturesFor(story.id)}
+          pictures={narrationPictures(story.id).pictures}
+          pageAt={narrationPictures(story.id).pageAt}
           story={story}
           sampleSeconds={sampleLimit(story.release)}
           title={story.title}

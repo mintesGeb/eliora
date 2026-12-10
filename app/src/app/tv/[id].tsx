@@ -5,7 +5,7 @@ import { router, Stack, useLocalSearchParams } from 'expo-router';
 import React, { useEffect, useRef, useState } from 'react';
 import { Animated, Image, Platform, Pressable, Text, useWindowDimensions, View } from 'react-native';
 import { configureAudio, Progress } from '@/audio/PicturePlayer';
-import { getStory, isPlayable, picturesAreBookArt, picturesFor, songsForStory } from '@/content/registry';
+import { getStory, isPlayable, narrationPictures, picturesAreBookArt, picturesFor, songsForStory } from '@/content/registry';
 import { driftTransform, useDrift } from '@/audio/PictureFrame';
 import { sampleLimit } from '@/content/types';
 import { useKidMode } from '@/state/kidMode';
@@ -32,7 +32,9 @@ export default function BigScreen() {
   const isSong = songParam === '1';
   const source = isSong ? song?.audio ?? null : story?.narration ?? null;
   const sample = story ? (isSong && song ? sampleLimit(song.release) : sampleLimit(story.release)) : null;
-  const pictures = story ? picturesFor(story.id) : [];
+  // Grandpa's narration: porch while he talks with the kids, book pages during the Bible story.
+  const told = story && !isSong && story.narration ? narrationPictures(story.id) : null;
+  const pictures = told ? told.pictures : story ? picturesFor(story.id) : [];
   const { width, height } = useWindowDimensions();
   const insets = useSafeAreaInsets();
   const { openOutside } = useParentCheck();
@@ -82,7 +84,7 @@ export default function BigScreen() {
   const page = !source
     ? Math.min(manual, Math.max(0, pictures.length - 1))
     : pictures.length && status.duration > 0
-      ? Math.min(pictures.length - 1, Math.floor((status.currentTime / status.duration) * pictures.length))
+      ? (told ? told.pageAt(status.currentTime / status.duration) : Math.min(pictures.length - 1, Math.floor((status.currentTime / status.duration) * pictures.length)))
       : 0;
   const drift = useDrift(moving, page);
 
